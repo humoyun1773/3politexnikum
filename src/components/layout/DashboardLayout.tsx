@@ -336,11 +336,13 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
             <button
               onClick={handleLogout}
               title={collapsed ? 'Tizimdan chiqish' : undefined}
-              className={`flex w-full items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-semibold text-rose-600 transition-colors hover:bg-rose-50 dark:text-rose-400 dark:hover:bg-rose-500/10 ${
+              className={`group flex w-full items-center gap-3 rounded-2xl border border-rose-200/80 bg-rose-50/70 px-3 py-2.5 text-sm font-semibold text-rose-600 transition-all duration-200 hover:border-rose-500 hover:bg-rose-500 hover:text-white hover:shadow-md hover:shadow-rose-500/20 dark:border-rose-500/20 dark:bg-rose-500/[0.08] dark:text-rose-300 dark:hover:border-rose-500 dark:hover:bg-rose-600 dark:hover:text-white ${
                 collapsed ? 'lg:justify-center lg:px-0' : ''
               }`}
             >
-              <LogOut className="h-[18px] w-[18px] shrink-0" />
+              <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-rose-500/15 text-rose-600 transition-colors group-hover:bg-white/20 group-hover:text-white dark:bg-rose-500/20 dark:text-rose-300">
+                <LogOut className="h-4 w-4" />
+              </span>
               <span className={collapsed ? 'lg:hidden' : ''}>Tizimdan chiqish</span>
             </button>
           </div>
