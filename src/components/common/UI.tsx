@@ -12,7 +12,7 @@ export function Card({
 }) {
   return (
     <div
-      className={`rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm transition-shadow hover:shadow-md dark:border-slate-800 dark:bg-slate-900 ${className}`}
+      className={`rounded-3xl border border-slate-200/75 bg-white/95 p-5 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.12)] backdrop-blur-sm transition-all duration-200 hover:shadow-[0_12px_30px_-12px_rgba(79,70,229,0.14)] dark:border-white/[0.08] dark:bg-[#101726]/95 dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.65)] ${className}`}
     >
       {children}
     </div>
@@ -33,21 +33,25 @@ export function StatCard({
   accent?: 'indigo' | 'emerald' | 'amber' | 'sky' | 'rose' | 'violet';
 }) {
   const accentMap: Record<string, string> = {
-    indigo: 'bg-indigo-50 text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-400',
-    emerald: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-500/15 dark:text-emerald-400',
-    amber: 'bg-amber-50 text-amber-600 dark:bg-amber-500/15 dark:text-amber-400',
-    sky: 'bg-sky-50 text-sky-600 dark:bg-sky-500/15 dark:text-sky-400',
-    rose: 'bg-rose-50 text-rose-600 dark:bg-rose-500/15 dark:text-rose-400',
-    violet: 'bg-violet-50 text-violet-600 dark:bg-violet-500/15 dark:text-violet-400',
+    indigo:
+      'bg-indigo-50 text-indigo-600 ring-1 ring-indigo-500/15 dark:bg-indigo-500/15 dark:text-indigo-300 dark:ring-indigo-400/20',
+    emerald:
+      'bg-emerald-50 text-emerald-600 ring-1 ring-emerald-500/15 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/20',
+    amber:
+      'bg-amber-50 text-amber-600 ring-1 ring-amber-500/15 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-400/20',
+    sky: 'bg-sky-50 text-sky-600 ring-1 ring-sky-500/15 dark:bg-sky-500/15 dark:text-sky-300 dark:ring-sky-400/20',
+    rose: 'bg-rose-50 text-rose-600 ring-1 ring-rose-500/15 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-400/20',
+    violet:
+      'bg-violet-50 text-violet-600 ring-1 ring-violet-500/15 dark:bg-violet-500/15 dark:text-violet-300 dark:ring-violet-400/20',
   };
 
   return (
     <Card className="flex items-start justify-between gap-4">
       <div className="min-w-0">
-        <p className="text-xs font-medium tracking-wide text-slate-500 uppercase dark:text-slate-400">
+        <p className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
           {label}
         </p>
-        <p className="mt-2 font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+        <p className="mt-2 font-display text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
           {value}
         </p>
         {hint && (
@@ -55,7 +59,7 @@ export function StatCard({
         )}
       </div>
       <div
-        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${accentMap[accent]}`}
+        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${accentMap[accent]}`}
       >
         {icon}
       </div>
@@ -73,12 +77,16 @@ export function Badge({
   className?: string;
 }) {
   const styles: Record<string, string> = {
-    neutral: 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300',
-    indigo: 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300',
-    emerald: 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300',
-    amber: 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300',
-    rose: 'bg-rose-50 text-rose-700 dark:bg-rose-500/15 dark:text-rose-300',
-    sky: 'bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300',
+    neutral:
+      'bg-slate-100 text-slate-700 ring-1 ring-slate-200/70 dark:bg-slate-800 dark:text-slate-300 dark:ring-white/10',
+    indigo:
+      'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-500/15 dark:bg-indigo-500/15 dark:text-indigo-300 dark:ring-indigo-400/25',
+    emerald:
+      'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-500/15 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/25',
+    amber:
+      'bg-amber-50 text-amber-700 ring-1 ring-amber-500/15 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-400/25',
+    rose: 'bg-rose-50 text-rose-700 ring-1 ring-rose-500/15 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-400/25',
+    sky: 'bg-sky-50 text-sky-700 ring-1 ring-sky-500/15 dark:bg-sky-500/15 dark:text-sky-300 dark:ring-sky-400/25',
   };
   return (
     <span
@@ -116,14 +124,14 @@ export function Avatar({
         src={resolved}
         alt={name || 'Avatar'}
         onError={() => setImgError(true)}
-        className={`${sizeClass} shrink-0 rounded-full border border-slate-200 object-cover dark:border-slate-700`}
+        className={`${sizeClass} shrink-0 rounded-full border border-slate-200 object-cover ring-2 ring-white dark:border-slate-700 dark:ring-slate-900`}
       />
     );
   }
 
   return (
     <div
-      className={`${sizeClass} flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-sky-500 font-bold text-white shadow-sm`}
+      className={`${sizeClass} flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 via-sky-500 to-emerald-500 font-bold text-white shadow-sm ring-2 ring-white dark:ring-slate-900`}
     >
       {getInitials(name)}
     </div>
@@ -150,13 +158,13 @@ export function Modal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div
-        className="fixed inset-0 bg-slate-950/60 backdrop-blur-sm"
+        className="fixed inset-0 bg-slate-950/65 backdrop-blur-sm"
         onClick={onClose}
       />
       <div
-        className={`relative z-10 w-full ${maxWidth} max-h-[90vh] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl animate-fade-up dark:border-slate-800 dark:bg-slate-900`}
+        className={`relative z-10 w-full ${maxWidth} max-h-[90vh] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl animate-fade-up dark:border-white/10 dark:bg-[#101726]`}
       >
-        <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4 dark:border-slate-800">
+        <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4 dark:border-white/[0.08]">
           <div>
             <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
               {title}
@@ -190,7 +198,7 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/60 px-6 py-12 text-center dark:border-slate-800 dark:bg-slate-900/40">
+    <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-200 bg-white/70 px-6 py-12 text-center dark:border-white/10 dark:bg-[#101726]/60">
       <EmptyMediaIllustration className="h-24 w-24" />
       <h4 className="mt-4 font-display text-base font-bold text-slate-900 dark:text-white">
         {title}
@@ -206,12 +214,12 @@ export function EmptyState({
 export function SkeletonCard({ rows = 3 }: { rows?: number }) {
   return (
     <Card className="animate-pulse">
-      <div className="h-4 w-1/3 rounded bg-slate-200 dark:bg-slate-800" />
+      <div className="h-4 w-1/3 rounded-full bg-slate-200 dark:bg-slate-800" />
       <div className="mt-4 space-y-2.5">
         {Array.from({ length: rows }).map((_, i) => (
           <div
             key={i}
-            className="h-3 w-full rounded bg-slate-100 dark:bg-slate-800/70"
+            className="h-3 w-full rounded-full bg-slate-100 dark:bg-slate-800/70"
           />
         ))}
       </div>
