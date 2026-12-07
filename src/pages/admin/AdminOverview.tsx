@@ -6,18 +6,15 @@ import {
   Compass,
   FileCode2,
   Megaphone,
-  ShieldCheck,
   Users,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Badge, Card, PageHeader, StatCard } from '@/components/common/UI';
-import { useAuth } from '@/context/AuthContext';
 import { adminService, communicationService, libraryService } from '@/services';
 import { Announcement, Book, OpenApiSummary } from '@/types';
 import { formatDateUz } from '@/utils/format';
 
 export function AdminOverview() {
-  const { user } = useAuth();
   const [schema, setSchema] = useState<OpenApiSummary | null>(null);
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [books, setBooks] = useState<Book[]>([]);
@@ -43,30 +40,19 @@ export function AdminOverview() {
 
   return (
     <div className="space-y-6 animate-fade-up">
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-violet-700 via-indigo-700 to-blue-600 p-6 text-white shadow-lg sm:p-8">
-        <div className="pointer-events-none absolute -top-16 -right-16 h-64 w-64 rounded-full bg-white/15 blur-2xl" />
-        <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-0.5 text-xs font-semibold backdrop-blur-xs">
-              <ShieldCheck className="h-3.5 w-3.5" />
-              Administrator boshqaruv markazi
-            </span>
-            <h1 className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">
-              3-Politexnikum — Tizim nazorati ({user?.username || 'Admin'})
-            </h1>
-            <p className="mt-1 text-sm text-white/85">
-              Foydalanuvchilar, o'quv guruhlari, media kutubxona va API endpointlar monitoringi
-            </p>
-          </div>
+      <PageHeader
+        title="Umumiy statistika"
+        subtitle="Foydalanuvchilar, o'quv guruhlari, media kutubxona va API endpointlar monitoringi"
+        actions={
           <Link
             to="/admin/api-health"
-            className="inline-flex items-center gap-2 self-start rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-indigo-700 shadow-md transition-transform hover:scale-[1.02]"
+            className="inline-flex items-center gap-2 rounded-2xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-violet-700"
           >
             <FileCode2 className="h-4 w-4" />
             API Schema Explorer
           </Link>
-        </div>
-      </div>
+        }
+      />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
@@ -99,10 +85,14 @@ export function AdminOverview() {
         />
       </div>
 
-      <PageHeader
-        title="Tezkor nazorat"
-        subtitle="Muassasa bo'yicha asosiy ko'rsatkichlar va so'nggi yangiliklar"
-      />
+      <div>
+        <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+          Tezkor nazorat
+        </h2>
+        <p className="text-xs text-slate-500 dark:text-slate-400">
+          Muassasa bo'yicha asosiy ko'rsatkichlar va so'nggi yangiliklar
+        </p>
+      </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>

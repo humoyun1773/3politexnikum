@@ -20,7 +20,6 @@ import {
   PanelLeftOpen,
   Search,
   Settings,
-  ShieldCheck,
   Sun,
   Target,
   UserCheck,
@@ -50,33 +49,21 @@ const PORTAL_META: Record<
   UserRole,
   {
     title: string;
-    subtitle: string;
-    badgeLabel: string;
-    gradient: string;
     activeItem: string;
   }
 > = {
   student: {
     title: 'Talaba kabineti',
-    subtitle: "O'quv jarayoni va natijalar",
-    badgeLabel: 'Talaba',
-    gradient: 'from-indigo-600 via-blue-600 to-cyan-500',
     activeItem:
       'bg-gradient-to-r from-indigo-600 to-sky-500 text-white shadow-md shadow-indigo-500/25',
   },
   teacher: {
     title: "O'qituvchi kabineti",
-    subtitle: 'Darslar, davomat va baholash',
-    badgeLabel: "O'qituvchi",
-    gradient: 'from-emerald-600 via-teal-600 to-cyan-500',
     activeItem:
       'bg-gradient-to-r from-emerald-600 to-teal-500 text-white shadow-md shadow-emerald-500/25',
   },
   admin: {
     title: 'Admin boshqaruv',
-    subtitle: 'Muassasa va tizim nazorati',
-    badgeLabel: 'Administrator',
-    gradient: 'from-violet-600 via-indigo-600 to-blue-600',
     activeItem:
       'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-md shadow-violet-500/25',
   },
@@ -273,62 +260,33 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
             </div>
           )}
 
-          {/* Portal Banner / Switcher */}
-          <div className={`px-3.5 pt-3.5 ${collapsed ? 'lg:px-2.5' : ''}`}>
-            {collapsed ? (
-              <div
-                title={`${displayName} • ${meta.badgeLabel}`}
-                className={`hidden h-11 w-full items-center justify-center rounded-2xl bg-gradient-to-br ${meta.gradient} text-white shadow-md lg:flex`}
-              >
-                <ShieldCheck className="h-5 w-5" />
+          {/* Portal Switcher (only if user has multiple roles) */}
+          {availablePortals.length > 1 && (
+            <div className={`px-3.5 pt-3.5 ${collapsed ? 'lg:hidden' : ''}`}>
+              <div className="grid grid-cols-3 gap-1 rounded-2xl bg-slate-100 p-1 dark:bg-white/[0.05]">
+                {(['student', 'teacher', 'admin'] as UserRole[]).map((p) => {
+                  const enabled = availablePortals.includes(p);
+                  const active = portal === p;
+                  return (
+                    <button
+                      key={p}
+                      disabled={!enabled}
+                      onClick={() => handlePortalSwitch(p)}
+                      className={`rounded-xl py-1.5 text-[11px] font-semibold transition-all ${
+                        active
+                          ? 'bg-white text-indigo-600 shadow-xs dark:bg-[#192236] dark:text-indigo-300'
+                          : enabled
+                            ? 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                            : 'cursor-not-allowed opacity-40'
+                      }`}
+                    >
+                      {p === 'student' ? 'Talaba' : p === 'teacher' ? 'Ustoz' : 'Admin'}
+                    </button>
+                  );
+                })}
               </div>
-            ) : null}
-
-            <div className={collapsed ? 'lg:hidden' : ''}>
-              <div
-                className={`rounded-2xl bg-gradient-to-br ${meta.gradient} p-3.5 text-white shadow-md`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-semibold backdrop-blur-xs">
-                    <ShieldCheck className="h-3.5 w-3.5" />
-                    {meta.badgeLabel}
-                  </span>
-                  {profile?.group && (
-                    <span className="text-[11px] font-semibold text-white/95">
-                      {profile.group}
-                    </span>
-                  )}
-                </div>
-                <p className="mt-2 truncate text-sm font-bold">{displayName}</p>
-                <p className="text-[11px] text-white/80">{meta.subtitle}</p>
-              </div>
-
-              {availablePortals.length > 1 && (
-                <div className="mt-3 grid grid-cols-3 gap-1 rounded-2xl bg-slate-100 p-1 dark:bg-white/[0.05]">
-                  {(['student', 'teacher', 'admin'] as UserRole[]).map((p) => {
-                    const enabled = availablePortals.includes(p);
-                    const active = portal === p;
-                    return (
-                      <button
-                        key={p}
-                        disabled={!enabled}
-                        onClick={() => handlePortalSwitch(p)}
-                        className={`rounded-xl py-1.5 text-[11px] font-semibold transition-all ${
-                          active
-                            ? 'bg-white text-indigo-600 shadow-xs dark:bg-[#192236] dark:text-indigo-300'
-                            : enabled
-                              ? 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
-                              : 'cursor-not-allowed opacity-40'
-                        }`}
-                      >
-                        {p === 'student' ? 'Talaba' : p === 'teacher' ? 'Ustoz' : 'Admin'}
-                      </button>
-                    );
-                  })}
-                </div>
-              )}
             </div>
-          </div>
+          )}
 
           {/* Navigation links */}
           <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">

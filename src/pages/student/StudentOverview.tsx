@@ -12,14 +12,12 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
-  Avatar,
   Badge,
   Card,
   PageHeader,
   SkeletonCard,
   StatCard,
 } from '@/components/common/UI';
-import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
 import {
   attendanceService,
@@ -35,7 +33,6 @@ import {
 import { formatDateUz, formatTimeShort, normalizeBool } from '@/utils/format';
 
 export function StudentOverview() {
-  const { profile, user } = useAuth();
   const toast = useToast();
 
   const [dashboard, setDashboard] = useState<StudentDashboardResponse | null>(null);
@@ -72,7 +69,6 @@ export function StudentOverview() {
     };
   }, [toast]);
 
-  const studentInfo = dashboard?.profile || dashboard?.student || profile;
   const stats = dashboard?.stats || {};
   const attendancePct =
     stats.attendance_percent ??
@@ -82,47 +78,18 @@ export function StudentOverview() {
 
   return (
     <div className="space-y-6 animate-fade-up">
-      {/* Hero Banner */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-indigo-600 via-sky-600 to-emerald-500 p-6 text-white shadow-lg sm:p-8">
-        <div className="pointer-events-none absolute -top-16 -right-16 h-64 w-64 rounded-full bg-white/15 blur-2xl" />
-        <div className="relative z-10 flex flex-col justify-between gap-6 md:flex-row md:items-center">
-          <div className="flex items-center gap-4">
-            <Avatar
-              src={studentInfo?.avatar}
-              name={studentInfo?.full_name || user?.username}
-              size="xl"
-            />
-            <div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-0.5 text-xs font-semibold backdrop-blur-xs">
-                {studentInfo?.group || 'Talaba'} • {studentInfo?.course || 1}-kurs
-              </span>
-              <h1 className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">
-                {dashboard?.greeting ||
-                  `Salom, ${studentInfo?.full_name || user?.username || 'Talaba'}!`}
-              </h1>
-              <p className="mt-1 text-sm text-white/85">
-                {studentInfo?.direction || '3-Politexnikum Talaba kabineti'}
-              </p>
-            </div>
-          </div>
-
-          {nextLesson && (
-            <div className="rounded-2xl border border-white/25 bg-white/15 p-4 backdrop-blur-md md:min-w-64">
-              <p className="flex items-center gap-1.5 text-xs font-semibold text-white/80 uppercase">
-                <CalendarClock className="h-3.5 w-3.5" /> Keyingi dars
-              </p>
-              <p className="mt-1 font-display text-base font-bold">
-                {nextLesson.subject}
-              </p>
-              <p className="mt-0.5 text-xs text-white/85">
-                {nextLesson.weekday_name} • {formatTimeShort(nextLesson.start_time)}–
-                {formatTimeShort(nextLesson.end_time)}
-                {nextLesson.room ? ` • ${nextLesson.room}-xona` : ''}
-              </p>
-            </div>
-          )}
-        </div>
-      </div>
+      <PageHeader
+        title="Bosh sahifa"
+        subtitle="O'quv ko'rsatkichlaringiz, bugungi darslar va topshiriqlar sharhi"
+        actions={
+          nextLesson ? (
+            <Badge variant="indigo" className="px-3 py-1.5">
+              <CalendarClock className="h-3.5 w-3.5" />
+              Keyingi dars: {nextLesson.subject} ({formatTimeShort(nextLesson.start_time)})
+            </Badge>
+          ) : undefined
+        }
+      />
 
       {/* KPI Grid */}
       {loading ? (
@@ -165,10 +132,14 @@ export function StudentOverview() {
         </div>
       )}
 
-      <PageHeader
-        title="Kunlik sharh"
-        subtitle="Bugungi darslar, yaqinlashayotgan topshiriqlar va so'nggi baholar"
-      />
+      <div>
+        <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+          Kunlik sharh
+        </h2>
+        <p className="text-xs text-slate-500 dark:text-slate-400">
+          Bugungi darslar, yaqinlashayotgan topshiriqlar va so'nggi baholar
+        </p>
+      </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
         {/* Today's schedule */}

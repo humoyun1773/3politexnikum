@@ -10,7 +10,6 @@ import {
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Badge, Card, PageHeader, StatCard } from '@/components/common/UI';
-import { useAuth } from '@/context/AuthContext';
 import { communicationService, libraryService } from '@/services';
 import { Announcement, Book, TeacherClassSummary } from '@/types';
 import { formatDateUz } from '@/utils/format';
@@ -49,7 +48,6 @@ const TEACHER_CLASSES: TeacherClassSummary[] = [
 ];
 
 export function TeacherOverview() {
-  const { user } = useAuth();
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [books, setBooks] = useState<Book[]>([]);
   const [unread, setUnread] = useState(0);
@@ -75,29 +73,19 @@ export function TeacherOverview() {
 
   return (
     <div className="space-y-6 animate-fade-up">
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-600 p-6 text-white shadow-lg sm:p-8">
-        <div className="pointer-events-none absolute -top-16 -right-16 h-64 w-64 rounded-full bg-white/15 blur-2xl" />
-        <div className="relative z-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-0.5 text-xs font-semibold backdrop-blur-xs">
-              O'qituvchi kabineti
-            </span>
-            <h1 className="mt-2 font-display text-2xl font-extrabold sm:text-3xl">
-              Xush kelibsiz, {user?.username || "O'qituvchi"}!
-            </h1>
-            <p className="mt-1 text-sm text-white/85">
-              Dars jadvali, guruhlar davomati, topshiriqlarni baholash va kutubxona resurslari
-            </p>
-          </div>
+      <PageHeader
+        title="Bosh sahifa"
+        subtitle="Dars jadvali, guruhlar davomati, topshiriqlarni baholash va kutubxona resurslari"
+        actions={
           <Link
             to="/teacher/attendance"
-            className="inline-flex items-center gap-2 self-start rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-emerald-700 shadow-md transition-transform hover:scale-[1.02]"
+            className="inline-flex items-center gap-2 rounded-2xl bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700"
           >
             <CheckSquare className="h-4 w-4" />
             Davomat belgilash
           </Link>
-        </div>
-      </div>
+        }
+      />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
@@ -130,10 +118,14 @@ export function TeacherOverview() {
         />
       </div>
 
-      <PageHeader
-        title="Bugungi darslar va faoliyat"
-        subtitle="Tezkor boshqaruv va so'nggi e'lonlar"
-      />
+      <div>
+        <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
+          Bugungi darslar va faoliyat
+        </h2>
+        <p className="text-xs text-slate-500 dark:text-slate-400">
+          Tezkor boshqaruv va so'nggi e'lonlar
+        </p>
+      </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
