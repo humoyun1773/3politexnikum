@@ -1,17 +1,19 @@
 import { useEffect, useState } from 'react';
 import { Clock, GraduationCap, MapPin } from 'lucide-react';
 import { Badge, Card, EmptyState, PageHeader, SkeletonCard } from '@/components/common/UI';
-import { scheduleService } from '@/services';
+import { getApiErrorMessage, scheduleService } from '@/services';
 import { Lesson } from '@/types';
 
 export function TeacherClasses() {
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     let mounted = true;
     void scheduleService.getWeekSchedule()
       .then((data) => { if (mounted) setLessons(data); })
+      .catch((err) => { if (mounted) setError(getApiErrorMessage(err)); })
       .finally(() => { if (mounted) setLoading(false); });
     return () => { mounted = false; };
   }, []);
@@ -21,6 +23,8 @@ export function TeacherClasses() {
       <PageHeader title="Darslar va Guruhlar" subtitle="API orqali yuklangan dars jadvali va auditoriyalar" />
       {loading ? (
         <div className="grid gap-4 md:grid-cols-2"><SkeletonCard /><SkeletonCard /></div>
+      ) : error ? (
+        <EmptyState title="Jadvalni yuklab bo‘lmadi" description={error} />
       ) : lessons.length === 0 ? (
         <EmptyState title="Darslar topilmadi" description="Backend ushbu o‘qituvchi uchun jadval ma’lumotlarini qaytarmadi." />
       ) : (
