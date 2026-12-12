@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { Check, Loader2, Plus, Target, Trash2 } from 'lucide-react';
+import { Calendar, Check, Loader2, Plus, Target, Trash2 } from 'lucide-react';
 import { Card, EmptyState, PageHeader, SkeletonCard } from '@/components/common/UI';
 import { useToast } from '@/context/ToastContext';
 import { academicService, getApiErrorMessage } from '@/services';
@@ -77,6 +77,7 @@ export function StudentGoals() {
       <PageHeader
         title="Shaxsiy o'quv maqsadlar"
         subtitle="Semestr davomidagi shaxsiy rejalaringizni kuzatib boring"
+        icon={<Target className="h-5 w-5" />}
       />
 
       <Card>
@@ -162,7 +163,8 @@ export function StudentGoals() {
                   >
                     {goal.title}
                   </p>
-                  <p className="text-[11px] text-slate-400">
+                  <p className="mt-0.5 flex items-center gap-1 text-[11px] text-slate-400">
+                    <Calendar className="h-3 w-3" />
                     {formatDateUz(goal.created_at)}
                   </p>
                 </div>

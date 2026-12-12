@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Calendar, Clock, MapPin, User } from 'lucide-react';
+import { BookOpen, Calendar, CalendarDays, Clock, Layers, MapPin, User } from 'lucide-react';
 import { Badge, Card, EmptyState, PageHeader, SkeletonCard } from '@/components/common/UI';
 import { useToast } from '@/context/ToastContext';
 import { getApiErrorMessage, scheduleService } from '@/services';
@@ -55,16 +55,18 @@ export function StudentSchedule() {
       <PageHeader
         title="Dars jadvali"
         subtitle="Haftalik darslar, xonalar va o'qituvchilar bo'yicha to'liq jadval"
+        icon={<CalendarDays className="h-5 w-5" />}
         actions={
           <div className="flex flex-wrap gap-1.5 rounded-2xl border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900">
             <button
               onClick={() => setSelectedWeekday('all')}
-              className={`rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
+              className={`inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition-all ${
                 selectedWeekday === 'all'
                   ? 'bg-indigo-600 text-white'
                   : 'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800'
               }`}
             >
+              <Layers className="h-3.5 w-3.5" />
               Haftalik
             </button>
             {[1, 2, 3, 4, 5, 6].map((day) => (
@@ -126,7 +128,8 @@ export function StudentSchedule() {
           {sortedDays.map((day) => (
             <Card key={day}>
               <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3 dark:border-slate-800">
-                <h3 className="font-display text-base font-bold text-slate-900 dark:text-white">
+                <h3 className="flex items-center gap-2 font-display text-base font-bold text-slate-900 dark:text-white">
+                  <CalendarDays className="h-4 w-4 text-indigo-500" />
                   {grouped[day][0]?.weekday_name || WEEKDAYS_UZ[day]}
                 </h3>
                 <Badge variant="neutral">{grouped[day].length} ta dars</Badge>
@@ -138,7 +141,8 @@ export function StudentSchedule() {
                     className="flex items-start justify-between gap-3 rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/40"
                   >
                     <div className="space-y-1">
-                      <p className="font-semibold text-slate-900 dark:text-white">
+                      <p className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white">
+                        <BookOpen className="h-3.5 w-3.5 text-indigo-500" />
                         {lesson.subject}
                       </p>
                       <p className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">

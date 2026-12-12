@@ -46,7 +46,7 @@ export function AdminOverview() {
         actions={
           <Link
             to="/admin/api-health"
-            className="inline-flex items-center gap-2 rounded-2xl bg-violet-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-violet-700"
+            className="inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-indigo-500/20 transition-colors hover:bg-indigo-700"
           >
             <FileCode2 className="h-4 w-4" />
             API Schema Explorer
@@ -57,10 +57,10 @@ export function AdminOverview() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
           label="API Endpointlar"
-          value={schema?.endpointCount ?? 40}
-          hint={`${schema?.schemaCount ?? 26} ta schema modeli`}
+          value={schema?.endpointCount ?? '—'}
+          hint={`${schema?.schemaCount ?? 0} ta schema modeli`}
           icon={<Activity className="h-5 w-5" />}
-          accent="violet"
+          accent="indigo"
         />
         <StatCard
           label="Faol e'lonlar"
@@ -74,11 +74,11 @@ export function AdminOverview() {
           value={books.length}
           hint="Media resurslar"
           icon={<BookOpen className="h-5 w-5" />}
-          accent="emerald"
+          accent="indigo"
         />
         <StatCard
           label="Modullar / Teglar"
-          value={schema?.tags.length ?? 14}
+          value={schema?.tags.length ?? '—'}
           hint="Backend bo'limlari"
           icon={<Compass className="h-5 w-5" />}
           accent="sky"

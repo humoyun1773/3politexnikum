@@ -1,4 +1,4 @@
-export function PolitexLogo({
+  export function PolitexLogo({
   className = 'h-10 w-10',
   showText = false,
   subtitle = 'Unified Education Hub',

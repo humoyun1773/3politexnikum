@@ -1,11 +1,18 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
+  Award,
+  BookOpen,
+  Calendar,
   CheckCircle2,
   ClipboardList,
   Clock,
+  FileCheck2,
   FileUp,
+  HelpCircle,
+  Layers,
   Loader2,
   Send,
+  Wrench,
 } from 'lucide-react';
 import { FileDropzone, MediaPreviewModal } from '@/components/common/MediaComponents';
 import {
@@ -99,21 +106,35 @@ export function StudentAssignments() {
       <PageHeader
         title="Topshiriqlar va Nazorat ishlari"
         subtitle="Amaliy ishlar, testlar va BSB topshiriqlarini fayl yoki izoh bilan topshiring"
+        icon={<ClipboardList className="h-5 w-5" />}
         actions={
           <div className="flex flex-wrap gap-1 rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900">
-            {(['all', 'practice', 'control', 'test', 'bsb'] as const).map((k) => (
-              <button
-                key={k}
-                onClick={() => setFilterKind(k)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
-                  filterKind === k
-                    ? 'bg-indigo-600 text-white'
-                    : 'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800'
-                }`}
-              >
-                {KIND_LABELS[k]}
-              </button>
-            ))}
+            {(['all', 'practice', 'control', 'test', 'bsb'] as const).map((k) => {
+              const Icon =
+                k === 'all'
+                  ? Layers
+                  : k === 'practice'
+                    ? Wrench
+                    : k === 'control'
+                      ? FileCheck2
+                      : k === 'test'
+                        ? HelpCircle
+                        : Award;
+              return (
+                <button
+                  key={k}
+                  onClick={() => setFilterKind(k)}
+                  className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
+                    filterKind === k
+                      ? 'bg-indigo-600 text-white'
+                      : 'text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800'
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  {KIND_LABELS[k]}
+                </button>
+              );
+            })}
           </div>
         }
       />
@@ -154,9 +175,16 @@ export function StudentAssignments() {
                     <ClipboardList className="mt-0.5 h-4 w-4 shrink-0 text-indigo-500" />
                     <span>{item.title}</span>
                   </h3>
-                  <p className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Fan: {item.subject} • Muddat: {formatDateUz(item.due_date)}
-                  </p>
+                  <div className="mt-2 flex flex-wrap items-center gap-3 text-xs font-medium text-slate-500 dark:text-slate-400">
+                    <span className="inline-flex items-center gap-1">
+                      <BookOpen className="h-3.5 w-3.5 text-indigo-500" />
+                      {item.subject}
+                    </span>
+                    <span className="inline-flex items-center gap-1">
+                      <Calendar className="h-3.5 w-3.5 text-slate-400" />
+                      {formatDateUz(item.due_date)}
+                    </span>
+                  </div>
                 </div>
 
                 <div className="flex items-center justify-between border-t border-slate-100 pt-3 dark:border-slate-800">

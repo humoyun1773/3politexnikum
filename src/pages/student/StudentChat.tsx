@@ -61,6 +61,7 @@ export function StudentChat() {
       <PageHeader
         title={`Guruh chati${profile?.group ? ` • ${profile.group}` : ''}`}
         subtitle="Guruhdoshlar bilan tezkor muloqot (oxirgi 100 ta xabar)"
+        icon={<MessageSquare className="h-5 w-5" />}
         actions={
           <button
             onClick={() => void loadMessages()}

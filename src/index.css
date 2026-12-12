@@ -19,6 +19,12 @@
   body {
     font-family: var(--font-sans);
     transition: background-color 0.25s ease, color 0.25s ease;
+    background: #f5f7fb;
+  }
+
+  ::selection {
+    background: rgb(99 102 241 / 0.2);
+    color: #312e81;
   }
 
   h1, h2, h3, .font-display {
@@ -33,6 +39,20 @@
   html.dark select option {
     background-color: #0f172a;
     color: #f1f5f9;
+  }
+
+  button:not(:disabled),
+  a[href],
+  [role='button'],
+  summary,
+  select,
+  label[for] {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
   }
 }
 
@@ -68,4 +88,17 @@
 
 .animate-fade-up {
   animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.app-grid {
+  background-image:
+    linear-gradient(rgba(99, 102, 241, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(99, 102, 241, 0.035) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+html.dark .app-grid {
+  background-image:
+    linear-gradient(rgba(129, 140, 248, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(129, 140, 248, 0.045) 1px, transparent 1px);
 }

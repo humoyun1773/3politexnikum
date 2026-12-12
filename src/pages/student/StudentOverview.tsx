@@ -2,11 +2,15 @@ import { useEffect, useState } from 'react';
 import {
   ArrowRight,
   Award,
+  BarChart3,
   BookOpen,
   CalendarClock,
+  CalendarDays,
   CheckCircle2,
   ClipboardList,
   Clock,
+  LayoutDashboard,
+  MapPin,
   Megaphone,
   TrendingUp,
 } from 'lucide-react';
@@ -81,6 +85,7 @@ export function StudentOverview() {
       <PageHeader
         title="Bosh sahifa"
         subtitle="O'quv ko'rsatkichlaringiz, bugungi darslar va topshiriqlar sharhi"
+        icon={<LayoutDashboard className="h-5 w-5" />}
         actions={
           nextLesson ? (
             <Badge variant="indigo" className="px-3 py-1.5">
@@ -106,7 +111,7 @@ export function StudentOverview() {
             value={`${attendancePct}%`}
             hint={`${attSummary?.present ?? 0} kelgan • ${attSummary?.absent ?? 0} qoldirilgan`}
             icon={<CheckCircle2 className="h-5 w-5" />}
-            accent="emerald"
+            accent="indigo"
           />
           <StatCard
             label="O'rtacha baho"
@@ -127,7 +132,7 @@ export function StudentOverview() {
             value={stats.pending_assignments ?? dashboard?.upcoming_assignments?.length ?? 0}
             hint="Topshirish kutilmoqda"
             icon={<ClipboardList className="h-5 w-5" />}
-            accent="amber"
+            accent="sky"
           />
         </div>
       )}
@@ -145,7 +150,10 @@ export function StudentOverview() {
         {/* Today's schedule */}
         <Card className="lg:col-span-1">
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="font-display text-base font-bold">Bugungi darslar</h3>
+            <h3 className="flex items-center gap-2 font-display text-base font-bold">
+              <CalendarDays className="h-4 w-4 text-sky-500" />
+              Bugungi darslar
+            </h3>
             <Link
               to="/student/schedule"
               className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
@@ -165,10 +173,15 @@ export function StudentOverview() {
                   className="rounded-xl border border-slate-100 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-800/50"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-sm font-semibold text-slate-900 dark:text-white">
+                    <span className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
+                      <BookOpen className="h-3.5 w-3.5 text-indigo-500" />
                       {lesson.subject}
                     </span>
-                    {lesson.room && <Badge variant="sky">{lesson.room}</Badge>}
+                    {lesson.room && (
+                      <Badge variant="sky">
+                        <MapPin className="h-3 w-3" /> {lesson.room}
+                      </Badge>
+                    )}
                   </div>
                   <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
                     <Clock className="h-3.5 w-3.5" />
@@ -184,7 +197,10 @@ export function StudentOverview() {
         {/* Upcoming assignments */}
         <Card className="lg:col-span-1">
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="font-display text-base font-bold">Yaqin topshiriqlar</h3>
+            <h3 className="flex items-center gap-2 font-display text-base font-bold">
+              <ClipboardList className="h-4 w-4 text-amber-500" />
+              Yaqin topshiriqlar
+            </h3>
             <Link
               to="/student/assignments"
               className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
@@ -226,7 +242,10 @@ export function StudentOverview() {
         {/* Recent grades & announcements */}
         <Card className="lg:col-span-1">
           <div className="mb-4 flex items-center justify-between">
-            <h3 className="font-display text-base font-bold">So'nggi baholar</h3>
+            <h3 className="flex items-center gap-2 font-display text-base font-bold">
+              <BarChart3 className="h-4 w-4 text-emerald-500" />
+              So'nggi baholar
+            </h3>
             <Link
               to="/student/grades"
               className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"

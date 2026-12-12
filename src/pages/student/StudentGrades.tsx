@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Award, BarChart3, Filter } from 'lucide-react';
+import { Award, BarChart3, BookOpen, Calendar, CheckCircle2, Filter, Star } from 'lucide-react';
 import {
   Badge,
   Card,
@@ -64,6 +64,7 @@ export function StudentGrades() {
       <PageHeader
         title="Baholar va O'zlashtirish"
         subtitle="Barcha fanlardan olingan baholar va o'rtacha ball tahlili"
+        icon={<BarChart3 className="h-5 w-5" />}
         actions={
           <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 dark:border-slate-700 dark:bg-slate-900">
             <Filter className="h-4 w-4 text-slate-400" />
@@ -120,10 +121,26 @@ export function StudentGrades() {
             <table className="w-full text-left text-sm">
               <thead className="border-b border-slate-100 bg-slate-50/80 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:border-slate-800 dark:bg-slate-800/60 dark:text-slate-400">
                 <tr>
-                  <th className="px-5 py-3.5">Fan nomi</th>
-                  <th className="px-5 py-3.5">Sana</th>
-                  <th className="px-5 py-3.5">Holat</th>
-                  <th className="px-5 py-3.5 text-right">Baho</th>
+                  <th className="px-5 py-3.5">
+                    <span className="inline-flex items-center gap-1.5">
+                      <BookOpen className="h-3.5 w-3.5" /> Fan nomi
+                    </span>
+                  </th>
+                  <th className="px-5 py-3.5">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Calendar className="h-3.5 w-3.5" /> Sana
+                    </span>
+                  </th>
+                  <th className="px-5 py-3.5">
+                    <span className="inline-flex items-center gap-1.5">
+                      <CheckCircle2 className="h-3.5 w-3.5" /> Holat
+                    </span>
+                  </th>
+                  <th className="px-5 py-3.5 text-right">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Star className="h-3.5 w-3.5" /> Baho
+                    </span>
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 dark:divide-slate-800">

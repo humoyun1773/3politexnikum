@@ -12,7 +12,7 @@ export function Card({
 }) {
   return (
     <div
-      className={`rounded-3xl border border-slate-200/75 bg-white/95 p-5 shadow-[0_6px_24px_-12px_rgba(15,23,42,0.12)] backdrop-blur-sm transition-all duration-200 hover:shadow-[0_12px_30px_-12px_rgba(79,70,229,0.14)] dark:border-white/[0.08] dark:bg-[#101726]/95 dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.65)] ${className}`}
+      className={`rounded-[26px] border border-slate-200/80 bg-white/90 p-5 shadow-[0_12px_36px_-22px_rgba(15,23,42,0.28)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-[0_20px_44px_-22px_rgba(79,70,229,0.28)] dark:border-white/[0.08] dark:bg-[#101726]/95 dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.65)] dark:hover:border-indigo-500/30 ${className}`}
     >
       {children}
     </div>
@@ -158,7 +158,7 @@ export function Modal({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div
-        className="fixed inset-0 bg-slate-950/65 backdrop-blur-sm"
+        className="fixed inset-0 cursor-pointer bg-slate-950/65 backdrop-blur-sm"
         onClick={onClose}
       />
       <div
@@ -230,25 +230,35 @@ export function SkeletonCard({ rows = 3 }: { rows?: number }) {
 export function PageHeader({
   title,
   subtitle,
+  icon,
   actions,
 }: {
   title: string;
   subtitle?: string;
+  icon?: React.ReactNode;
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-      <div>
-        <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-          {title}
-        </h1>
-        {subtitle && (
-          <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-            {subtitle}
-          </p>
+    <div className="relative mb-6 flex flex-col gap-4 overflow-hidden rounded-[28px] border border-indigo-100/80 bg-gradient-to-br from-white via-white to-indigo-50/80 p-5 shadow-[0_16px_40px_-24px_rgba(79,70,229,0.24)] sm:flex-row sm:items-center sm:justify-between sm:p-6 dark:border-white/[0.08] dark:from-[#101726] dark:via-[#101726] dark:to-indigo-950/30">
+      <div className="pointer-events-none absolute -top-16 -right-10 h-40 w-40 rounded-full bg-indigo-500/10 blur-3xl" />
+      <div className="relative flex items-start gap-3.5">
+        {icon && (
+          <div className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500/15 to-sky-500/15 text-indigo-600 ring-1 ring-indigo-500/15 dark:from-indigo-500/20 dark:to-sky-500/20 dark:text-indigo-300 dark:ring-indigo-400/20">
+            {icon}
+          </div>
         )}
+        <div>
+          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+            {title}
+          </h1>
+          {subtitle && (
+            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+              {subtitle}
+            </p>
+          )}
+        </div>
       </div>
-      {actions && <div className="flex flex-wrap items-center gap-2.5">{actions}</div>}
+      {actions && <div className="relative flex flex-wrap items-center gap-2.5">{actions}</div>}
     </div>
   );
 }

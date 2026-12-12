@@ -3,6 +3,7 @@ import { BookOpen, ClipboardList, GraduationCap, Loader2, Search } from 'lucide-
 import { useNavigate } from 'react-router-dom';
 import { dashboardService } from '@/services';
 import { SearchResponse } from '@/types';
+import { useAuth } from '@/context/AuthContext';
 import { Modal } from './UI';
 
 export function GlobalSearchModal({
@@ -16,6 +17,7 @@ export function GlobalSearchModal({
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState<SearchResponse | null>(null);
   const navigate = useNavigate();
+  const { activePortal } = useAuth();
 
   useEffect(() => {
     if (!open) {
@@ -31,20 +33,26 @@ export function GlobalSearchModal({
       return;
     }
 
+    let cancelled = false;
     const timer = setTimeout(async () => {
       setLoading(true);
       try {
         const data = await dashboardService.search(trimmed);
-        setResults(data);
+        if (!cancelled) setResults(data);
       } catch {
-        setResults(null);
+        if (!cancelled) setResults(null);
       } finally {
-        setLoading(false);
+        if (!cancelled) setLoading(false);
       }
     }, 350);
 
-    return () => clearTimeout(timer);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
   }, [query]);
+
+  const portalPath = (path: string) => `/${activePortal}/${path}`;
 
   return (
     <Modal
@@ -85,7 +93,7 @@ export function GlobalSearchModal({
                     <button
                       key={subj.id ?? idx}
                       onClick={() => {
-                        navigate('/student/schedule');
+                        navigate(portalPath('schedule'));
                         onClose();
                       }}
                       className="flex w-full items-center justify-between rounded-xl border border-slate-100 px-3.5 py-2.5 text-left text-sm hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/60"
@@ -112,7 +120,7 @@ export function GlobalSearchModal({
                     <button
                       key={item.id}
                       onClick={() => {
-                        navigate('/student/assignments');
+                        navigate(portalPath('assignments'));
                         onClose();
                       }}
                       className="flex w-full items-center justify-between rounded-xl border border-slate-100 px-3.5 py-2.5 text-left text-sm hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/60"
@@ -144,7 +152,7 @@ export function GlobalSearchModal({
                     <button
                       key={book.id}
                       onClick={() => {
-                        navigate('/student/library');
+                        navigate(portalPath('library'));
                         onClose();
                       }}
                       className="flex w-full items-center justify-between rounded-xl border border-slate-100 px-3.5 py-2.5 text-left text-sm hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/60"

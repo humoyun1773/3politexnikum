@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { CalendarDays, CheckCircle2, Clock, UserX } from 'lucide-react';
+import { BookOpen, Calendar, CalendarDays, CheckCircle2, Clock, ListChecks, PieChart, UserCheck, UserX } from 'lucide-react';
 import {
   Badge,
   Card,
@@ -56,6 +56,7 @@ export function StudentAttendance() {
       <PageHeader
         title="Davomat tahlili"
         subtitle="Umumiy qatnashish foizi, fanlar kesimidagi ko'rsatkichlar va kunlik qaydlar"
+        icon={<UserCheck className="h-5 w-5" />}
       />
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -94,7 +95,8 @@ export function StudentAttendance() {
         <div className="grid gap-6 lg:grid-cols-2">
           {/* By Subject */}
           <Card>
-            <h3 className="mb-4 font-display text-base font-bold">
+            <h3 className="mb-4 flex items-center gap-2 font-display text-base font-bold">
+              <PieChart className="h-4 w-4 text-indigo-500" />
               Fanlar kesimida davomat
             </h3>
             {bySubject.length === 0 ? (
@@ -107,7 +109,8 @@ export function StudentAttendance() {
                 {bySubject.map((item, idx) => (
                   <div key={item.subject_id ?? idx} className="space-y-1.5">
                     <div className="flex items-center justify-between text-sm">
-                      <span className="font-semibold text-slate-800 dark:text-slate-200">
+                      <span className="flex items-center gap-2 font-semibold text-slate-800 dark:text-slate-200">
+                        <BookOpen className="h-3.5 w-3.5 text-indigo-500" />
                         {item.subject}
                       </span>
                       <span className="font-bold text-indigo-600 dark:text-indigo-400">
@@ -131,7 +134,8 @@ export function StudentAttendance() {
 
           {/* Chronological log */}
           <Card>
-            <h3 className="mb-4 font-display text-base font-bold">
+            <h3 className="mb-4 flex items-center gap-2 font-display text-base font-bold">
+              <ListChecks className="h-4 w-4 text-emerald-500" />
               So'nggi davomat yozuvlari
             </h3>
             {records.length === 0 ? (
@@ -150,7 +154,10 @@ export function StudentAttendance() {
                       <p className="text-sm font-semibold text-slate-900 dark:text-white">
                         {rec.subject}
                       </p>
-                      <p className="text-xs text-slate-500">{formatDateUz(rec.date)}</p>
+                      <p className="flex items-center gap-1.5 text-xs text-slate-500">
+                        <Calendar className="h-3 w-3" />
+                        {formatDateUz(rec.date)}
+                      </p>
                     </div>
                     <Badge
                       variant={

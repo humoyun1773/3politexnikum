@@ -75,18 +75,14 @@ export function LoginPage() {
           <button
             type="button"
             onClick={toggleDarkMode}
-            className="inline-flex items-center gap-2 rounded-2xl border border-slate-200/80 bg-slate-50 px-3.5 py-2 text-xs font-semibold text-slate-700 transition-all hover:border-indigo-300 hover:bg-white dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-white/[0.1]"
+            aria-label={darkMode ? "Yorug' rejimga o'tish" : "Qorong'i rejimga o'tish"}
+            title={darkMode ? "Yorug' rejim" : "Qorong'i rejim"}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-slate-200/80 bg-slate-50 text-slate-700 transition-all hover:border-indigo-300 hover:bg-white dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-white/[0.1]"
           >
             {darkMode ? (
-              <>
-                <Sun className="h-4 w-4 text-amber-400" />
-                <span>Yorug' rejim</span>
-              </>
+              <Sun className="h-4 w-4 text-amber-400" />
             ) : (
-              <>
-                <Moon className="h-4 w-4 text-indigo-600" />
-                <span>Qorong'i rejim</span>
-              </>
+              <Moon className="h-4 w-4 text-indigo-600" />
             )}
           </button>
         </div>

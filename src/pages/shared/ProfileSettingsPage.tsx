@@ -1,5 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Camera, KeyRound, Loader2, Save, Settings as SettingsIcon, User } from 'lucide-react';
+import {
+  Award,
+  Bell,
+  Camera,
+  Clock,
+  Globe,
+  KeyRound,
+  Loader2,
+  Lock,
+  Mail,
+  Moon,
+  Save,
+  Settings as SettingsIcon,
+  User,
+} from 'lucide-react';
 import { Avatar, Badge, Card, PageHeader } from '@/components/common/UI';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
@@ -138,11 +152,12 @@ export function ProfileSettingsPage({ showStudentProfile = true }: { showStudent
       <PageHeader
         title="Profil va Sozlamalar"
         subtitle="Shaxsiy ma'lumotlar, media avatar, interfeys tili va xavfsizlik"
+        icon={<SettingsIcon className="h-5 w-5" />}
       />
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-6 lg:grid-cols-12">
         {showStudentProfile && (
-          <Card>
+          <Card className="lg:col-span-7">
             <div className="flex items-center gap-2 border-b border-slate-100 pb-4 dark:border-slate-800">
               <User className="h-5 w-5 text-indigo-500" />
               <h3 className="font-display text-base font-bold">Shaxsiy profil</h3>
@@ -228,15 +243,19 @@ export function ProfileSettingsPage({ showStudentProfile = true }: { showStudent
         )}
 
         {/* Settings */}
-        <Card>
+        <Card className={showStudentProfile ? 'lg:col-span-5' : 'lg:col-span-12'}>
           <div className="flex items-center gap-2 border-b border-slate-100 pb-4 dark:border-slate-800">
-            <SettingsIcon className="h-5 w-5 text-emerald-500" />
+            <SettingsIcon className="h-5 w-5 text-indigo-500" />
             <h3 className="font-display text-base font-bold">Tizim sozlamalari</h3>
           </div>
+          <p className="mt-3 text-sm leading-6 text-slate-500 dark:text-slate-400">
+            Interfeys ko‘rinishi va xabarnomalarni o‘zingizga moslang.
+          </p>
 
           <form onSubmit={handleSaveSettings} className="mt-5 space-y-4">
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300">
+              <label className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                <Globe className="h-3.5 w-3.5 text-indigo-500" />
                 Interfeys tili
               </label>
               <select
@@ -256,17 +275,18 @@ export function ProfileSettingsPage({ showStudentProfile = true }: { showStudent
             </div>
 
             {[
-              { key: 'dark_mode', label: "Qorong'i rejim (Dark Mode)" },
-              { key: 'notifications_enabled', label: 'Bildirishnomalarni yoqish' },
-              { key: 'email_notifications', label: 'Email xabarnomalar' },
-              { key: 'deadline_reminders', label: 'Muddat eslatmalari' },
-              { key: 'grade_notifications', label: 'Baho qo‘yilganda xabar berish' },
+              { key: 'dark_mode', label: "Qorong'i rejim (Dark Mode)", icon: <Moon className="h-4 w-4 text-indigo-500" /> },
+              { key: 'notifications_enabled', label: 'Bildirishnomalarni yoqish', icon: <Bell className="h-4 w-4 text-sky-500" /> },
+              { key: 'email_notifications', label: 'Email xabarnomalar', icon: <Mail className="h-4 w-4 text-emerald-500" /> },
+              { key: 'deadline_reminders', label: 'Muddat eslatmalari', icon: <Clock className="h-4 w-4 text-amber-500" /> },
+              { key: 'grade_notifications', label: 'Baho qo‘yilganda xabar berish', icon: <Award className="h-4 w-4 text-violet-500" /> },
             ].map((item) => (
               <label
                 key={item.key}
                 className="flex cursor-pointer items-center justify-between rounded-xl border border-slate-100 px-3.5 py-2.5 hover:bg-slate-50 dark:border-slate-800 dark:hover:bg-slate-800/50"
               >
-                <span className="text-sm font-medium text-slate-700 dark:text-slate-200">
+                <span className="flex items-center gap-2.5 text-sm font-medium text-slate-700 dark:text-slate-200">
+                  {item.icon}
                   {item.label}
                 </span>
                 <input
@@ -285,7 +305,7 @@ export function ProfileSettingsPage({ showStudentProfile = true }: { showStudent
             <button
               type="submit"
               disabled={savingSettings}
-              className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-indigo-500/20 transition-colors hover:bg-indigo-700 disabled:opacity-60"
             >
               {savingSettings ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -298,7 +318,7 @@ export function ProfileSettingsPage({ showStudentProfile = true }: { showStudent
         </Card>
 
         {/* Change Password */}
-        <Card className={!showStudentProfile ? 'lg:col-span-2' : 'lg:col-span-2'}>
+        <Card className="lg:col-span-12">
           <div className="flex items-center gap-2 border-b border-slate-100 pb-4 dark:border-slate-800">
             <KeyRound className="h-5 w-5 text-amber-500" />
             <h3 className="font-display text-base font-bold">Parolni o'zgartirish</h3>
@@ -309,7 +329,8 @@ export function ProfileSettingsPage({ showStudentProfile = true }: { showStudent
             className="mt-5 grid gap-4 sm:grid-cols-3 sm:items-end"
           >
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300">
+              <label className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                <Lock className="h-3.5 w-3.5 text-slate-400" />
                 Joriy parol
               </label>
               <input
@@ -321,7 +342,8 @@ export function ProfileSettingsPage({ showStudentProfile = true }: { showStudent
               />
             </div>
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-600 dark:text-slate-300">
+              <label className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                <KeyRound className="h-3.5 w-3.5 text-slate-400" />
                 Yangi parol
               </label>
               <input
@@ -335,9 +357,13 @@ export function ProfileSettingsPage({ showStudentProfile = true }: { showStudent
             <button
               type="submit"
               disabled={savingPassword}
-              className="inline-flex h-[42px] items-center justify-center gap-2 rounded-xl bg-slate-900 px-5 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60 dark:bg-indigo-600 dark:hover:bg-indigo-700"
+              className="inline-flex h-[42px] items-center justify-center gap-2 rounded-xl bg-indigo-600 px-5 text-sm font-semibold text-white shadow-sm shadow-indigo-500/20 transition-colors hover:bg-indigo-700 disabled:opacity-60"
             >
-              {savingPassword && <Loader2 className="h-4 w-4 animate-spin" />}
+              {savingPassword ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <KeyRound className="h-4 w-4" />
+              )}
               Parolni yangilash
             </button>
           </form>

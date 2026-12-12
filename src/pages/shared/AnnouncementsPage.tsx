@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Globe, Megaphone, User, Users } from 'lucide-react';
+import { Clock, Globe, Layers, Megaphone, User, Users } from 'lucide-react';
 import { Badge, Card, EmptyState, PageHeader, SkeletonCard } from '@/components/common/UI';
 import { useToast } from '@/context/ToastContext';
 import { communicationService, getApiErrorMessage } from '@/services';
@@ -41,22 +41,24 @@ export function AnnouncementsPage() {
       <PageHeader
         title="E'lonlar taxtasi"
         subtitle="Umumiy muassasa va guruhga oid barcha muhim xabarlar"
+        icon={<Megaphone className="h-5 w-5" />}
         actions={
           <div className="flex rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900">
             {[
-              { id: 'all', label: 'Barchasi' },
-              { id: 'global', label: 'Umumiy' },
-              { id: 'group', label: 'Guruh' },
+              { id: 'all', label: 'Barchasi', icon: <Layers className="h-3.5 w-3.5" /> },
+              { id: 'global', label: 'Umumiy', icon: <Globe className="h-3.5 w-3.5" /> },
+              { id: 'group', label: 'Guruh', icon: <Users className="h-3.5 w-3.5" /> },
             ].map((tab) => (
               <button
                 key={tab.id}
                 onClick={() => setFilter(tab.id as 'all' | 'group' | 'global')}
-                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
+                className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   filter === tab.id
                     ? 'bg-indigo-600 text-white shadow-xs'
                     : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                 }`}
               >
+                {tab.icon}
                 {tab.label}
               </button>
             ))}
@@ -91,7 +93,8 @@ export function AnnouncementsPage() {
                       </>
                     )}
                   </Badge>
-                  <span className="text-xs text-slate-400">
+                  <span className="inline-flex items-center gap-1 text-xs text-slate-400">
+                    <Clock className="h-3 w-3" />
                     {formatDateTimeUz(item.created_at)}
                   </span>
                 </div>

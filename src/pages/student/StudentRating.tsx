@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Award, Crown, Medal, Users } from 'lucide-react';
+import { Award, Crown, Globe, Medal, Star, Trophy, Users } from 'lucide-react';
 import {
   Avatar,
   Badge,
@@ -50,16 +50,18 @@ export function StudentRating() {
       <PageHeader
         title="Talabalar reytingi"
         subtitle="O'rtacha baholar asosida TOP-20 talabalar va sizning o'rningiz"
+        icon={<Trophy className="h-5 w-5" />}
         actions={
           <div className="flex rounded-xl border border-slate-200 bg-white p-1 dark:border-slate-800 dark:bg-slate-900">
             <button
               onClick={() => setScope('all')}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
+              className={`inline-flex items-center gap-1.5 rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
                 scope === 'all'
                   ? 'bg-indigo-600 text-white'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400'
               }`}
             >
+              <Globe className="h-3.5 w-3.5" />
               Umumiy (TOP 20)
             </button>
             <button
@@ -156,7 +158,9 @@ export function StudentRating() {
                     </div>
                   </div>
 
-                  <Badge variant={rank <= 3 ? 'emerald' : 'sky'}>{score} ball</Badge>
+                  <Badge variant={rank <= 3 ? 'emerald' : 'sky'}>
+                    <Star className="h-3 w-3" /> {score} ball
+                  </Badge>
                 </div>
               );
             })}

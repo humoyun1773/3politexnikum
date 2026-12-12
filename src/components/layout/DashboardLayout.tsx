@@ -29,7 +29,7 @@ import {
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { PolitexLogo } from '@/assets/BrandMedia';
 import { GlobalSearchModal } from '@/components/common/GlobalSearchModal';
-import { Avatar, Badge } from '@/components/common/UI';
+import { Avatar, Badge, Modal } from '@/components/common/UI';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
 import { communicationService, userService } from '@/services';
@@ -60,12 +60,12 @@ const PORTAL_META: Record<
   teacher: {
     title: "O'qituvchi kabineti",
     activeItem:
-      'bg-gradient-to-r from-emerald-600 to-teal-500 text-white shadow-md shadow-emerald-500/25',
+      'bg-gradient-to-r from-indigo-600 to-sky-500 text-white shadow-md shadow-indigo-500/25',
   },
   admin: {
     title: 'Admin boshqaruv',
     activeItem:
-      'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-md shadow-violet-500/25',
+      'bg-gradient-to-r from-indigo-600 to-sky-500 text-white shadow-md shadow-indigo-500/25',
   },
 };
 
@@ -79,6 +79,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
     return localStorage.getItem(SIDEBAR_STORAGE_KEY) === 'true';
   });
   const [searchOpen, setSearchOpen] = useState(false);
+  const [logoutOpen, setLogoutOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
 
   useEffect(() => {
@@ -190,11 +191,11 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
   const displayName = profile?.full_name || user?.username || 'Foydalanuvchi';
 
   return (
-    <div className="min-h-screen bg-[#F3F6FB] text-slate-900 dark:bg-[#080C16] dark:text-slate-100">
+    <div className="app-grid min-h-screen bg-[#f5f7fb] text-slate-900 dark:bg-[#070b14] dark:text-slate-100">
       {/* Subtle ambient background accents */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
-        <div className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-indigo-500/[0.06] blur-3xl dark:bg-indigo-500/[0.09]" />
-        <div className="absolute top-1/3 -right-40 h-96 w-96 rounded-full bg-sky-500/[0.06] blur-3xl dark:bg-emerald-500/[0.07]" />
+        <div className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-indigo-500/[0.08] blur-3xl dark:bg-indigo-500/[0.12]" />
+        <div className="absolute top-1/3 -right-40 h-96 w-96 rounded-full bg-cyan-500/[0.07] blur-3xl dark:bg-cyan-500/[0.09]" />
       </div>
 
       {/* Mobile backdrop */}
@@ -208,13 +209,13 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
       <div className="relative z-10 mx-auto flex max-w-[1600px] gap-4 p-3 sm:p-4 lg:gap-5 lg:p-5">
         {/* Floating Rounded Sidebar */}
         <aside
-          className={`fixed inset-y-3 left-3 z-50 flex flex-col rounded-3xl border border-slate-200/80 bg-white/95 shadow-[0_14px_40px_-14px_rgba(15,23,42,0.16)] backdrop-blur-xl transition-all duration-300 ease-out lg:sticky lg:top-5 lg:h-[calc(100vh-2.5rem)] lg:translate-x-0 dark:border-white/[0.08] dark:bg-[#101726]/95 dark:shadow-[0_16px_44px_-16px_rgba(0,0,0,0.75)] ${
+          className={`fixed inset-y-3 left-3 z-50 flex flex-col rounded-[28px] border border-slate-200/80 bg-white/95 shadow-[0_20px_55px_-24px_rgba(15,23,42,0.28)] ring-1 ring-indigo-500/[0.04] backdrop-blur-xl transition-all duration-300 ease-out lg:sticky lg:top-5 lg:h-[calc(100vh-2.5rem)] lg:translate-x-0 dark:border-white/[0.08] dark:bg-[#0d1526] dark:shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] dark:ring-indigo-400/10 ${
             mobileOpen ? 'translate-x-0' : '-translate-x-[115%]'
           } ${collapsed ? 'w-72 lg:w-[82px]' : 'w-72'}`}
         >
           {/* Sidebar Header */}
           <div
-            className={`flex items-center border-b border-slate-100 px-4 py-4 dark:border-white/[0.07] ${
+            className={`flex items-center border-b border-slate-100 px-4 py-4 dark:border-white/[0.08] ${
               collapsed ? 'lg:justify-center lg:px-2' : 'justify-between'
             }`}
           >
@@ -232,7 +233,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
               <button
                 onClick={() => setCollapsed(true)}
                 title="Sidebarni yopish"
-                className="hidden rounded-xl p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 lg:inline-flex dark:hover:bg-white/[0.06] dark:hover:text-slate-200"
+                className="hidden rounded-xl p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 lg:inline-flex dark:hover:bg-white/[0.08] dark:hover:text-white"
               >
                 <PanelLeftClose className="h-4 w-4" />
               </button>
@@ -241,7 +242,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
             {/* Mobile close button */}
             <button
               onClick={() => setMobileOpen(false)}
-              className="rounded-xl p-2 text-slate-400 hover:bg-slate-100 lg:hidden dark:hover:bg-white/[0.06]"
+              className="rounded-xl p-2 text-slate-400 hover:bg-slate-100 lg:hidden dark:hover:bg-white/[0.08]"
             >
               <X className="h-5 w-5" />
             </button>
@@ -253,7 +254,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
               <button
                 onClick={() => setCollapsed(false)}
                 title="Sidebarni ochish"
-                className="rounded-xl border border-slate-200/80 bg-slate-50 p-2 text-slate-500 transition-colors hover:border-indigo-300 hover:text-indigo-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:text-indigo-400"
+                className="rounded-xl border border-slate-200/80 bg-slate-50 p-2 text-slate-500 transition-colors hover:border-indigo-300 hover:text-indigo-600 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300 dark:hover:border-indigo-400/50 dark:hover:text-indigo-300"
               >
                 <PanelLeftOpen className="h-4 w-4" />
               </button>
@@ -263,7 +264,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
           {/* Portal Switcher (only if user has multiple roles) */}
           {availablePortals.length > 1 && (
             <div className={`px-3.5 pt-3.5 ${collapsed ? 'lg:hidden' : ''}`}>
-              <div className="grid grid-cols-3 gap-1 rounded-2xl bg-slate-100 p-1 dark:bg-white/[0.05]">
+              <div className="grid grid-cols-3 gap-1 rounded-2xl bg-slate-100 p-1 dark:bg-black/20">
                 {(['student', 'teacher', 'admin'] as UserRole[]).map((p) => {
                   const enabled = availablePortals.includes(p);
                   const active = portal === p;
@@ -274,7 +275,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
                       onClick={() => handlePortalSwitch(p)}
                       className={`rounded-xl py-1.5 text-[11px] font-semibold transition-all ${
                         active
-                          ? 'bg-white text-indigo-600 shadow-xs dark:bg-[#192236] dark:text-indigo-300'
+                          ? 'bg-indigo-500 text-white shadow-lg shadow-indigo-500/20'
                           : enabled
                             ? 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
                             : 'cursor-not-allowed opacity-40'
@@ -304,8 +305,8 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
                       : 'justify-between px-3.5 py-2.5'
                   } ${
                     isActive
-                      ? meta.activeItem
-                      : 'text-slate-600 hover:bg-slate-100/90 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.06] dark:hover:text-slate-100'
+                      ? `${meta.activeItem} ring-1 ring-white/20`
+                      : 'text-slate-600 hover:bg-slate-100/90 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.07] dark:hover:text-white'
                   }`
                 }
               >
@@ -332,9 +333,9 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
           </nav>
 
           {/* Footer logout */}
-          <div className="border-t border-slate-100 p-3 dark:border-white/[0.07]">
+          <div className="border-t border-slate-100 p-3 dark:border-white/[0.08]">
             <button
-              onClick={handleLogout}
+              onClick={() => setLogoutOpen(true)}
               title={collapsed ? 'Tizimdan chiqish' : undefined}
               className={`group flex w-full items-center gap-3 rounded-2xl border border-rose-200/80 bg-rose-50/70 px-3 py-2.5 text-sm font-semibold text-rose-600 transition-all duration-200 hover:border-rose-500 hover:bg-rose-500 hover:text-white hover:shadow-md hover:shadow-rose-500/20 dark:border-rose-500/20 dark:bg-rose-500/[0.08] dark:text-rose-300 dark:hover:border-rose-500 dark:hover:bg-rose-600 dark:hover:text-white ${
                 collapsed ? 'lg:justify-center lg:px-0' : ''
@@ -351,7 +352,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
         {/* Main Content Column */}
         <div className="flex min-w-0 flex-1 flex-col gap-4 lg:gap-5">
           {/* Floating Rounded Navbar (Topbar) */}
-          <header className="sticky top-3 z-30 flex h-16 items-center justify-between gap-3 rounded-3xl border border-slate-200/80 bg-white/90 px-4 shadow-[0_8px_30px_-14px_rgba(15,23,42,0.12)] backdrop-blur-xl sm:top-4 sm:px-5 lg:top-5 dark:border-white/[0.08] dark:bg-[#101726]/90 dark:shadow-[0_12px_32px_-16px_rgba(0,0,0,0.7)]">
+          <header className="sticky top-3 z-30 flex h-16 items-center justify-between gap-3 rounded-[24px] border border-white/70 bg-white/85 px-4 shadow-[0_14px_40px_-20px_rgba(15,23,42,0.25)] backdrop-blur-xl sm:top-4 sm:px-5 lg:top-5 dark:border-white/[0.08] dark:bg-[#101726]/90 dark:shadow-[0_12px_32px_-16px_rgba(0,0,0,0.7)]">
             <div className="flex items-center gap-2.5">
               {/* Mobile Sidebar Toggle */}
               <button
@@ -397,19 +398,14 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
               {/* Theme Switch Pill */}
               <button
                 onClick={handleThemeToggle}
-                title={darkMode ? "Yorug' rejimga o'tish" : "Qorong'i rejimga o'tish"}
-                className="inline-flex items-center gap-2 rounded-2xl border border-slate-200/80 bg-slate-50/90 px-3 py-2 text-xs font-semibold text-slate-700 transition-all hover:border-indigo-300 hover:bg-white dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-white/[0.09]"
+                aria-label={darkMode ? "Yorug' rejimga o'tish" : "Qorong'i rejimga o'tish"}
+                title={darkMode ? "Yorug' rejim" : "Qorong'i rejim"}
+                className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-slate-200/80 bg-slate-50/90 text-slate-700 transition-all hover:border-indigo-300 hover:bg-white dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-white/[0.09]"
               >
                 {darkMode ? (
-                  <>
-                    <Sun className="h-4 w-4 text-amber-400" />
-                    <span className="hidden md:inline">Yorug'</span>
-                  </>
+                  <Sun className="h-4 w-4 text-amber-400" />
                 ) : (
-                  <>
-                    <Moon className="h-4 w-4 text-indigo-600" />
-                    <span className="hidden md:inline">Qorong'i</span>
-                  </>
+                  <Moon className="h-4 w-4 text-indigo-600" />
                 )}
               </button>
 
@@ -452,6 +448,36 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
       </div>
 
       <GlobalSearchModal open={searchOpen} onClose={() => setSearchOpen(false)} />
+
+      <Modal
+        open={logoutOpen}
+        onClose={() => setLogoutOpen(false)}
+        title="Tizimdan chiqish"
+        subtitle="Joriy sessiyani yakunlashni tasdiqlang."
+        maxWidth="max-w-md"
+      >
+        <div className="space-y-5">
+          <div className="rounded-2xl border border-rose-100 bg-rose-50/80 p-4 text-sm leading-6 text-rose-700 dark:border-rose-500/20 dark:bg-rose-500/10 dark:text-rose-200">
+            Tizimdan chiqsangiz, dashboardga kirish uchun qaytadan login qilishingiz kerak bo‘ladi.
+          </div>
+          <div className="flex justify-end gap-2.5">
+            <button
+              type="button"
+              onClick={() => setLogoutOpen(false)}
+              className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-50 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/[0.06]"
+            >
+              Bekor qilish
+            </button>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-rose-700"
+            >
+              Ha, chiqish
+            </button>
+          </div>
+        </div>
+      </Modal>
     </div>
   );
 }

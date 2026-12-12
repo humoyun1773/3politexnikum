@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BookOpen, Download, Eye, FileText, Search } from 'lucide-react';
+import { BookOpen, Download, Eye, FileText, Search, User } from 'lucide-react';
 import { MediaPreviewModal } from '@/components/common/MediaComponents';
 import { Badge, Card, EmptyState, PageHeader, SkeletonCard } from '@/components/common/UI';
 import { useToast } from '@/context/ToastContext';
@@ -39,6 +39,7 @@ export function LibraryPage() {
       <PageHeader
         title="Elektron kutubxona & Media"
         subtitle="O'quv qo'llanmalar, darsliklar va elektron resurslarni ko'ring yoki yuklab oling"
+        icon={<BookOpen className="h-5 w-5" />}
         actions={
           <div className="relative w-full sm:w-72">
             <Search className="absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -82,8 +83,9 @@ export function LibraryPage() {
                     <h3 className="mt-2 line-clamp-2 font-display text-base font-bold text-slate-900 dark:text-white">
                       {book.title}
                     </h3>
-                    <p className="mt-1 truncate text-xs text-slate-500 dark:text-slate-400">
-                      {book.author || "Muallif ko'rsatilmagan"}
+                    <p className="mt-1 flex items-center gap-1.5 truncate text-xs text-slate-500 dark:text-slate-400">
+                      <User className="h-3.5 w-3.5 shrink-0 text-slate-400" />
+                      <span className="truncate">{book.author || "Muallif ko'rsatilmagan"}</span>
                     </p>
                   </div>
                 </div>
