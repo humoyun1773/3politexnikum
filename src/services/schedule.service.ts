@@ -25,11 +25,29 @@ export const scheduleService = {
   },
 
   async getNextLesson(): Promise<Lesson | null> {
-    const { data } = await apiClient.get<Lesson | null>('/api/schedule/next/');
-    if (!data || (typeof data === 'object' && !('subject' in data))) {
-      return null;
-    }
-    return data;
+    // The backend does not expose /api/schedule/next/. Derive the next lesson
+    // from the supported weekly schedule endpoint instead.
+    const lessons = await this.getWeekSchedule();
+    if (lessons.length === 0) return null;
+
+    const now = new Date();
+    const today = now.getDay() || 7;
+    const currentMinutes = now.getHours() * 60 + now.getMinutes();
+    const toMinutes = (value: string) => {
+      const [hours, minutes] = value.split(':').map(Number);
+      return (hours || 0) * 60 + (minutes || 0);
+    };
+
+    const upcoming = lessons
+      .map((lesson) => {
+        const dayOffset = (lesson.weekday - today + 7) % 7;
+        const time = toMinutes(lesson.start_time);
+        const isTodayAndPassed = dayOffset === 0 && time < currentMinutes;
+        return { lesson, sortKey: (isTodayAndPassed ? 7 : dayOffset) * 1440 + time };
+      })
+      .sort((a, b) => a.sortKey - b.sortKey);
+
+    return upcoming[0]?.lesson ?? null;
   },
 
   async getWeekSchedule(): Promise<Lesson[]> {

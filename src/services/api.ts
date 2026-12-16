@@ -121,6 +121,12 @@ export function getApiErrorMessage(
         if (Array.isArray(value) && value.length > 0) {
           return String(value[0]);
         }
+        if (value && typeof value === 'object') {
+          for (const nested of Object.values(value as Record<string, unknown>)) {
+            if (Array.isArray(nested) && nested.length > 0) return String(nested[0]);
+            if (typeof nested === 'string') return nested;
+          }
+        }
         if (typeof value === 'string') return value;
       }
     }
