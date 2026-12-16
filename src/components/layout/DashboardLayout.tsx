@@ -343,8 +343,8 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
         {/* Main Content Column */}
         <div className="flex min-w-0 flex-1 flex-col gap-4 lg:gap-5">
           {/* Floating Rounded Navbar (Topbar) */}
-          <header className="sticky top-3 z-30 flex h-16 items-center justify-between gap-3 rounded-[24px] border border-white/70 bg-white/85 px-4 shadow-[0_14px_40px_-20px_rgba(15,23,42,0.25)] backdrop-blur-xl sm:top-4 sm:px-5 lg:top-5 dark:border-white/[0.08] dark:bg-[#101726]/90 dark:shadow-[0_12px_32px_-16px_rgba(0,0,0,0.7)]">
-            <div className="flex items-center gap-2.5">
+          <header className="sticky top-3 z-30 flex h-16 items-center justify-between gap-2 rounded-[24px] border border-white/70 bg-white/85 px-3 shadow-[0_14px_40px_-20px_rgba(15,23,42,0.25)] backdrop-blur-xl sm:top-4 sm:gap-3 sm:px-5 lg:top-5 dark:border-white/[0.08] dark:bg-[#101726]/90 dark:shadow-[0_12px_32px_-16px_rgba(0,0,0,0.7)]">
+            <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-2.5">
               {/* Mobile Sidebar Toggle */}
               <button
                 onClick={() => setMobileOpen(true)}
@@ -370,10 +370,10 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
               {portal === 'student' ? (
                 <button
                   onClick={() => setSearchOpen(true)}
-                  className="flex items-center gap-2.5 rounded-2xl border border-slate-200/80 bg-slate-50/90 px-3.5 py-2 text-sm text-slate-500 transition-all hover:border-indigo-300 hover:bg-white sm:w-72 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-400 dark:hover:border-indigo-500/40 dark:hover:bg-white/[0.07]"
+                  className="flex min-w-0 flex-1 items-center gap-2 rounded-2xl border border-slate-200/80 bg-slate-50/90 px-3 py-2 text-sm text-slate-500 transition-all hover:border-indigo-300 hover:bg-white sm:w-72 sm:flex-none sm:gap-2.5 sm:px-3.5 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-400 dark:hover:border-indigo-500/40 dark:hover:bg-white/[0.07]"
                 >
                   <Search className="h-4 w-4 shrink-0 text-indigo-500" />
-                  <span className="truncate">Fan, topshiriq yoki kitob qidirish...</span>
+                  <span className="truncate">Qidirish...</span>
                 </button>
               ) : (
                 <div className="hidden items-center gap-2.5 sm:flex">
@@ -385,7 +385,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
               )}
             </div>
 
-            <div className="flex items-center gap-2 sm:gap-2.5">
+            <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
               {/* Theme Switch Pill */}
               <button
                 onClick={handleThemeToggle}

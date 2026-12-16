@@ -109,6 +109,10 @@ export function Avatar({
   const [imgError, setImgError] = React.useState(false);
   const resolved = resolveMediaUrl(src);
 
+  React.useEffect(() => {
+    setImgError(false);
+  }, [resolved]);
+
   const sizeClass =
     size === 'sm'
       ? 'h-8 w-8 text-xs'

@@ -20,6 +20,7 @@ import { useTheme } from '@/context/ThemeContext';
 import { useToast } from '@/context/ToastContext';
 import { getApiErrorMessage, userService } from '@/services';
 import { LanguageEnum, UserSettings } from '@/types';
+import { formatBytes, validateMediaFile } from '@/utils/media';
 
 export function ProfileSettingsPage({ showStudentProfile = true }: { showStudentProfile?: boolean }) {
   const { user, profile, refreshProfile } = useAuth();
@@ -201,7 +202,17 @@ export function ProfileSettingsPage({ showStudentProfile = true }: { showStudent
                     type="file"
                     accept="image/*"
                     className="hidden"
-                    onChange={(e) => setAvatarFile(e.target.files?.[0] || null)}
+                    onChange={(e) => {
+                      const chosen = e.target.files?.[0] || null;
+                      if (!chosen) return;
+                      const check = validateMediaFile(chosen, 'image/*', 5);
+                      if (!check.valid) {
+                        toast.error('Rasm mos kelmadi', check.error);
+                        e.target.value = '';
+                        return;
+                      }
+                      setAvatarFile(chosen);
+                    }}
                   />
                 </div>
                 <div className="space-y-1">
@@ -217,6 +228,20 @@ export function ProfileSettingsPage({ showStudentProfile = true }: { showStudent
                   </div>
                   {profile?.direction && (
                     <p className="text-xs text-slate-500">{profile.direction}</p>
+                  )}
+                  {avatarFile && (
+                    <div className="mt-1 flex items-center gap-2 text-xs text-indigo-600 dark:text-indigo-400">
+                      <span>
+                        Tanlandi: {avatarFile.name} ({formatBytes(avatarFile.size)})
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setAvatarFile(null)}
+                        className="font-semibold text-rose-500 hover:underline"
+                      >
+                        Bekor qilish
+                      </button>
+                    </div>
                   )}
                 </div>
               </div>
