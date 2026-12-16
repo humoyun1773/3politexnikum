@@ -5,6 +5,14 @@ export interface UserInfo {
   username: string;
   role: UserRole | string | null;
   roles: string[];
+  // Some API versions expose the Django-style flags instead of a reliable
+  // `role` value. Keep them optional so role resolution can use either shape.
+  is_staff?: boolean;
+  is_superuser?: boolean;
+  is_admin?: boolean;
+  is_teacher?: boolean;
+  is_student?: boolean;
+  user_type?: string | null;
 }
 
 export interface LoginInput {

@@ -1,44 +1,28 @@
 import { apiClient } from './api';
-import { OpenApiSummary } from '@/types';
-
-interface RawOpenApi {
-  info?: { title?: string; version?: string };
-  paths?: Record<
-    string,
-    Record<string, { summary?: string; tags?: string[]; operationId?: string }>
-  >;
-  components?: { schemas?: Record<string, unknown> };
-}
+import { AdminGroupRecord, AdminUserRecord } from '@/types';
 
 export const adminService = {
-  async getApiSchemaSummary(): Promise<OpenApiSummary> {
-    const { data } = await apiClient.get<RawOpenApi>('/api/schema/', {
-      params: { format: 'json' },
-    });
+  async getUsers(params?: { search?: string; role?: string; page?: number }): Promise<AdminUserRecord[]> {
+    const { data } = await apiClient.get<AdminUserRecord[] | { results?: AdminUserRecord[] }>('/api/admin/users/', { params });
+    return Array.isArray(data) ? data : data.results ?? [];
+  },
 
-    const paths: OpenApiSummary['paths'] = [];
-    const tagSet = new Set<string>();
+  async getUser(id: number | string): Promise<AdminUserRecord> {
+    const { data } = await apiClient.get<AdminUserRecord>(`/api/admin/users/${id}/`);
+    return data;
+  },
 
-    for (const [pathKey, methods] of Object.entries(data.paths || {})) {
-      for (const [method, op] of Object.entries(methods)) {
-        const tag = op.tags?.[0] || 'Umumiy';
-        tagSet.add(tag);
-        paths.push({
-          method: method.toUpperCase(),
-          path: pathKey,
-          summary: op.summary || op.operationId || pathKey,
-          tag,
-        });
-      }
-    }
+  async updateUser(id: number | string, payload: Partial<AdminUserRecord>): Promise<AdminUserRecord> {
+    const { data } = await apiClient.patch<AdminUserRecord>(`/api/admin/users/${id}/`, payload);
+    return data;
+  },
 
-    return {
-      title: data.info?.title || '3-Politexnikum Student Hub API',
-      version: data.info?.version || '1.0.0',
-      endpointCount: paths.length,
-      schemaCount: Object.keys(data.components?.schemas || {}).length,
-      tags: Array.from(tagSet),
-      paths,
-    };
+  async deleteUser(id: number | string): Promise<void> {
+    await apiClient.delete(`/api/admin/users/${id}/`);
+  },
+
+  async getGroups(params?: { search?: string; page?: number }): Promise<AdminGroupRecord[]> {
+    const { data } = await apiClient.get<AdminGroupRecord[] | { results?: AdminGroupRecord[] }>('/api/admin/groups/', { params });
+    return Array.isArray(data) ? data : data.results ?? [];
   },
 };

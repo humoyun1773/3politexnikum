@@ -8,7 +8,6 @@ import {
   CheckSquare,
   ClipboardList,
   Compass,
-  FileCode2,
   GraduationCap,
   LayoutDashboard,
   LogOut,
@@ -176,7 +175,6 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
       { to: '/admin/academic', label: 'Guruhlar va Fanlar', icon: <Compass className="h-[18px] w-[18px]" /> },
       { to: '/admin/announcements', label: "E'lonlar markazi", icon: <Megaphone className="h-[18px] w-[18px]" /> },
       { to: '/admin/library', label: 'Kutubxona & Media', icon: <BookOpen className="h-[18px] w-[18px]" /> },
-      { to: '/admin/api-health', label: 'API & Schema', icon: <FileCode2 className="h-[18px] w-[18px]" /> },
       {
         to: '/admin/notifications',
         label: 'Bildirishnomalar',

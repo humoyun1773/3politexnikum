@@ -43,17 +43,3 @@ export interface AdminGroupRecord {
   avgGrade: number;
   attendancePercent: number;
 }
-
-export interface OpenApiSummary {
-  title: string;
-  version: string;
-  endpointCount: number;
-  schemaCount: number;
-  tags: string[];
-  paths: Array<{
-    method: string;
-    path: string;
-    summary: string;
-    tag: string;
-  }>;
-}

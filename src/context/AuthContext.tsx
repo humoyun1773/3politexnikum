@@ -27,28 +27,35 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
-function normalizeRole(role?: string | null, roles?: string[]): UserRole {
-  const candidate = (role || roles?.[0] || 'student').toLowerCase();
-  if (candidate === 'admin' || candidate === 'superuser') return 'admin';
-  if (candidate === 'teacher' || candidate === 'instructor') return 'teacher';
+function normalizeRole(user: Partial<UserInfo>): UserRole {
+  // Prefer explicit permission flags when the backend provides them. This
+  // prevents a stale/incorrect `role` label from routing an account into the
+  // other portal.
+  if (user.is_superuser || user.is_admin || user.is_staff) return 'admin';
+  if (user.is_teacher) return 'teacher';
+  if (user.is_student) return 'student';
+
+  const candidates = [user.role, user.user_type, ...(user.roles || [])]
+    .filter(Boolean)
+    .map((value) => String(value).trim().toLowerCase());
+
+  // `roles` order is not guaranteed, so resolve the strongest role first.
+  if (candidates.some((value) => ['admin', 'administrator', 'superuser'].includes(value))) {
+    return 'admin';
+  }
+  if (candidates.some((value) => ['teacher', 'instructor'].includes(value))) {
+    return 'teacher';
+  }
   return 'student';
 }
 
 function extractAvailablePortals(user: UserInfo | null): UserRole[] {
   if (!user) return ['student'];
-  const set = new Set<UserRole>();
-  const primary = normalizeRole(user.role, user.roles);
-  set.add(primary);
 
-  for (const r of user.roles || []) {
-    set.add(normalizeRole(r));
-  }
-  // Admin can inspect all 3 dashboards seamlessly
-  if (set.has('admin')) {
-    set.add('teacher');
-    set.add('student');
-  }
-  return Array.from(set);
+  // Each account must stay inside its own portal.  Adding other portals here
+  // makes an admin account pass the student/teacher route guards and causes
+  // role-specific data to appear under the wrong dashboard.
+  return [normalizeRole(user)];
 }
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -105,7 +112,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     try {
       const me = await authService.me();
       setUser(me);
-      const primary = normalizeRole(me.role, me.roles);
+      const primary = normalizeRole(me);
       const portals = extractAvailablePortals(me);
       const savedPortal = tokenStorage.getActivePortal() as UserRole | null;
       const chosen =
@@ -113,9 +120,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setActivePortal(chosen);
 
       await Promise.all([
-        primary === 'student' || portals.includes('student')
-          ? refreshProfile()
-          : Promise.resolve(),
+        primary === 'student' ? refreshProfile() : Promise.resolve(),
         syncUserSettings(),
       ]);
     } catch {
@@ -145,8 +150,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const res = await authService.login(payload);
       tokenStorage.setTokens(res.access, res.refresh);
       setUser(res.user);
-      const primary = normalizeRole(res.user.role, res.user.roles);
+      const primary = normalizeRole(res.user);
       setActivePortal(primary);
+      if (primary !== 'student') {
+        setProfile(null);
+      }
       await Promise.all([
         primary === 'student' ? refreshProfile() : Promise.resolve(),
         syncUserSettings(),

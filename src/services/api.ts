@@ -78,13 +78,13 @@ apiClient.interceptors.response.use(
       isRefreshing = true;
 
       try {
-        const res = await axios.post<{ access: string }>(
+        const res = await axios.post<{ access: string; refresh?: string }>(
           `${API_BASE_URL}/api/auth/refresh/`,
           { refresh: refreshToken },
           { headers: { 'Content-Type': 'application/json' } }
         );
         const newAccess = res.data.access;
-        tokenStorage.setTokens(newAccess);
+        tokenStorage.setTokens(newAccess, res.data.refresh);
         processQueue(null, newAccess);
         if (originalRequest.headers) {
           originalRequest.headers.Authorization = `Bearer ${newAccess}`;

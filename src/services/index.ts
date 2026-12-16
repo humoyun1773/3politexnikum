@@ -9,3 +9,4 @@ export * from './communication.service';
 export * from './library.service';
 export * from './user.service';
 export * from './admin.service';
+export * from './teacher.service';

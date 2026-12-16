@@ -4,7 +4,6 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { DashboardLayout } from '@/components/layout/DashboardLayout';
 import { useAuth } from '@/context/AuthContext';
 import { AdminAcademic } from '@/pages/admin/AdminAcademic';
-import { AdminApiHealth } from '@/pages/admin/AdminApiHealth';
 import { AdminOverview } from '@/pages/admin/AdminOverview';
 import { AdminUsers } from '@/pages/admin/AdminUsers';
 import { LoginPage } from '@/pages/auth/LoginPage';
@@ -149,7 +148,6 @@ export function AppRouter() {
         <Route path="academic" element={<AdminAcademic />} />
         <Route path="announcements" element={<AnnouncementsPage />} />
         <Route path="library" element={<LibraryPage />} />
-        <Route path="api-health" element={<AdminApiHealth />} />
         <Route path="notifications" element={<NotificationsPage />} />
         <Route path="settings" element={<ProfileSettingsPage showStudentProfile={false} />} />
       </Route>
