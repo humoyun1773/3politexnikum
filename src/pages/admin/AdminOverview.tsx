@@ -2,30 +2,50 @@ import { useEffect, useState } from 'react';
 import { ArrowRight, BookOpen, Megaphone, Users } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Badge, Card, PageHeader, StatCard } from '@/components/common/UI';
-import { communicationService, libraryService } from '@/services';
-import { Announcement, Book } from '@/types';
+import { adminService, communicationService, libraryService } from '@/services';
+import { AdminUserRecord, Announcement, Book } from '@/types';
 import { formatDateUz } from '@/utils/format';
 
 export function AdminOverview() {
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [books, setBooks] = useState<Book[]>([]);
+  const [users, setUsers] = useState<AdminUserRecord[]>([]);
 
   useEffect(() => {
     let mounted = true;
     const load = async () => {
-      const [announcementsResult, booksResult] = await Promise.allSettled([
+      const [announcementsResult, booksResult, usersResult] = await Promise.allSettled([
         communicationService.getAnnouncements(),
         libraryService.getBooks(),
+        adminService.getUsers(),
       ]);
       if (!mounted) return;
       if (announcementsResult.status === 'fulfilled') setAnnouncements(announcementsResult.value);
       if (booksResult.status === 'fulfilled') setBooks(booksResult.value);
+      if (usersResult.status === 'fulfilled') setUsers(usersResult.value);
     };
     void load();
     return () => {
       mounted = false;
     };
   }, []);
+
+  const roleCounts = users.reduce<Record<AdminUserRecord['role'], number>>(
+    (counts, user) => {
+      counts[user.role] += 1;
+      return counts;
+    },
+    { student: 0, teacher: 0, admin: 0 }
+  );
+  const totalUsers = users.length;
+  const roleRows = [
+    { label: 'Talabalar (student)', count: roleCounts.student, color: 'bg-indigo-500' },
+    { label: "O'qituvchilar (teacher)", count: roleCounts.teacher, color: 'bg-emerald-500' },
+    { label: 'Administratorlar (admin)', count: roleCounts.admin, color: 'bg-violet-500' },
+  ].map((row) => ({
+    ...row,
+    pct: totalUsers ? Math.round((row.count / totalUsers) * 100) : 0,
+  }));
 
   return (
     <div className="space-y-6 animate-fade-up">
@@ -51,11 +71,7 @@ export function AdminOverview() {
             <Link to="/admin/users" className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline">Foydalanuvchilar <ArrowRight className="h-3.5 w-3.5" /></Link>
           </div>
           <div className="space-y-3">
-            {[
-              { label: 'Talabalar (student)', count: '480+', pct: 86, color: 'bg-indigo-500' },
-              { label: "O'qituvchilar (teacher)", count: '38', pct: 11, color: 'bg-emerald-500' },
-              { label: 'Administratorlar (admin)', count: '6', pct: 3, color: 'bg-violet-500' },
-            ].map((row) => (
+            {roleRows.map((row) => (
               <div key={row.label} className="space-y-1">
                 <div className="flex justify-between text-xs font-semibold"><span>{row.label}</span><span>{row.count}</span></div>
                 <div className="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><div className={`h-full rounded-full ${row.color}`} style={{ width: `${row.pct}%` }} /></div>

@@ -10,6 +10,7 @@ export function TeacherOverview() {
   const [announcements, setAnnouncements] = useState<Announcement[]>([]);
   const [books, setBooks] = useState<Book[]>([]);
   const [lessons, setLessons] = useState<TeacherClassSummary[]>([]);
+  const [studentsCount, setStudentsCount] = useState<number | null>(null);
   const [unread, setUnread] = useState(0);
   const [loading, setLoading] = useState(true);
 
@@ -20,12 +21,14 @@ export function TeacherOverview() {
       libraryService.getBooks(),
       communicationService.getUnreadCount(),
       teacherService.getClasses(),
-    ]).then(([announcementsRes, booksRes, unreadRes, lessonsRes]) => {
+      teacherService.getStudents(),
+    ]).then(([announcementsRes, booksRes, unreadRes, lessonsRes, studentsRes]) => {
       if (!mounted) return;
       if (announcementsRes.status === 'fulfilled') setAnnouncements(announcementsRes.value);
       if (booksRes.status === 'fulfilled') setBooks(booksRes.value);
       if (unreadRes.status === 'fulfilled') setUnread(unreadRes.value);
       if (lessonsRes.status === 'fulfilled') setLessons(lessonsRes.value);
+      if (studentsRes.status === 'fulfilled') setStudentsCount(studentsRes.value.length);
     }).finally(() => { if (mounted) setLoading(false); });
     return () => { mounted = false; };
   }, []);
@@ -35,7 +38,7 @@ export function TeacherOverview() {
       <PageHeader title="Bosh sahifa" subtitle="API orqali yuklangan darslar, eâ€™lonlar va kutubxona resurslari" actions={<Link to="/teacher/attendance" className="inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-indigo-500/20 transition-colors hover:bg-indigo-700"><CheckSquare className="h-4 w-4" />Davomat belgilash</Link>} />
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="API darslar" value={loading ? 'â€¦' : lessons.length} hint="Haftalik jadval" icon={<GraduationCap className="h-5 w-5" />} accent="indigo" />
-        <StatCard label="Talabalar" value="â€”" hint="API endpoint mavjud emas" icon={<GraduationCap className="h-5 w-5" />} accent="indigo" />
+        <StatCard label="Talabalar" value={studentsCount ?? '—'} hint="Biriktirilgan guruhlar" icon={<GraduationCap className="h-5 w-5" />} accent="indigo" />
         <StatCard label="Kutubxona resurslari" value={books.length} hint="API dan yuklangan" icon={<BookOpen className="h-5 w-5" />} accent="indigo" />
         <StatCard label="Yangi xabarnomalar" value={unread} hint="Oâ€˜qilmagan" icon={<ClipboardList className="h-5 w-5" />} accent="sky" />
       </div>
