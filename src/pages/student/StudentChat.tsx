@@ -16,24 +16,20 @@ export function StudentChat() {
   const bottomRef = useRef<HTMLDivElement | null>(null);
   const toast = useToast();
 
-  const loadMessages = useCallback(async (silent = false) => {
-    if (!silent) setLoading(true);
+  const loadMessages = useCallback(async (forceRefresh = false) => {
+    setLoading(true);
     try {
-      const data = await communicationService.getChatMessages();
+      const data = await communicationService.getChatMessages(forceRefresh);
       setMessages(data);
     } catch (err) {
-      if (!silent) {
-        toast.error('Guruh chatini yuklashda xatolik', getApiErrorMessage(err));
-      }
+      toast.error('Guruh chatini yuklashda xatolik', getApiErrorMessage(err));
     } finally {
-      if (!silent) setLoading(false);
+      setLoading(false);
     }
   }, [toast]);
 
   useEffect(() => {
-    void loadMessages();
-    const timer = setInterval(() => void loadMessages(true), 12000);
-    return () => clearInterval(timer);
+    void loadMessages(false);
   }, [loadMessages]);
 
   useEffect(() => {
@@ -64,7 +60,7 @@ export function StudentChat() {
         icon={<MessageSquare className="h-5 w-5" />}
         actions={
           <button
-            onClick={() => void loadMessages()}
+            onClick={() => void loadMessages(true)}
             className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
           >
             <RefreshCw className="h-3.5 w-3.5" /> Yangilash

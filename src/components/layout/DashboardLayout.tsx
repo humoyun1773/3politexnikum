@@ -31,7 +31,7 @@ import { GlobalSearchModal } from '@/components/common/GlobalSearchModal';
 import { Avatar, Badge, Modal } from '@/components/common/UI';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
-import { communicationService, userService } from '@/services';
+import { userService } from '@/services';
 import { UserRole } from '@/types';
 
 interface NavItem {
@@ -90,21 +90,14 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
   }, [collapsed]);
 
   useEffect(() => {
-    let mounted = true;
-    const loadUnread = async () => {
-      try {
-        const count = await communicationService.getUnreadCount();
-        if (mounted) setUnreadCount(count);
-      } catch {
-        // Silent badge refresh
+    const onUnreadUpdate = (event: Event) => {
+      const detail = (event as CustomEvent<number>).detail;
+      if (typeof detail === 'number') {
+        setUnreadCount(detail);
       }
     };
-    void loadUnread();
-    const interval = setInterval(loadUnread, 30000);
-    return () => {
-      mounted = false;
-      clearInterval(interval);
-    };
+    window.addEventListener('notifications:unread', onUnreadUpdate);
+    return () => window.removeEventListener('notifications:unread', onUnreadUpdate);
   }, []);
 
   const handleThemeToggle = async () => {

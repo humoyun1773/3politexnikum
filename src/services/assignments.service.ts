@@ -1,4 +1,4 @@
-import { apiClient } from './api';
+import { apiClient, cachedGet, invalidateApiCache } from './api';
 import { Assignment, Submission, SubmissionInput } from '@/types';
 
 function unwrapList<T>(data: T[] | { results?: T[] }): T[] {
@@ -8,15 +8,16 @@ function unwrapList<T>(data: T[] | { results?: T[] }): T[] {
 
 export const assignmentsService = {
   async getAssignments(): Promise<Assignment[]> {
-    const { data } = await apiClient.get<Assignment[] | { results?: Assignment[] }>(
-      '/api/assignments/'
+    const data = await cachedGet<Assignment[] | { results?: Assignment[] }>(
+      '/api/assignments/',
+      undefined,
+      60_000
     );
     return unwrapList(data);
   },
 
   async getAssignment(id: number | string): Promise<Assignment> {
-    const { data } = await apiClient.get<Assignment>(`/api/assignments/${id}/`);
-    return data;
+    return cachedGet<Assignment>(`/api/assignments/${id}/`, undefined, 60_000);
   },
 
   async submitAssignment(
@@ -36,6 +37,8 @@ export const assignmentsService = {
           headers: { 'Content-Type': 'multipart/form-data' },
         }
       );
+      invalidateApiCache('/api/assignments/');
+      invalidateApiCache('/api/dashboard/');
       return data;
     }
 
@@ -43,6 +46,8 @@ export const assignmentsService = {
       `/api/assignments/${id}/submit/`,
       { comment: payload.comment?.trim() || '' }
     );
+    invalidateApiCache('/api/assignments/');
+    invalidateApiCache('/api/dashboard/');
     return data;
   },
 };

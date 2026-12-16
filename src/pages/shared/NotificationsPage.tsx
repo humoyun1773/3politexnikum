@@ -34,17 +34,23 @@ export function NotificationsPage() {
   const [loading, setLoading] = useState(true);
   const toast = useToast();
 
+  const syncUnreadBadge = useCallback((list: Notification[]) => {
+    const unread = list.filter((n) => !n.is_read).length;
+    window.dispatchEvent(new CustomEvent<number>('notifications:unread', { detail: unread }));
+  }, []);
+
   const load = useCallback(async () => {
     setLoading(true);
     try {
       const data = await communicationService.getNotifications();
       setItems(data);
+      syncUnreadBadge(data);
     } catch (err) {
       toast.error('Bildirishnomalarni yuklashda xatolik', getApiErrorMessage(err));
     } finally {
       setLoading(false);
     }
-  }, [toast]);
+  }, [syncUnreadBadge, toast]);
 
   useEffect(() => {
     void load();
@@ -55,7 +61,11 @@ export function NotificationsPage() {
       const updated = await communicationService.patchNotification(item.id, {
         is_read: !item.is_read,
       });
-      setItems((prev) => prev.map((n) => (n.id === item.id ? updated : n)));
+      setItems((prev) => {
+        const next = prev.map((n) => (n.id === item.id ? updated : n));
+        syncUnreadBadge(next);
+        return next;
+      });
     } catch (err) {
       toast.error('Holatni yangilab bo‘lmadi', getApiErrorMessage(err));
     }
@@ -64,7 +74,11 @@ export function NotificationsPage() {
   const removeOne = async (id: number) => {
     try {
       await communicationService.deleteNotification(id);
-      setItems((prev) => prev.filter((n) => n.id !== id));
+      setItems((prev) => {
+        const next = prev.filter((n) => n.id !== id);
+        syncUnreadBadge(next);
+        return next;
+      });
       toast.info("Bildirishnoma o'chirildi");
     } catch (err) {
       toast.error("O'chirishda xatolik", getApiErrorMessage(err));
@@ -74,7 +88,11 @@ export function NotificationsPage() {
   const markAllRead = async () => {
     try {
       await communicationService.markAllNotificationsRead();
-      setItems((prev) => prev.map((n) => ({ ...n, is_read: true })));
+      setItems((prev) => {
+        const next = prev.map((n) => ({ ...n, is_read: true }));
+        syncUnreadBadge(next);
+        return next;
+      });
       toast.success("Barchasi o'qilgan deb belgilandi");
     } catch (err) {
       toast.error('Xatolik yuz berdi', getApiErrorMessage(err));
@@ -84,7 +102,11 @@ export function NotificationsPage() {
   const clearRead = async () => {
     try {
       await communicationService.clearReadNotifications();
-      setItems((prev) => prev.filter((n) => !n.is_read));
+      setItems((prev) => {
+        const next = prev.filter((n) => !n.is_read);
+        syncUnreadBadge(next);
+        return next;
+      });
       toast.success("O'qilgan bildirishnomalar tozalandi");
     } catch (err) {
       toast.error('Tozalashda xatolik', getApiErrorMessage(err));

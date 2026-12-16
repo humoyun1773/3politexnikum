@@ -1,4 +1,4 @@
-import { apiClient } from './api';
+import { apiClient, cachedGet, invalidateApiCache } from './api';
 import {
   Announcement,
   ChatMessage,
@@ -14,36 +14,35 @@ function unwrapList<T>(data: T[] | { results?: T[] }): T[] {
 
 export const communicationService = {
   async getAnnouncements(): Promise<Announcement[]> {
-    const { data } = await apiClient.get<
+    const data = await cachedGet<
       Announcement[] | { results?: Announcement[] }
-    >('/api/announcements/');
+    >('/api/announcements/', undefined, 60_000);
     return unwrapList(data);
   },
 
-  async getChatMessages(): Promise<ChatMessage[]> {
-    const { data } = await apiClient.get<
+  async getChatMessages(forceRefresh = false): Promise<ChatMessage[]> {
+    if (forceRefresh) invalidateApiCache('/api/chat/');
+    const data = await cachedGet<
       ChatMessage[] | { results?: ChatMessage[] }
-    >('/api/chat/');
+    >('/api/chat/', undefined, 15_000);
     return unwrapList(data);
   },
 
   async sendChatMessage(text: string): Promise<ChatMessage> {
     const { data } = await apiClient.post<ChatMessage>('/api/chat/', { text });
+    invalidateApiCache('/api/chat/');
     return data;
   },
 
   async getNotifications(): Promise<Notification[]> {
-    const { data } = await apiClient.get<
+    const data = await cachedGet<
       Notification[] | { results?: Notification[] }
-    >('/api/notifications/');
+    >('/api/notifications/', undefined, 30_000);
     return unwrapList(data);
   },
 
   async getNotification(id: number | string): Promise<Notification> {
-    const { data } = await apiClient.get<Notification>(
-      `/api/notifications/${id}/`
-    );
-    return data;
+    return cachedGet<Notification>(`/api/notifications/${id}/`, undefined, 30_000);
   },
 
   async patchNotification(
@@ -54,24 +53,30 @@ export const communicationService = {
       `/api/notifications/${id}/`,
       payload
     );
+    invalidateApiCache('/api/notifications/');
     return data;
   },
 
   async deleteNotification(id: number | string): Promise<void> {
     await apiClient.delete(`/api/notifications/${id}/`);
+    invalidateApiCache('/api/notifications/');
   },
 
   async clearReadNotifications(): Promise<void> {
     await apiClient.delete('/api/notifications/clear-read/');
+    invalidateApiCache('/api/notifications/');
   },
 
   async markAllNotificationsRead(): Promise<void> {
     await apiClient.post('/api/notifications/read-all/');
+    invalidateApiCache('/api/notifications/');
   },
 
   async getUnreadCount(): Promise<number> {
-    const { data } = await apiClient.get<UnreadCountResponse>(
-      '/api/notifications/unread-count/'
+    const data = await cachedGet<UnreadCountResponse>(
+      '/api/notifications/unread-count/',
+      undefined,
+      60_000
     );
     return Number(data?.unread_count ?? data?.count ?? 0);
   },

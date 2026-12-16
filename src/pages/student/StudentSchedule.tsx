@@ -8,27 +8,39 @@ import { formatTimeShort, WEEKDAYS_UZ } from '@/utils/format';
 
 export function StudentSchedule() {
   const [lessons, setLessons] = useState<Lesson[]>([]);
-  const [nextLesson, setNextLesson] = useState<Lesson | null>(null);
   const [selectedWeekday, setSelectedWeekday] = useState<number | 'all'>('all');
   const [loading, setLoading] = useState(true);
   const toast = useToast();
+
+  const nextLesson = (() => {
+    if (!lessons.length) return null;
+    const jsDay = new Date().getDay();
+    const todayWeekday = jsDay === 0 ? 7 : jsDay;
+    const nowTime = new Date().toTimeString().slice(0, 5);
+    return (
+      lessons.find(
+        (l) => Number(l.weekday) === todayWeekday && formatTimeShort(l.end_time) > nowTime
+      ) ||
+      lessons.find((l) => Number(l.weekday) >= todayWeekday) ||
+      lessons[0]
+    );
+  })();
 
   useEffect(() => {
     let mounted = true;
     const load = async () => {
       setLoading(true);
       try {
-        const [weekData, nextData] = await Promise.all([
+        const weekData =
           selectedWeekday === 'all'
-            ? scheduleService.getWeekSchedule()
-            : scheduleService.getSchedule(selectedWeekday),
-          scheduleService.getNextLesson().catch(() => null),
-        ]);
+            ? await scheduleService.getWeekSchedule()
+            : await scheduleService.getSchedule(selectedWeekday);
         if (!mounted) return;
         setLessons(weekData);
-        setNextLesson(nextData);
       } catch (err) {
-        toast.error('Dars jadvalini yuklashda xatolik', getApiErrorMessage(err));
+        if (mounted) {
+          toast.error('Dars jadvalini yuklashda xatolik', getApiErrorMessage(err));
+        }
       } finally {
         if (mounted) setLoading(false);
       }

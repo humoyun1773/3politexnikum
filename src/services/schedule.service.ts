@@ -1,4 +1,4 @@
-import { apiClient } from './api';
+import { cachedGet } from './api';
 import { Lesson } from '@/types';
 
 function unwrapList<T>(data: T[] | { results?: T[] }): T[] {
@@ -8,51 +8,40 @@ function unwrapList<T>(data: T[] | { results?: T[] }): T[] {
 
 export const scheduleService = {
   async getSchedule(weekday?: number): Promise<Lesson[]> {
-    const { data } = await apiClient.get<Lesson[] | { results?: Lesson[] }>(
+    const data = await cachedGet<Lesson[] | { results?: Lesson[] }>(
       '/api/schedule/',
-      {
-        params: weekday ? { weekday } : undefined,
-      }
+      { params: weekday ? { weekday } : undefined },
+      60_000
     );
     return unwrapList(data);
   },
 
   async getTodaySchedule(): Promise<Lesson[]> {
-    const { data } = await apiClient.get<Lesson[] | { results?: Lesson[] }>(
-      '/api/schedule/today/'
+    const data = await cachedGet<Lesson[] | { results?: Lesson[] }>(
+      '/api/schedule/today/',
+      undefined,
+      60_000
     );
     return unwrapList(data);
   },
 
   async getNextLesson(): Promise<Lesson | null> {
-    // The backend does not expose /api/schedule/next/. Derive the next lesson
-    // from the supported weekly schedule endpoint instead.
-    const lessons = await this.getWeekSchedule();
-    if (lessons.length === 0) return null;
-
-    const now = new Date();
-    const today = now.getDay() || 7;
-    const currentMinutes = now.getHours() * 60 + now.getMinutes();
-    const toMinutes = (value: string) => {
-      const [hours, minutes] = value.split(':').map(Number);
-      return (hours || 0) * 60 + (minutes || 0);
-    };
-
-    const upcoming = lessons
-      .map((lesson) => {
-        const dayOffset = (lesson.weekday - today + 7) % 7;
-        const time = toMinutes(lesson.start_time);
-        const isTodayAndPassed = dayOffset === 0 && time < currentMinutes;
-        return { lesson, sortKey: (isTodayAndPassed ? 7 : dayOffset) * 1440 + time };
-      })
-      .sort((a, b) => a.sortKey - b.sortKey);
-
-    return upcoming[0]?.lesson ?? null;
+    const data = await cachedGet<Lesson | null>(
+      '/api/schedule/next/',
+      undefined,
+      60_000
+    );
+    if (!data || (typeof data === 'object' && !('subject' in data))) {
+      return null;
+    }
+    return data;
   },
 
   async getWeekSchedule(): Promise<Lesson[]> {
-    const { data } = await apiClient.get<Lesson[] | { results?: Lesson[] }>(
-      '/api/schedule/week/'
+    const data = await cachedGet<Lesson[] | { results?: Lesson[] }>(
+      '/api/schedule/week/',
+      undefined,
+      60_000
     );
     return unwrapList(data);
   },

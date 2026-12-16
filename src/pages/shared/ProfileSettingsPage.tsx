@@ -61,8 +61,11 @@ export function ProfileSettingsPage({ showStudentProfile = true }: { showStudent
 
   useEffect(() => {
     let mounted = true;
-    const loadSettings = async () => {
+    const loadPageData = async () => {
       try {
+        if (showStudentProfile && !profile) {
+          await refreshProfile();
+        }
         const data = await userService.getSettings();
         if (mounted) {
           setSettings((prev) => ({ ...prev, ...data }));
@@ -74,11 +77,12 @@ export function ProfileSettingsPage({ showStudentProfile = true }: { showStudent
         // Fallback to local state
       }
     };
-    void loadSettings();
+    void loadPageData();
     return () => {
       mounted = false;
     };
-  }, [setDarkMode]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [showStudentProfile]);
 
   useEffect(() => {
     if (!avatarFile) {

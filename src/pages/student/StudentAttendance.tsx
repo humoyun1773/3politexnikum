@@ -1,5 +1,15 @@
-import { useEffect, useState } from 'react';
-import { BookOpen, Calendar, CalendarDays, CheckCircle2, Clock, ListChecks, PieChart, UserCheck, UserX } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
+import {
+  BookOpen,
+  Calendar,
+  CalendarDays,
+  CheckCircle2,
+  Clock,
+  ListChecks,
+  PieChart,
+  UserCheck,
+  UserX,
+} from 'lucide-react';
 import {
   Badge,
   Card,
@@ -10,17 +20,11 @@ import {
 } from '@/components/common/UI';
 import { useToast } from '@/context/ToastContext';
 import { attendanceService, getApiErrorMessage } from '@/services';
-import {
-  Attendance,
-  AttendanceBySubjectItem,
-  AttendanceSummary,
-} from '@/types';
+import { Attendance, AttendanceBySubjectItem } from '@/types';
 import { formatDateUz } from '@/utils/format';
 
 export function StudentAttendance() {
   const [records, setRecords] = useState<Attendance[]>([]);
-  const [summary, setSummary] = useState<AttendanceSummary | null>(null);
-  const [bySubject, setBySubject] = useState<AttendanceBySubjectItem[]>([]);
   const [loading, setLoading] = useState(true);
   const toast = useToast();
 
@@ -28,17 +32,12 @@ export function StudentAttendance() {
     let mounted = true;
     const load = async () => {
       try {
-        const [listRes, sumRes, subjRes] = await Promise.allSettled([
-          attendanceService.getAttendance(),
-          attendanceService.getSummary(),
-          attendanceService.getBySubject(),
-        ]);
-        if (!mounted) return;
-        if (listRes.status === 'fulfilled') setRecords(listRes.value);
-        if (sumRes.status === 'fulfilled') setSummary(sumRes.value);
-        if (subjRes.status === 'fulfilled') setBySubject(subjRes.value);
+        const list = await attendanceService.getAttendance();
+        if (mounted) setRecords(list);
       } catch (err) {
-        toast.error('Davomatni yuklashda xatolik', getApiErrorMessage(err));
+        if (mounted) {
+          toast.error('Davomatni yuklashda xatolik', getApiErrorMessage(err));
+        }
       } finally {
         if (mounted) setLoading(false);
       }
@@ -49,7 +48,37 @@ export function StudentAttendance() {
     };
   }, [toast]);
 
-  const pct = summary?.percentage ?? summary?.attendance_percent ?? 0;
+  const summary = useMemo(() => {
+    const present = records.filter((r) => r.status === 'present').length;
+    const absent = records.filter((r) => r.status === 'absent').length;
+    const late = records.filter((r) => r.status === 'late').length;
+    const total = records.length;
+    const percentage = total ? Math.round(((present + late) / total) * 100) : 0;
+    return { present, absent, late, total, percentage };
+  }, [records]);
+
+  const bySubject = useMemo<AttendanceBySubjectItem[]>(() => {
+    const map = new Map<string, AttendanceBySubjectItem>();
+    for (const r of records) {
+      const curr = map.get(r.subject) ?? {
+        subject: r.subject,
+        total: 0,
+        present: 0,
+        absent: 0,
+        late: 0,
+        percentage: 0,
+      };
+      curr.total += 1;
+      if (r.status === 'present') curr.present += 1;
+      else if (r.status === 'late') curr.late += 1;
+      else curr.absent += 1;
+      curr.percentage = curr.total
+        ? Math.round(((curr.present + curr.late) / curr.total) * 100)
+        : 0;
+      map.set(r.subject, curr);
+    }
+    return Array.from(map.values());
+  }, [records]);
 
   return (
     <div className="space-y-6 animate-fade-up">
@@ -62,25 +91,25 @@ export function StudentAttendance() {
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
           label="Umumiy foiz"
-          value={`${pct}%`}
+          value={`${summary.percentage}%`}
           icon={<CalendarDays className="h-5 w-5" />}
           accent="indigo"
         />
         <StatCard
           label="Kelgan darslar"
-          value={summary?.present ?? records.filter((r) => r.status === 'present').length}
+          value={summary.present}
           icon={<CheckCircle2 className="h-5 w-5" />}
           accent="emerald"
         />
         <StatCard
           label="Qoldirilgan"
-          value={summary?.absent ?? records.filter((r) => r.status === 'absent').length}
+          value={summary.absent}
           icon={<UserX className="h-5 w-5" />}
           accent="rose"
         />
         <StatCard
           label="Kechikishlar"
-          value={summary?.late ?? records.filter((r) => r.status === 'late').length}
+          value={summary.late}
           icon={<Clock className="h-5 w-5" />}
           accent="amber"
         />
@@ -93,7 +122,6 @@ export function StudentAttendance() {
         </div>
       ) : (
         <div className="grid gap-6 lg:grid-cols-2">
-          {/* By Subject */}
           <Card>
             <h3 className="mb-4 flex items-center gap-2 font-display text-base font-bold">
               <PieChart className="h-4 w-4 text-indigo-500" />
@@ -132,7 +160,6 @@ export function StudentAttendance() {
             )}
           </Card>
 
-          {/* Chronological log */}
           <Card>
             <h3 className="mb-4 flex items-center gap-2 font-display text-base font-bold">
               <ListChecks className="h-4 w-4 text-emerald-500" />

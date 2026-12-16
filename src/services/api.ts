@@ -1,4 +1,4 @@
-import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
+import axios, { AxiosError, AxiosRequestConfig, InternalAxiosRequestConfig } from 'axios';
 import { API_BASE_URL } from '@/utils/media';
 import { tokenStorage } from '@/utils/storage';
 
@@ -12,6 +12,71 @@ export const apiClient = axios.create({
 
 interface RetryableRequestConfig extends InternalAxiosRequestConfig {
   _retry?: boolean;
+}
+
+interface CacheEntry<T = unknown> {
+  data: T;
+  expiresAt: number;
+}
+
+const responseCache = new Map<string, CacheEntry>();
+const inFlightRequests = new Map<string, Promise<unknown>>();
+
+function buildCacheKey(url: string, config?: AxiosRequestConfig): string {
+  if (!config?.params) return url;
+  const entries = Object.entries(config.params as Record<string, unknown>)
+    .filter(([, v]) => v !== undefined && v !== null && v !== '')
+    .sort(([a], [b]) => a.localeCompare(b));
+  if (entries.length === 0) return url;
+  return `${url}?${JSON.stringify(entries)}`;
+}
+
+export async function cachedGet<T>(
+  url: string,
+  config?: AxiosRequestConfig,
+  ttlMs = 60_000
+): Promise<T> {
+  const key = buildCacheKey(url, config);
+  const now = Date.now();
+  const cached = responseCache.get(key);
+  if (cached && cached.expiresAt > now) {
+    return cached.data as T;
+  }
+
+  const existing = inFlightRequests.get(key);
+  if (existing) {
+    return existing as Promise<T>;
+  }
+
+  const promise = apiClient
+    .get<T>(url, config)
+    .then(({ data }) => {
+      responseCache.set(key, { data, expiresAt: Date.now() + ttlMs });
+      return data;
+    })
+    .finally(() => {
+      inFlightRequests.delete(key);
+    });
+
+  inFlightRequests.set(key, promise);
+  return promise;
+}
+
+export function invalidateApiCache(prefix?: string): void {
+  if (!prefix) {
+    responseCache.clear();
+    return;
+  }
+  for (const key of responseCache.keys()) {
+    if (key.startsWith(prefix)) {
+      responseCache.delete(key);
+    }
+  }
+}
+
+export function clearApiCache(): void {
+  responseCache.clear();
+  inFlightRequests.clear();
 }
 
 let isRefreshing = false;
@@ -56,6 +121,7 @@ apiClient.interceptors.response.use(
     ) {
       const refreshToken = tokenStorage.getRefreshToken();
       if (!refreshToken) {
+        clearApiCache();
         tokenStorage.clear();
         window.dispatchEvent(new CustomEvent('auth:expired'));
         return Promise.reject(error);
@@ -78,13 +144,13 @@ apiClient.interceptors.response.use(
       isRefreshing = true;
 
       try {
-        const res = await axios.post<{ access: string; refresh?: string }>(
+        const res = await axios.post<{ access: string }>(
           `${API_BASE_URL}/api/auth/refresh/`,
           { refresh: refreshToken },
           { headers: { 'Content-Type': 'application/json' } }
         );
         const newAccess = res.data.access;
-        tokenStorage.setTokens(newAccess, res.data.refresh);
+        tokenStorage.setTokens(newAccess);
         processQueue(null, newAccess);
         if (originalRequest.headers) {
           originalRequest.headers.Authorization = `Bearer ${newAccess}`;
@@ -92,6 +158,7 @@ apiClient.interceptors.response.use(
         return apiClient(originalRequest);
       } catch (refreshError) {
         processQueue(refreshError, null);
+        clearApiCache();
         tokenStorage.clear();
         window.dispatchEvent(new CustomEvent('auth:expired'));
         return Promise.reject(refreshError);
@@ -120,12 +187,6 @@ export function getApiErrorMessage(
       for (const value of Object.values(data)) {
         if (Array.isArray(value) && value.length > 0) {
           return String(value[0]);
-        }
-        if (value && typeof value === 'object') {
-          for (const nested of Object.values(value as Record<string, unknown>)) {
-            if (Array.isArray(nested) && nested.length > 0) return String(nested[0]);
-            if (typeof nested === 'string') return nested;
-          }
         }
         if (typeof value === 'string') return value;
       }

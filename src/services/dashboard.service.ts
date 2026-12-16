@@ -1,16 +1,16 @@
-import { apiClient } from './api';
+import { cachedGet } from './api';
 import { SearchResponse, StudentDashboardResponse } from '@/types';
 
 export const dashboardService = {
   async getDashboard(): Promise<StudentDashboardResponse> {
-    const { data } = await apiClient.get<StudentDashboardResponse>('/api/dashboard/');
-    return data;
+    return cachedGet<StudentDashboardResponse>('/api/dashboard/', undefined, 60_000);
   },
 
   async search(query: string): Promise<SearchResponse> {
-    const { data } = await apiClient.get<SearchResponse>('/api/search/', {
-      params: { q: query },
-    });
-    return data;
+    return cachedGet<SearchResponse>(
+      '/api/search/',
+      { params: { q: query } },
+      30_000
+    );
   },
 };

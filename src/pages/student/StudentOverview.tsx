@@ -4,13 +4,10 @@ import {
   Award,
   BarChart3,
   BookOpen,
-  CalendarClock,
   CalendarDays,
   CheckCircle2,
   ClipboardList,
-  Clock,
   LayoutDashboard,
-  MapPin,
   Megaphone,
   TrendingUp,
 } from 'lucide-react';
@@ -22,47 +19,42 @@ import {
   SkeletonCard,
   StatCard,
 } from '@/components/common/UI';
+import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
-import {
-  attendanceService,
-  dashboardService,
-  getApiErrorMessage,
-  scheduleService,
-} from '@/services';
-import {
-  AttendanceSummary,
-  Lesson,
-  StudentDashboardResponse,
-} from '@/types';
-import { formatDateUz, formatTimeShort, normalizeBool } from '@/utils/format';
+import { dashboardService, getApiErrorMessage } from '@/services';
+import { StudentDashboardResponse, StudentProfile } from '@/types';
+import { formatDateUz, normalizeBool } from '@/utils/format';
 
 export function StudentOverview() {
+  const { setProfile } = useAuth();
   const toast = useToast();
 
   const [dashboard, setDashboard] = useState<StudentDashboardResponse | null>(null);
-  const [nextLesson, setNextLesson] = useState<Lesson | null>(null);
-  const [todayLessons, setTodayLessons] = useState<Lesson[]>([]);
-  const [attSummary, setAttSummary] = useState<AttendanceSummary | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let mounted = true;
     const load = async () => {
       try {
-        const [dashRes, nextRes, todayRes, attRes] = await Promise.allSettled([
-          dashboardService.getDashboard(),
-          scheduleService.getNextLesson(),
-          scheduleService.getTodaySchedule(),
-          attendanceService.getSummary(),
-        ]);
-
+        const dash = await dashboardService.getDashboard();
         if (!mounted) return;
-        if (dashRes.status === 'fulfilled') setDashboard(dashRes.value);
-        if (nextRes.status === 'fulfilled') setNextLesson(nextRes.value);
-        if (todayRes.status === 'fulfilled') setTodayLessons(todayRes.value);
-        if (attRes.status === 'fulfilled') setAttSummary(attRes.value);
+        setDashboard(dash);
+        const rawProfile = dash.profile || dash.student;
+        if (rawProfile && rawProfile.full_name) {
+          setProfile((prev) => ({
+            id: rawProfile.id ?? prev?.id ?? 0,
+            full_name: rawProfile.full_name || prev?.full_name || '',
+            student_id: rawProfile.student_id ?? prev?.student_id ?? '',
+            group: rawProfile.group ?? prev?.group ?? '',
+            direction: rawProfile.direction ?? prev?.direction ?? '',
+            course: rawProfile.course ?? prev?.course ?? 1,
+            avatar: rawProfile.avatar ?? prev?.avatar ?? null,
+          } satisfies StudentProfile));
+        }
       } catch (err) {
-        toast.error('Bosh sahifani yuklashda xatolik', getApiErrorMessage(err));
+        if (mounted) {
+          toast.error('Bosh sahifani yuklashda xatolik', getApiErrorMessage(err));
+        }
       } finally {
         if (mounted) setLoading(false);
       }
@@ -71,9 +63,10 @@ export function StudentOverview() {
     return () => {
       mounted = false;
     };
-  }, [toast]);
+  }, [setProfile, toast]);
 
   const stats = dashboard?.stats || {};
+  const attSummary = dashboard?.attendance_summary;
   const attendancePct =
     stats.attendance_percent ??
     attSummary?.percentage ??
@@ -84,15 +77,19 @@ export function StudentOverview() {
     <div className="space-y-6 animate-fade-up">
       <PageHeader
         title="Bosh sahifa"
-        subtitle="O'quv ko'rsatkichlaringiz, bugungi darslar va topshiriqlar sharhi"
+        subtitle={
+          dashboard?.greeting ||
+          "O'quv ko'rsatkichlaringiz, topshiriqlar va so'nggi baholar sharhi"
+        }
         icon={<LayoutDashboard className="h-5 w-5" />}
         actions={
-          nextLesson ? (
-            <Badge variant="indigo" className="px-3 py-1.5">
-              <CalendarClock className="h-3.5 w-3.5" />
-              Keyingi dars: {nextLesson.subject} ({formatTimeShort(nextLesson.start_time)})
-            </Badge>
-          ) : undefined
+          <Link
+            to="/student/schedule"
+            className="inline-flex items-center gap-2 rounded-2xl border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-600 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200"
+          >
+            <CalendarDays className="h-4 w-4 text-indigo-500" />
+            Dars jadvali
+          </Link>
         }
       />
 
@@ -111,7 +108,7 @@ export function StudentOverview() {
             value={`${attendancePct}%`}
             hint={`${attSummary?.present ?? 0} kelgan • ${attSummary?.absent ?? 0} qoldirilgan`}
             icon={<CheckCircle2 className="h-5 w-5" />}
-            accent="indigo"
+            accent="emerald"
           />
           <StatCard
             label="O'rtacha baho"
@@ -132,7 +129,7 @@ export function StudentOverview() {
             value={stats.pending_assignments ?? dashboard?.upcoming_assignments?.length ?? 0}
             hint="Topshirish kutilmoqda"
             icon={<ClipboardList className="h-5 w-5" />}
-            accent="sky"
+            accent="amber"
           />
         </div>
       )}
@@ -142,60 +139,13 @@ export function StudentOverview() {
           Kunlik sharh
         </h2>
         <p className="text-xs text-slate-500 dark:text-slate-400">
-          Bugungi darslar, yaqinlashayotgan topshiriqlar va so'nggi baholar
+          Yaqinlashayotgan topshiriqlar, so'nggi baholar va e'lonlar
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-3">
-        {/* Today's schedule */}
-        <Card className="lg:col-span-1">
-          <div className="mb-4 flex items-center justify-between">
-            <h3 className="flex items-center gap-2 font-display text-base font-bold">
-              <CalendarDays className="h-4 w-4 text-sky-500" />
-              Bugungi darslar
-            </h3>
-            <Link
-              to="/student/schedule"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
-            >
-              Jadval <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
-          {todayLessons.length === 0 ? (
-            <p className="py-8 text-center text-sm text-slate-500">
-              Bugun uchun darslar topilmadi.
-            </p>
-          ) : (
-            <div className="space-y-3">
-              {todayLessons.map((lesson) => (
-                <div
-                  key={lesson.id}
-                  className="rounded-xl border border-slate-100 bg-slate-50/70 p-3 dark:border-slate-800 dark:bg-slate-800/50"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-white">
-                      <BookOpen className="h-3.5 w-3.5 text-indigo-500" />
-                      {lesson.subject}
-                    </span>
-                    {lesson.room && (
-                      <Badge variant="sky">
-                        <MapPin className="h-3 w-3" /> {lesson.room}
-                      </Badge>
-                    )}
-                  </div>
-                  <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400">
-                    <Clock className="h-3.5 w-3.5" />
-                    {formatTimeShort(lesson.start_time)} – {formatTimeShort(lesson.end_time)} •{' '}
-                    {lesson.teacher}
-                  </p>
-                </div>
-              ))}
-            </div>
-          )}
-        </Card>
-
+      <div className="grid gap-6 lg:grid-cols-2">
         {/* Upcoming assignments */}
-        <Card className="lg:col-span-1">
+        <Card>
           <div className="mb-4 flex items-center justify-between">
             <h3 className="flex items-center gap-2 font-display text-base font-bold">
               <ClipboardList className="h-4 w-4 text-amber-500" />
@@ -239,8 +189,8 @@ export function StudentOverview() {
           )}
         </Card>
 
-        {/* Recent grades & announcements */}
-        <Card className="lg:col-span-1">
+        {/* Recent grades */}
+        <Card>
           <div className="mb-4 flex items-center justify-between">
             <h3 className="flex items-center gap-2 font-display text-base font-bold">
               <BarChart3 className="h-4 w-4 text-emerald-500" />

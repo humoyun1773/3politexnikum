@@ -1,4 +1,4 @@
-import { apiClient } from './api';
+import { apiClient, cachedGet, invalidateApiCache } from './api';
 import {
   ChangePasswordInput,
   PatchedProfileUpdate,
@@ -9,8 +9,7 @@ import {
 
 export const userService = {
   async getProfile(): Promise<StudentProfile> {
-    const { data } = await apiClient.get<StudentProfile>('/api/me/');
-    return data;
+    return cachedGet<StudentProfile>('/api/me/', undefined, 5 * 60_000);
   },
 
   async updateProfile(payload: PatchedProfileUpdate): Promise<StudentProfile> {
@@ -30,6 +29,8 @@ export const userService = {
           headers: { 'Content-Type': 'multipart/form-data' },
         }
       );
+      invalidateApiCache('/api/me/');
+      invalidateApiCache('/api/dashboard/');
       return data;
     }
 
@@ -39,12 +40,13 @@ export const userService = {
     if (payload.avatar !== undefined) body.avatar = payload.avatar;
 
     const { data } = await apiClient.patch<StudentProfile>('/api/me/', body);
+    invalidateApiCache('/api/me/');
+    invalidateApiCache('/api/dashboard/');
     return data;
   },
 
   async getSettings(): Promise<UserSettings> {
-    const { data } = await apiClient.get<UserSettings>('/api/settings/');
-    return data;
+    return cachedGet<UserSettings>('/api/settings/', undefined, 5 * 60_000);
   },
 
   async updateSettings(payload: PatchedUserSettings): Promise<UserSettings> {
@@ -52,6 +54,7 @@ export const userService = {
       '/api/settings/',
       payload
     );
+    invalidateApiCache('/api/settings/');
     return data;
   },
 

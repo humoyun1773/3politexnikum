@@ -1,4 +1,4 @@
-import { apiClient } from './api';
+import { apiClient, cachedGet, clearApiCache } from './api';
 import {
   LoginInput,
   LoginResponse,
@@ -8,6 +8,7 @@ import {
 
 export const authService = {
   async login(payload: LoginInput): Promise<LoginResponse> {
+    clearApiCache();
     const { data } = await apiClient.post<LoginResponse>(
       '/api/auth/login/',
       payload
@@ -16,8 +17,7 @@ export const authService = {
   },
 
   async me(): Promise<UserInfo> {
-    const { data } = await apiClient.get<UserInfo>('/api/auth/me/');
-    return data;
+    return cachedGet<UserInfo>('/api/auth/me/', undefined, 5 * 60_000);
   },
 
   async refresh(refreshToken: string): Promise<TokenRefreshResponse> {

@@ -6,14 +6,14 @@ import React, {
   useMemo,
   useState,
 } from 'react';
-import { authService, userService } from '@/services';
+import { authService, clearApiCache, userService } from '@/services';
 import { LoginInput, StudentProfile, UserInfo, UserRole } from '@/types';
 import { tokenStorage } from '@/utils/storage';
-import { useTheme } from './ThemeContext';
 
 interface AuthContextValue {
   user: UserInfo | null;
   profile: StudentProfile | null;
+  setProfile: React.Dispatch<React.SetStateAction<StudentProfile | null>>;
   isAuthenticated: boolean;
   isLoading: boolean;
   activePortal: UserRole;
@@ -28,9 +28,6 @@ interface AuthContextValue {
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 function normalizeRole(user: Partial<UserInfo>): UserRole {
-  // Prefer explicit permission flags when the backend provides them. This
-  // prevents a stale/incorrect `role` label from routing an account into the
-  // other portal.
   if (user.is_superuser || user.is_admin || user.is_staff) return 'admin';
   if (user.is_teacher) return 'teacher';
   if (user.is_student) return 'student';
@@ -39,7 +36,6 @@ function normalizeRole(user: Partial<UserInfo>): UserRole {
     .filter(Boolean)
     .map((value) => String(value).trim().toLowerCase());
 
-  // `roles` order is not guaranteed, so resolve the strongest role first.
   if (candidates.some((value) => ['admin', 'administrator', 'superuser'].includes(value))) {
     return 'admin';
   }
@@ -51,10 +47,6 @@ function normalizeRole(user: Partial<UserInfo>): UserRole {
 
 function extractAvailablePortals(user: UserInfo | null): UserRole[] {
   if (!user) return ['student'];
-
-  // Each account must stay inside its own portal.  Adding other portals here
-  // makes an admin account pass the student/teacher route guards and causes
-  // role-specific data to appear under the wrong dashboard.
   return [normalizeRole(user)];
 }
 
@@ -70,8 +62,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return 'student';
   });
 
-  const { setDarkMode } = useTheme();
-
   const availablePortals = useMemo(() => extractAvailablePortals(user), [user]);
 
   const setActivePortal = useCallback((portal: UserRole) => {
@@ -84,21 +74,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const p = await userService.getProfile();
       setProfile(p);
     } catch {
-      // Non-student accounts may not have a Student profile record
       setProfile(null);
     }
   }, []);
-
-  const syncUserSettings = useCallback(async () => {
-    try {
-      const s = await userService.getSettings();
-      if (typeof s.dark_mode === 'boolean') {
-        setDarkMode(s.dark_mode);
-      }
-    } catch {
-      // Optional settings sync
-    }
-  }, [setDarkMode]);
 
   const refreshMe = useCallback(async () => {
     const token = tokenStorage.getAccessToken();
@@ -118,19 +96,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const chosen =
         savedPortal && portals.includes(savedPortal) ? savedPortal : primary;
       setActivePortal(chosen);
-
-      await Promise.all([
-        primary === 'student' ? refreshProfile() : Promise.resolve(),
-        syncUserSettings(),
-      ]);
+      if (primary !== 'student') {
+        setProfile(null);
+      }
     } catch {
+      clearApiCache();
       tokenStorage.clear();
       setUser(null);
       setProfile(null);
     } finally {
       setIsLoading(false);
     }
-  }, [refreshProfile, setActivePortal, syncUserSettings]);
+  }, [setActivePortal]);
 
   useEffect(() => {
     void refreshMe();
@@ -138,6 +115,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     const onExpired = () => {
+      clearApiCache();
       setUser(null);
       setProfile(null);
     };
@@ -152,19 +130,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       setUser(res.user);
       const primary = normalizeRole(res.user);
       setActivePortal(primary);
-      if (primary !== 'student') {
-        setProfile(null);
-      }
-      await Promise.all([
-        primary === 'student' ? refreshProfile() : Promise.resolve(),
-        syncUserSettings(),
-      ]);
+      setProfile(null);
       return primary;
     },
-    [refreshProfile, setActivePortal, syncUserSettings]
+    [setActivePortal]
   );
 
   const logout = useCallback(() => {
+    clearApiCache();
     tokenStorage.clear();
     setUser(null);
     setProfile(null);
@@ -175,6 +148,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       value={{
         user,
         profile,
+        setProfile,
         isAuthenticated: Boolean(user),
         isLoading,
         activePortal,
