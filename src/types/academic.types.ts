@@ -135,8 +135,13 @@ export interface DashboardStats {
   [key: string]: unknown;
 }
 
+export interface DashboardGreeting {
+  full_name?: string;
+  quote?: string;
+}
+
 export interface StudentDashboardResponse {
-  greeting?: string;
+  greeting?: string | DashboardGreeting;
   profile?: Partial<StudentProfile>;
   student?: Partial<StudentProfile>;
   stats?: DashboardStats;

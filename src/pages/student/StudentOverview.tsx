@@ -72,13 +72,19 @@ export function StudentOverview() {
     attSummary?.percentage ??
     attSummary?.attendance_percent ??
     0;
+  const greeting =
+    typeof dashboard?.greeting === 'string'
+      ? dashboard.greeting
+      : dashboard?.greeting?.quote
+        ? `${dashboard.greeting.full_name ? `${dashboard.greeting.full_name}, ` : ''}${dashboard.greeting.quote}`
+        : undefined;
 
   return (
     <div className="space-y-6 animate-fade-up">
       <PageHeader
         title="Bosh sahifa"
         subtitle={
-          dashboard?.greeting ||
+          greeting ||
           "O'quv ko'rsatkichlaringiz, topshiriqlar va so'nggi baholar sharhi"
         }
         icon={<LayoutDashboard className="h-5 w-5" />}
