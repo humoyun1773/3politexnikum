@@ -108,11 +108,39 @@ export function Avatar({
   size?: 'sm' | 'md' | 'lg' | 'xl';
 }) {
   const [imgError, setImgError] = React.useState(false);
+  const [authenticatedSrc, setAuthenticatedSrc] = React.useState<string | null>(null);
   const resolved = resolveMediaUrl(src);
 
   React.useEffect(() => {
     setImgError(false);
+    setAuthenticatedSrc((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return null;
+    });
   }, [resolved]);
+
+  const handleImageError = async () => {
+    if (!resolved || authenticatedSrc) {
+      setImgError(true);
+      return;
+    }
+    try {
+      const token = localStorage.getItem('politex_access_token');
+      const response = await fetch(resolved, {
+        headers: token ? { Authorization: `Bearer ${token}` } : {},
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      const blobUrl = URL.createObjectURL(await response.blob());
+      setAuthenticatedSrc(blobUrl);
+      setImgError(false);
+    } catch {
+      setImgError(true);
+    }
+  };
+
+  React.useEffect(() => () => {
+    if (authenticatedSrc) URL.revokeObjectURL(authenticatedSrc);
+  }, [authenticatedSrc]);
 
   const sizeClass =
     size === 'sm'
@@ -123,12 +151,12 @@ export function Avatar({
           ? 'h-20 w-20 text-xl'
           : 'h-10 w-10 text-sm';
 
-  if (resolved && !imgError) {
+  if ((authenticatedSrc || resolved) && !imgError) {
     return (
       <img
-        src={resolved}
+        src={authenticatedSrc || resolved || undefined}
         alt={name || 'Avatar'}
-        onError={() => setImgError(true)}
+        onError={() => void handleImageError()}
         className={`${sizeClass} shrink-0 rounded-full border border-slate-200 object-cover ring-2 ring-white dark:border-slate-700 dark:ring-slate-900`}
       />
     );

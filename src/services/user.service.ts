@@ -6,10 +6,19 @@ import {
   StudentProfile,
   UserSettings,
 } from '@/types';
+import { getMediaPath } from '@/utils/media';
+
+function mapProfile(raw: StudentProfile & Record<string, unknown>): StudentProfile {
+  return {
+    ...raw,
+    avatar: getMediaPath(raw.avatar ?? raw.avatar_url ?? raw.avatarUrl),
+  };
+}
 
 export const userService = {
   async getProfile(): Promise<StudentProfile> {
-    return cachedGet<StudentProfile>('/api/me/', undefined, 5 * 60_000);
+    const data = await cachedGet<StudentProfile & Record<string, unknown>>('/api/me/', undefined, 5 * 60_000);
+    return mapProfile(data);
   },
 
   async updateProfile(payload: PatchedProfileUpdate): Promise<StudentProfile> {
@@ -24,14 +33,11 @@ export const userService = {
       formData.append('avatar', payload.avatar);
       const { data } = await apiClient.patch<StudentProfile>(
         '/api/me/',
-        formData,
-        {
-          headers: { 'Content-Type': 'multipart/form-data' },
-        }
+        formData
       );
       invalidateApiCache('/api/me/');
       invalidateApiCache('/api/dashboard/');
-      return data;
+      return mapProfile(data as StudentProfile & Record<string, unknown>);
     }
 
     const body: Record<string, unknown> = {};
@@ -42,7 +48,7 @@ export const userService = {
     const { data } = await apiClient.patch<StudentProfile>('/api/me/', body);
     invalidateApiCache('/api/me/');
     invalidateApiCache('/api/dashboard/');
-    return data;
+    return mapProfile(data as StudentProfile & Record<string, unknown>);
   },
 
   async getSettings(): Promise<UserSettings> {

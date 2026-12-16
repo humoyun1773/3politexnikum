@@ -32,10 +32,7 @@ export const assignmentsService = {
       }
       const { data } = await apiClient.post<Submission>(
         `/api/assignments/${id}/submit/`,
-        formData,
-        {
-          headers: { 'Content-Type': 'multipart/form-data' },
-        }
+        formData
       );
       invalidateApiCache('/api/assignments/');
       invalidateApiCache('/api/dashboard/');

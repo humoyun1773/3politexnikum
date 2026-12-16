@@ -11,9 +11,21 @@ export type MediaKind =
   | 'archive'
   | 'other';
 
-export function resolveMediaUrl(path?: string | null): string | null {
-  if (!path) return null;
-  const trimmed = path.trim();
+export function getMediaPath(value: unknown): string | null {
+  if (typeof value === 'string') return value.trim() || null;
+  if (!value || typeof value !== 'object') return null;
+
+  const record = value as Record<string, unknown>;
+  for (const key of ['download_url', 'downloadUrl', 'file_url', 'fileUrl', 'url', 'path', 'file']) {
+    const nested = getMediaPath(record[key]);
+    if (nested) return nested;
+  }
+  return null;
+}
+
+export function resolveMediaUrl(path?: unknown): string | null {
+  const trimmed = getMediaPath(path);
+  if (!trimmed) return null;
   if (!trimmed) return null;
 
   if (trimmed.startsWith('blob:') || trimmed.startsWith('data:')) {
@@ -42,17 +54,19 @@ export function resolveMediaUrl(path?: string | null): string | null {
   return `${API_BASE_URL}/media/${trimmed}`;
 }
 
-export function getFileExtension(path?: string | null): string {
-  if (!path) return '';
-  const clean = path.split('?')[0].split('#')[0];
+export function getFileExtension(path?: unknown): string {
+  const value = getMediaPath(path);
+  if (!value) return '';
+  const clean = value.split('?')[0].split('#')[0];
   const lastDot = clean.lastIndexOf('.');
   if (lastDot === -1) return '';
   return clean.slice(lastDot + 1).toLowerCase();
 }
 
-export function getFileName(path?: string | null): string {
-  if (!path) return 'Fayl';
-  const clean = path.split('?')[0].split('#')[0];
+export function getFileName(path?: unknown): string {
+  const value = getMediaPath(path);
+  if (!value) return 'Fayl';
+  const clean = value.split('?')[0].split('#')[0];
   const parts = clean.split('/');
   const raw = parts[parts.length - 1] || 'Fayl';
   try {
@@ -62,7 +76,7 @@ export function getFileName(path?: string | null): string {
   }
 }
 
-export function getMediaKind(path?: string | null): MediaKind {
+export function getMediaKind(path?: unknown): MediaKind {
   const ext = getFileExtension(path);
   if (['png', 'jpg', 'jpeg', 'webp', 'gif', 'svg', 'bmp', 'avif'].includes(ext)) {
     return 'image';
