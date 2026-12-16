@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ClipboardList } from 'lucide-react';
 import { Badge, Card, EmptyState, PageHeader, SkeletonCard } from '@/components/common/UI';
-import { assignmentsService, getApiErrorMessage } from '@/services';
+import { getApiErrorMessage, teacherService } from '@/services';
 import { Assignment } from '@/types';
 
 export function TeacherGrading() {
@@ -11,7 +11,7 @@ export function TeacherGrading() {
 
   useEffect(() => {
     let mounted = true;
-    assignmentsService.getAssignments().then((data) => { if (mounted) setAssignments(data); }).catch((err) => { if (mounted) setError(getApiErrorMessage(err)); }).finally(() => { if (mounted) setLoading(false); });
+    teacherService.getAssignments().then((data) => { if (mounted) setAssignments(data); }).catch((err) => { if (mounted) setError(getApiErrorMessage(err)); }).finally(() => { if (mounted) setLoading(false); });
     return () => { mounted = false; };
   }, []);
 

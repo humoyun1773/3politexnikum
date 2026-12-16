@@ -1,5 +1,5 @@
 import { apiClient } from './api';
-import { Attendance, AttendanceStatus, TeacherClassSummary, TeacherSubmissionReview } from '@/types';
+import { Assignment, Attendance, AttendanceStatus, TeacherClassSummary, TeacherSubmissionReview } from '@/types';
 
 function unwrapList<T>(data: T[] | { results?: T[] }): T[] {
   if (Array.isArray(data)) return data;
@@ -35,6 +35,11 @@ export const teacherService = {
 
   async getStudents(): Promise<TeacherStudent[]> {
     const { data } = await apiClient.get<TeacherStudent[] | { results?: TeacherStudent[] }>('/api/teacher/students/');
+    return unwrapList(data);
+  },
+
+  async getAssignments(): Promise<Assignment[]> {
+    const { data } = await apiClient.get<Assignment[] | { results?: Assignment[] }>('/api/teacher/assignments/');
     return unwrapList(data);
   },
 

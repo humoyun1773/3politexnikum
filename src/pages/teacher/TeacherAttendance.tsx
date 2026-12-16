@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Check, Clock, UserX } from 'lucide-react';
 import { Badge, Card, EmptyState, PageHeader, SkeletonCard } from '@/components/common/UI';
-import { attendanceService, getApiErrorMessage } from '@/services';
+import { getApiErrorMessage, teacherService } from '@/services';
 import { Attendance } from '@/types';
 
 export function TeacherAttendance() {
@@ -11,7 +11,7 @@ export function TeacherAttendance() {
 
   useEffect(() => {
     let mounted = true;
-    attendanceService.getAttendance().then((data) => { if (mounted) setRecords(data); }).catch((err) => { if (mounted) setError(getApiErrorMessage(err)); }).finally(() => { if (mounted) setLoading(false); });
+    teacherService.getAttendance().then((data) => { if (mounted) setRecords(data); }).catch((err) => { if (mounted) setError(getApiErrorMessage(err)); }).finally(() => { if (mounted) setLoading(false); });
     return () => { mounted = false; };
   }, []);
 
