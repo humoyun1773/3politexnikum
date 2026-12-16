@@ -67,3 +67,22 @@ export function normalizeBool(val: string | boolean | undefined | null): boolean
   }
   return false;
 }
+
+export function safeText(val: unknown, fallback = ''): string {
+  if (val === null || val === undefined) return fallback;
+  if (typeof val === 'string') return val;
+  if (typeof val === 'number' || typeof val === 'boolean') return String(val);
+  if (typeof val === 'object') {
+    const obj = val as Record<string, unknown>;
+    const candidate =
+      obj.full_name ??
+      obj.name ??
+      obj.title ??
+      obj.quote ??
+      obj.text ??
+      obj.message ??
+      obj.username;
+    if (typeof candidate === 'string' && candidate.trim()) return candidate;
+  }
+  return fallback;
+}

@@ -22,8 +22,8 @@ import {
 import { useAuth } from '@/context/AuthContext';
 import { useToast } from '@/context/ToastContext';
 import { dashboardService, getApiErrorMessage } from '@/services';
-import { StudentDashboardResponse, StudentProfile } from '@/types';
-import { formatDateUz, normalizeBool } from '@/utils/format';
+import { Announcement, Assignment, Grade, StudentDashboardResponse, StudentProfile } from '@/types';
+import { formatDateUz, normalizeBool, safeText } from '@/utils/format';
 
 export function StudentOverview() {
   const { setProfile } = useAuth();
@@ -69,15 +69,36 @@ export function StudentOverview() {
   const attSummary = dashboard?.attendance_summary;
   const attendancePct =
     stats.attendance_percent ??
+    (stats.attendance_percentage as number | undefined) ??
     attSummary?.percentage ??
     attSummary?.attendance_percent ??
     0;
+  const avgGrade =
+    stats.average_grade ??
+    (stats.avg_grade as number | string | undefined) ??
+    (stats.gpa as number | string | undefined) ??
+    '—';
+  const subjectsCount =
+    stats.subjects_count ??
+    (stats.total_subjects as number | undefined) ??
+    '—';
+  const upcomingAssignments: Assignment[] =
+    dashboard?.upcoming_assignments ??
+    (Array.isArray(dashboard?.assignments) ? (dashboard.assignments as Assignment[]) : []);
+  const recentGrades: Grade[] =
+    dashboard?.recent_grades ??
+    (Array.isArray(dashboard?.grades) ? (dashboard.grades as Grade[]) : []);
+  const recentAnnouncements: Announcement[] =
+    dashboard?.recent_announcements ??
+    (Array.isArray(dashboard?.announcements)
+      ? (dashboard.announcements as Announcement[])
+      : []);
   const greeting =
     typeof dashboard?.greeting === 'string'
       ? dashboard.greeting
       : dashboard?.greeting?.quote
         ? `${dashboard.greeting.full_name ? `${dashboard.greeting.full_name}, ` : ''}${dashboard.greeting.quote}`
-        : undefined;
+        : safeText(dashboard?.greeting, '') || undefined;
 
   return (
     <div className="space-y-6 animate-fade-up">
@@ -118,21 +139,21 @@ export function StudentOverview() {
           />
           <StatCard
             label="O'rtacha baho"
-            value={stats.average_grade ?? '—'}
+            value={avgGrade}
             hint="Joriy semestr ko'rsatkichi"
             icon={<TrendingUp className="h-5 w-5" />}
             accent="indigo"
           />
           <StatCard
             label="Fanlar soni"
-            value={stats.subjects_count ?? '—'}
+            value={subjectsCount}
             hint="Guruh o'quv rejasida"
             icon={<BookOpen className="h-5 w-5" />}
             accent="sky"
           />
           <StatCard
             label="Faol topshiriqlar"
-            value={stats.pending_assignments ?? dashboard?.upcoming_assignments?.length ?? 0}
+            value={stats.pending_assignments ?? upcomingAssignments.length ?? 0}
             hint="Topshirish kutilmoqda"
             icon={<ClipboardList className="h-5 w-5" />}
             accent="amber"
@@ -164,13 +185,13 @@ export function StudentOverview() {
               Barchasi <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
-          {!dashboard?.upcoming_assignments?.length ? (
+          {!upcomingAssignments.length ? (
             <p className="py-8 text-center text-sm text-slate-500">
               Yaqinlashayotgan topshiriqlar yo'q.
             </p>
           ) : (
             <div className="space-y-3">
-              {dashboard.upcoming_assignments.slice(0, 4).map((a) => {
+              {upcomingAssignments.slice(0, 4).map((a) => {
                 const done = normalizeBool(a.submitted);
                 return (
                   <div
@@ -179,14 +200,14 @@ export function StudentOverview() {
                   >
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
-                        {a.title}
+                        {safeText(a.title, 'Topshiriq')}
                       </p>
                       <p className="text-xs text-slate-500">
-                        {a.subject} • {formatDateUz(a.due_date)}
+                        {safeText(a.subject)} • {formatDateUz(a.due_date)}
                       </p>
                     </div>
                     <Badge variant={done ? 'emerald' : 'amber'}>
-                      {done ? 'Topshirilgan' : `${a.days_left} kun`}
+                      {done ? 'Topshirilgan' : `${a.days_left ?? 0} kun`}
                     </Badge>
                   </div>
                 );
@@ -209,20 +230,20 @@ export function StudentOverview() {
               Baholar <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
-          {!dashboard?.recent_grades?.length ? (
+          {!recentGrades.length ? (
             <p className="py-8 text-center text-sm text-slate-500">
               Hozircha baholar mavjud emas.
             </p>
           ) : (
             <div className="space-y-2.5">
-              {dashboard.recent_grades.slice(0, 5).map((g) => (
+              {recentGrades.slice(0, 5).map((g) => (
                 <div
                   key={g.id}
                   className="flex items-center justify-between rounded-xl border border-slate-100 px-3 py-2.5 dark:border-slate-800"
                 >
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium text-slate-800 dark:text-slate-200">
-                      {g.subject}
+                      {safeText(g.subject, 'Fan')}
                     </p>
                     {g.date && (
                       <p className="text-[11px] text-slate-400">{formatDateUz(g.date)}</p>
@@ -247,7 +268,7 @@ export function StudentOverview() {
       </div>
 
       {/* Announcements strip */}
-      {Boolean(dashboard?.recent_announcements?.length) && (
+      {Boolean(recentAnnouncements.length) && (
         <Card>
           <div className="mb-3 flex items-center justify-between">
             <h3 className="flex items-center gap-2 font-display text-base font-bold">
@@ -262,19 +283,19 @@ export function StudentOverview() {
             </Link>
           </div>
           <div className="grid gap-3 md:grid-cols-3">
-            {dashboard?.recent_announcements?.slice(0, 3).map((ann) => (
+            {recentAnnouncements.slice(0, 3).map((ann) => (
               <div
                 key={ann.id}
                 className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/40"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <Badge variant="indigo">{ann.group_name || 'Umumiy'}</Badge>
+                  <Badge variant="indigo">{safeText(ann.group_name, 'Umumiy')}</Badge>
                   <Award className="h-3.5 w-3.5 text-slate-300" />
                 </div>
                 <p className="mt-2 line-clamp-2 text-sm font-semibold text-slate-900 dark:text-white">
-                  {ann.title}
+                  {safeText(ann.title, "E'lon")}
                 </p>
-                <p className="mt-1 text-xs text-slate-500">{ann.author_name}</p>
+                <p className="mt-1 text-xs text-slate-500">{safeText(ann.author_name)}</p>
               </div>
             ))}
           </div>

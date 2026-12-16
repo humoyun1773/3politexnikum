@@ -64,8 +64,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+const NOOP_THEME: ThemeContextValue = {
+  darkMode: false,
+  setDarkMode: () => {},
+  toggleDarkMode: () => {},
+};
+
 export function useTheme() {
   const ctx = useContext(ThemeContext);
-  if (!ctx) throw new Error('useTheme must be used within ThemeProvider');
-  return ctx;
+  return ctx ?? NOOP_THEME;
 }

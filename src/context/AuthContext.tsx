@@ -185,8 +185,22 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
+const NOOP_AUTH: AuthContextValue = {
+  user: null,
+  profile: null,
+  setProfile: () => {},
+  isAuthenticated: false,
+  isLoading: true,
+  activePortal: 'student',
+  availablePortals: ['student'],
+  setActivePortal: () => {},
+  login: async () => 'student',
+  logout: () => {},
+  refreshMe: async () => {},
+  refreshProfile: async () => {},
+};
+
 export function useAuth() {
   const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error('useAuth must be used within AuthProvider');
-  return ctx;
+  return ctx ?? NOOP_AUTH;
 }
