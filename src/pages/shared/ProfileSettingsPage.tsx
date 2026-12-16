@@ -48,6 +48,7 @@ export function ProfileSettingsPage({ showStudentProfile = true }: { showStudent
   // Password form
   const [oldPassword, setOldPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [savingPassword, setSavingPassword] = useState(false);
 
   useEffect(() => {
@@ -131,6 +132,18 @@ export function ProfileSettingsPage({ showStudentProfile = true }: { showStudent
       toast.error('Joriy va yangi parolni kiriting');
       return;
     }
+    if (newPassword.length < 8) {
+      toast.error('Yangi parol kamida 8 ta belgidan iborat bo‘lishi kerak');
+      return;
+    }
+    if (oldPassword === newPassword) {
+      toast.error('Yangi parol eski paroldan farq qilishi kerak');
+      return;
+    }
+    if (newPassword !== confirmPassword) {
+      toast.error('Yangi parol tasdig‘i mos kelmadi');
+      return;
+    }
     setSavingPassword(true);
     try {
       await userService.changePassword({
@@ -139,6 +152,7 @@ export function ProfileSettingsPage({ showStudentProfile = true }: { showStudent
       });
       setOldPassword('');
       setNewPassword('');
+      setConfirmPassword('');
       toast.success('Parol muvaffaqiyatli yangilandi');
     } catch (err) {
       toast.error("Parolni o'zgartirib bo'lmadi", getApiErrorMessage(err));
@@ -326,7 +340,7 @@ export function ProfileSettingsPage({ showStudentProfile = true }: { showStudent
 
           <form
             onSubmit={handleChangePassword}
-            className="mt-5 grid gap-4 sm:grid-cols-3 sm:items-end"
+            className="mt-5 grid gap-4 sm:grid-cols-4 sm:items-end"
           >
             <div>
               <label className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
@@ -350,6 +364,19 @@ export function ProfileSettingsPage({ showStudentProfile = true }: { showStudent
                 type="password"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
+                placeholder="••••••••"
+                className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800"
+              />
+            </div>
+            <div>
+              <label className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                <KeyRound className="h-3.5 w-3.5 text-slate-400" />
+                Yangi parolni tasdiqlang
+              </label>
+              <input
+                type="password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
                 placeholder="••••••••"
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800"
               />
