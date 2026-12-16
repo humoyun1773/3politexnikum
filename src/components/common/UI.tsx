@@ -1,6 +1,7 @@
 import React from 'react';
 import { X } from 'lucide-react';
 import { EmptyMediaIllustration } from '@/assets/BrandMedia';
+import { safeText } from '@/utils/format';
 import { getInitials, resolveMediaUrl } from '@/utils/media';
 
 export function Card({
@@ -153,7 +154,7 @@ export function Modal({
   open: boolean;
   onClose: () => void;
   title: string;
-  subtitle?: string;
+  subtitle?: unknown;
   children: React.ReactNode;
   maxWidth?: string;
 }) {
@@ -173,9 +174,9 @@ export function Modal({
             <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
               {title}
             </h3>
-            {subtitle && (
+            {safeText(subtitle) && (
               <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
-                {subtitle}
+                {safeText(subtitle)}
               </p>
             )}
           </div>
@@ -198,7 +199,7 @@ export function EmptyState({
   action,
 }: {
   title: string;
-  description: string;
+  description: unknown;
   action?: React.ReactNode;
 }) {
   return (
@@ -208,7 +209,7 @@ export function EmptyState({
         {title}
       </h4>
       <p className="mt-1 max-w-md text-sm text-slate-500 dark:text-slate-400">
-        {description}
+        {safeText(description)}
       </p>
       {action && <div className="mt-4">{action}</div>}
     </div>
@@ -238,7 +239,7 @@ export function PageHeader({
   actions,
 }: {
   title: string;
-  subtitle?: string;
+  subtitle?: unknown;
   icon?: React.ReactNode;
   actions?: React.ReactNode;
 }) {
@@ -255,9 +256,9 @@ export function PageHeader({
           <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
             {title}
           </h1>
-          {subtitle && (
+          {safeText(subtitle) && (
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-              {subtitle}
+              {safeText(subtitle)}
             </p>
           )}
         </div>
