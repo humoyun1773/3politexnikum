@@ -25,7 +25,17 @@ interface AuthContextValue {
   refreshProfile: () => Promise<void>;
 }
 
-const AuthContext = createContext<AuthContextValue | undefined>(undefined);
+const globalForAuth = globalThis as unknown as {
+  __politexAuthContext?: React.Context<AuthContextValue | undefined>;
+};
+
+const AuthContext =
+  globalForAuth.__politexAuthContext ??
+  createContext<AuthContextValue | undefined>(undefined);
+
+if (!globalForAuth.__politexAuthContext) {
+  globalForAuth.__politexAuthContext = AuthContext;
+}
 
 function normalizeRole(user: Partial<UserInfo>): UserRole {
   if (user.is_superuser || user.is_admin || user.is_staff) return 'admin';
@@ -143,26 +153,36 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setProfile(null);
   }, []);
 
-  return (
-    <AuthContext.Provider
-      value={{
-        user,
-        profile,
-        setProfile,
-        isAuthenticated: Boolean(user),
-        isLoading,
-        activePortal,
-        availablePortals,
-        setActivePortal,
-        login,
-        logout,
-        refreshMe,
-        refreshProfile,
-      }}
-    >
-      {children}
-    </AuthContext.Provider>
+  const value = useMemo(
+    () => ({
+      user,
+      profile,
+      setProfile,
+      isAuthenticated: Boolean(user),
+      isLoading,
+      activePortal,
+      availablePortals,
+      setActivePortal,
+      login,
+      logout,
+      refreshMe,
+      refreshProfile,
+    }),
+    [
+      user,
+      profile,
+      isLoading,
+      activePortal,
+      availablePortals,
+      setActivePortal,
+      login,
+      logout,
+      refreshMe,
+      refreshProfile,
+    ]
   );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 export function useAuth() {

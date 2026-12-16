@@ -1,4 +1,10 @@
-import React, { createContext, useCallback, useContext, useState } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useState,
+} from 'react';
 import { CheckCircle2, AlertCircle, Info, X } from 'lucide-react';
 
 export type ToastType = 'success' | 'error' | 'info';
@@ -17,7 +23,18 @@ interface ToastContextValue {
   info: (title: string, description?: string) => void;
 }
 
-const ToastContext = createContext<ToastContextValue | undefined>(undefined);
+// Keep the context singleton stable across Vite Fast Refresh / HMR reloads
+const globalForToast = globalThis as unknown as {
+  __politexToastContext?: React.Context<ToastContextValue | undefined>;
+};
+
+const ToastContext =
+  globalForToast.__politexToastContext ??
+  createContext<ToastContextValue | undefined>(undefined);
+
+if (!globalForToast.__politexToastContext) {
+  globalForToast.__politexToastContext = ToastContext;
+}
 
 export function ToastProvider({ children }: { children: React.ReactNode }) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
@@ -53,8 +70,13 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     [showToast]
   );
 
+  const value = useMemo(
+    () => ({ showToast, success, error, info }),
+    [showToast, success, error, info]
+  );
+
   return (
-    <ToastContext.Provider value={{ showToast, success, error, info }}>
+    <ToastContext.Provider value={value}>
       {children}
       <div className="pointer-events-none fixed inset-x-3 bottom-3 z-50 flex flex-col gap-2.5 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-full sm:max-w-sm">
         {toasts.map((t) => {
@@ -105,8 +127,14 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+const NOOP_TOAST: ToastContextValue = {
+  showToast: () => {},
+  success: () => {},
+  error: () => {},
+  info: () => {},
+};
+
 export function useToast() {
   const ctx = useContext(ToastContext);
-  if (!ctx) throw new Error('useToast must be used within ToastProvider');
-  return ctx;
+  return ctx ?? NOOP_TOAST;
 }

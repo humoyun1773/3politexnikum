@@ -1,4 +1,11 @@
-import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+} from 'react';
 
 interface ThemeContextValue {
   darkMode: boolean;
@@ -8,7 +15,17 @@ interface ThemeContextValue {
 
 const THEME_KEY = 'politex_dark_mode';
 
-const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
+const globalForTheme = globalThis as unknown as {
+  __politexThemeContext?: React.Context<ThemeContextValue | undefined>;
+};
+
+const ThemeContext =
+  globalForTheme.__politexThemeContext ??
+  createContext<ThemeContextValue | undefined>(undefined);
+
+if (!globalForTheme.__politexThemeContext) {
+  globalForTheme.__politexThemeContext = ThemeContext;
+}
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [darkMode, setDarkModeState] = useState<boolean>(() => {
@@ -35,8 +52,13 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     setDarkModeState((prev) => !prev);
   }, []);
 
+  const value = useMemo(
+    () => ({ darkMode, setDarkMode, toggleDarkMode }),
+    [darkMode, setDarkMode, toggleDarkMode]
+  );
+
   return (
-    <ThemeContext.Provider value={{ darkMode, setDarkMode, toggleDarkMode }}>
+    <ThemeContext.Provider value={value}>
       {children}
     </ThemeContext.Provider>
   );
