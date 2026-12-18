@@ -1,5 +1,5 @@
 export const API_BASE_URL = (
-  import.meta.env.VITE_API_URL || 'http://169.58.215.170:8090'
+  import.meta.env.VITE_API_URL || ''
 ).replace(/\/+$/, '');
 
 export type MediaKind =

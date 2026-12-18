@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "http://169.58.215.170:8090/api/:path*"
+    },
+    {
+      "source": "/media/:path*",
+      "destination": "http://169.58.215.170:8090/media/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
