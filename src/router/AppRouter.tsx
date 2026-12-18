@@ -14,7 +14,6 @@ import { NotificationsPage } from '@/pages/shared/NotificationsPage';
 import { ProfileSettingsPage } from '@/pages/shared/ProfileSettingsPage';
 import { StudentAssignments } from '@/pages/student/StudentAssignments';
 import { StudentAttendance } from '@/pages/student/StudentAttendance';
-import { StudentChat } from '@/pages/student/StudentChat';
 import { StudentGoals } from '@/pages/student/StudentGoals';
 import { StudentGrades } from '@/pages/student/StudentGrades';
 import { StudentOverview } from '@/pages/student/StudentOverview';
@@ -104,7 +103,6 @@ export function AppRouter() {
         <Route path="assignments" element={<StudentAssignments />} />
         <Route path="rating" element={<StudentRating />} />
         <Route path="goals" element={<StudentGoals />} />
-        <Route path="chat" element={<StudentChat />} />
         <Route path="library" element={<LibraryPage />} />
         <Route path="announcements" element={<AnnouncementsPage />} />
         <Route path="notifications" element={<NotificationsPage />} />

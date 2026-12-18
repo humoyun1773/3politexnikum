@@ -15,18 +15,6 @@ export interface Book {
   file: string;
 }
 
-export interface ChatMessage {
-  id: number;
-  sender_name: string;
-  is_mine: string | boolean;
-  text: string;
-  created_at: string;
-}
-
-export interface ChatMessageInput {
-  text: string;
-}
-
 export type NotificationCategory =
   | 'info'
   | 'grade'

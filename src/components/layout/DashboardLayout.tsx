@@ -13,7 +13,6 @@ import {
   LogOut,
   Megaphone,
   Menu,
-  MessageSquare,
   Moon,
   PanelLeftClose,
   PanelLeftOpen,
@@ -131,7 +130,6 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
         { to: '/student/assignments', label: 'Topshiriqlar', icon: <ClipboardList className="h-[18px] w-[18px]" /> },
         { to: '/student/rating', label: 'Reyting', icon: <Award className="h-[18px] w-[18px]" /> },
         { to: '/student/goals', label: 'Maqsadlar', icon: <Target className="h-[18px] w-[18px]" /> },
-        { to: '/student/chat', label: 'Guruh chati', icon: <MessageSquare className="h-[18px] w-[18px]" /> },
         { to: '/student/library', label: 'Kutubxona', icon: <BookOpen className="h-[18px] w-[18px]" /> },
         { to: '/student/announcements', label: "E'lonlar", icon: <Megaphone className="h-[18px] w-[18px]" /> },
         {

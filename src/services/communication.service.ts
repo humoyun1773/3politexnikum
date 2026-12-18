@@ -1,7 +1,6 @@
 import { apiClient, cachedGet, invalidateApiCache } from './api';
 import {
   Announcement,
-  ChatMessage,
   Notification,
   PatchedNotification,
   UnreadCountResponse,
@@ -18,20 +17,6 @@ export const communicationService = {
       Announcement[] | { results?: Announcement[] }
     >('/api/announcements/', undefined, 60_000);
     return unwrapList(data);
-  },
-
-  async getChatMessages(forceRefresh = false): Promise<ChatMessage[]> {
-    if (forceRefresh) invalidateApiCache('/api/chat/');
-    const data = await cachedGet<
-      ChatMessage[] | { results?: ChatMessage[] }
-    >('/api/chat/', undefined, 15_000);
-    return unwrapList(data);
-  },
-
-  async sendChatMessage(text: string): Promise<ChatMessage> {
-    const { data } = await apiClient.post<ChatMessage>('/api/chat/', { text });
-    invalidateApiCache('/api/chat/');
-    return data;
   },
 
   async getNotifications(): Promise<Notification[]> {

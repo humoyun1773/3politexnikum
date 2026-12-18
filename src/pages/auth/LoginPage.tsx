@@ -106,7 +106,7 @@ export function LoginPage() {
             </h1>
 
             <p className="max-w-lg text-sm leading-relaxed text-white/85">
-              Dars jadvali, baholar, davomat tahlili, topshiriqlar yuklash, guruh chati,
+              Dars jadvali, baholar, davomat tahlili, topshiriqlar yuklash,
               elektron kutubxona va reyting — barchasi bitta zamonaviy ilovada.
             </p>
           </div>
@@ -120,7 +120,7 @@ export function LoginPage() {
               {
                 icon: <GraduationCap className="h-4 w-4 text-sky-200" />,
                 title: 'Talaba',
-                desc: 'Jadval, baho, chat',
+                desc: 'Jadval va baholar',
               },
               {
                 icon: <BookOpen className="h-4 w-4 text-emerald-200" />,
