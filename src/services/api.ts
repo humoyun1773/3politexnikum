@@ -19,8 +19,15 @@ interface CacheEntry<T = unknown> {
   expiresAt: number;
 }
 
+interface ErrorCacheEntry {
+  error: unknown;
+  expiresAt: number;
+}
+
 const responseCache = new Map<string, CacheEntry>();
+const errorCache = new Map<string, ErrorCacheEntry>();
 const inFlightRequests = new Map<string, Promise<unknown>>();
+const ERROR_CACHE_TTL_MS = 5_000;
 
 function buildCacheKey(url: string, config?: AxiosRequestConfig): string {
   if (!config?.params) return url;
@@ -43,6 +50,12 @@ export async function cachedGet<T>(
     return cached.data as T;
   }
 
+  const failed = errorCache.get(key);
+  if (failed && failed.expiresAt > now) {
+    return Promise.reject(failed.error);
+  }
+  if (failed) errorCache.delete(key);
+
   const existing = inFlightRequests.get(key);
   if (existing) {
     return existing as Promise<T>;
@@ -52,7 +65,12 @@ export async function cachedGet<T>(
     .get<T>(url, config)
     .then(({ data }) => {
       responseCache.set(key, { data, expiresAt: Date.now() + ttlMs });
+      errorCache.delete(key);
       return data;
+    })
+    .catch((error: unknown) => {
+      errorCache.set(key, { error, expiresAt: Date.now() + ERROR_CACHE_TTL_MS });
+      throw error;
     })
     .finally(() => {
       inFlightRequests.delete(key);
@@ -72,10 +90,16 @@ export function invalidateApiCache(prefix?: string): void {
       responseCache.delete(key);
     }
   }
+  for (const key of errorCache.keys()) {
+    if (key.startsWith(prefix)) {
+      errorCache.delete(key);
+    }
+  }
 }
 
 export function clearApiCache(): void {
   responseCache.clear();
+  errorCache.clear();
   inFlightRequests.clear();
 }
 

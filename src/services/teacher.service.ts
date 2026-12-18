@@ -1,4 +1,5 @@
 import { apiClient, cachedGet, invalidateApiCache } from './api';
+import axios from 'axios';
 import { Assignment, Attendance, AttendanceStatus, TeacherClassSummary, TeacherSubmissionReview } from '@/types';
 
 type RawRecord = Record<string, unknown>;
@@ -66,11 +67,21 @@ export interface GradeSubmissionInput {
 
 export const teacherService = {
   async getClasses(): Promise<TeacherClassSummary[]> {
-    const data = await cachedGet<RawRecord[] | { results?: RawRecord[] }>(
-      '/api/teacher/classes/',
-      undefined,
-      60_000
-    );
+    let data: RawRecord[] | { results?: RawRecord[] };
+    try {
+      data = await cachedGet<RawRecord[] | { results?: RawRecord[] }>(
+        '/api/teacher/classes/',
+        undefined,
+        60_000
+      );
+    } catch (error) {
+      if (!axios.isAxiosError(error) || error.response?.status !== 404) throw error;
+      data = await cachedGet<RawRecord[] | { results?: RawRecord[] }>(
+        '/api/classes/',
+        { params: { teacher: 'me' } },
+        60_000
+      );
+    }
     return unwrapList(data).map(mapTeacherClass);
   },
 
@@ -93,11 +104,21 @@ export const teacherService = {
   },
 
   async getAttendance(params?: { date?: string; group?: number | string; lesson?: number | string }): Promise<Attendance[]> {
-    const data = await cachedGet<Attendance[] | { results?: Attendance[] }>(
-      '/api/teacher/attendance/',
-      { params },
-      60_000
-    );
+    let data: Attendance[] | { results?: Attendance[] };
+    try {
+      data = await cachedGet<Attendance[] | { results?: Attendance[] }>(
+        '/api/teacher/attendance/',
+        { params },
+        60_000
+      );
+    } catch (error) {
+      if (!axios.isAxiosError(error) || error.response?.status !== 404) throw error;
+      data = await cachedGet<Attendance[] | { results?: Attendance[] }>(
+        '/api/attendance/',
+        { params },
+        60_000
+      );
+    }
     return unwrapList(data);
   },
 
