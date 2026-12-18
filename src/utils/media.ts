@@ -1,6 +1,16 @@
-export const API_BASE_URL = (
-  import.meta.env.VITE_API_URL || ''
-).replace(/\/+$/, '');
+const configuredApiUrl = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
+
+// A Vercel deployment is served over HTTPS. Keep browser requests relative there
+// so the configured HTTP backend is reached through Vercel's /api and /media
+// rewrites instead of being blocked as mixed content by the browser.
+export const API_BASE_URL =
+  typeof window !== 'undefined' &&
+  window.location.protocol === 'https:' &&
+  configuredApiUrl.startsWith('http://')
+    ? ''
+    : configuredApiUrl;
+
+const proxiedBackendHost = '169.58.215.170';
 
 export type MediaKind =
   | 'image'
@@ -35,6 +45,9 @@ export function resolveMediaUrl(path?: unknown): string | null {
   if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
     try {
       const parsed = new URL(trimmed);
+      if (parsed.hostname === proxiedBackendHost && parsed.pathname.startsWith('/media')) {
+        return `${API_BASE_URL}${parsed.pathname}${parsed.search}`;
+      }
       if (
         (parsed.hostname === 'localhost' || parsed.hostname === '127.0.0.1') &&
         parsed.pathname.startsWith('/media')
