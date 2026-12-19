@@ -72,7 +72,7 @@ export function LoginPage() {
             onClick={toggleDarkMode}
             aria-label={darkMode ? "Yorug' rejimga o'tish" : "Qorong'i rejimga o'tish"}
             title={darkMode ? "Yorug' rejim" : "Qorong'i rejim"}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-slate-200/80 bg-slate-50 text-slate-700 transition-all hover:border-indigo-300 hover:bg-white dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-white/[0.1]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-slate-200/80 bg-slate-50 text-slate-700 transition-all hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-700 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-indigo-500/[0.10] dark:hover:text-indigo-200"
           >
             {darkMode ? (
               <Sun className="h-4 w-4 text-amber-400" />
@@ -93,7 +93,7 @@ export function LoginPage() {
           <div className="relative z-10 space-y-5">
             <span className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/15 px-3.5 py-1 text-xs font-semibold backdrop-blur-md">
               <Sparkles className="h-3.5 w-3.5 text-amber-300" />
-              3 ta Dashboard • Yagona Ekotizim
+              3 ta dashboard <span className="text-white/50">•</span> yagona ekotizim
             </span>
 
             <h1 className="max-w-xl font-display text-4xl leading-[1.15] font-extrabold tracking-tight">
@@ -143,20 +143,19 @@ export function LoginPage() {
         </div>
 
         {/* Right Login Form */}
-        <div className="flex flex-col items-center justify-center rounded-[2rem] border border-slate-200/80 bg-white/90 p-6 shadow-[0_20px_50px_-20px_rgba(15,23,42,0.16)] backdrop-blur-xl sm:p-10 lg:col-span-5 dark:border-white/[0.08] dark:bg-[#101726]/95 dark:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.75)]">
-          <div className="w-full max-w-md space-y-7">
+        <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-[2rem] border border-slate-200/80 bg-white/90 p-6 shadow-[0_20px_50px_-20px_rgba(15,23,42,0.16)] backdrop-blur-xl sm:p-10 lg:col-span-5 dark:border-white/[0.08] dark:bg-[#101726]/95 dark:shadow-[0_24px_60px_-20px_rgba(0,0,0,0.75)]">
+          <div className="pointer-events-none absolute -top-24 -right-24 h-64 w-64 rounded-full bg-indigo-500/10 blur-3xl dark:bg-indigo-500/15" />
+          <div className="relative z-10 w-full max-w-md space-y-7">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
                 <Sparkles className="h-3.5 w-3.5" />
-                Xush kelibsiz
+                POLITEX PLATFORMASI
               </span>
               <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">
-                Hisobga kirish
+                Xush kelibsiz
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">
-                Rolingiz (<code className="font-semibold text-indigo-600 dark:text-indigo-400">student</code>,{' '}
-                <code className="font-semibold text-emerald-600 dark:text-emerald-400">teacher</code>,{' '}
-                <code className="font-semibold text-violet-600 dark:text-violet-400">admin</code>) tizim orqali avtomatik aniqlanadi.
+                Ta’lim platformangizga kirish uchun ma’lumotlaringizni kiriting.
               </p>
             </div>
 
@@ -169,7 +168,7 @@ export function LoginPage() {
 
               <div>
                 <label className="mb-2 block text-xs font-semibold tracking-wider text-slate-600 uppercase dark:text-slate-300">
-                  Login / Username
+                  Foydalanuvchi nomi
                 </label>
                 <div className="relative">
                   <User className="absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -178,7 +177,7 @@ export function LoginPage() {
                     autoComplete="username"
                     value={loginValue}
                     onChange={(e) => setLoginValue(e.target.value)}
-                    placeholder="Masalan: student01"
+                    placeholder="Loginni kiriting"
                     className="w-full rounded-2xl border border-slate-200 bg-slate-50/90 py-3.5 pr-4 pl-11 text-sm text-slate-900 outline-none transition-all focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-500/15 dark:border-white/10 dark:bg-white/[0.04] dark:text-white dark:placeholder:text-slate-500 dark:focus:border-indigo-400 dark:focus:bg-white/[0.07]"
                   />
                 </div>
@@ -231,9 +230,6 @@ export function LoginPage() {
               </button>
             </form>
 
-            <div className="border-t border-slate-100 pt-5 text-center text-xs text-slate-400 dark:border-white/[0.07] dark:text-slate-500">
-              3-Politexnikum Student Hub API • Barcha huquqlar himoyalangan
-            </div>
           </div>
         </div>
       </div>
