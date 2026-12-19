@@ -95,11 +95,25 @@ export const teacherService = {
   },
 
   async getAssignments(): Promise<Assignment[]> {
-    const data = await cachedGet<Assignment[] | { results?: Assignment[] }>(
-      '/api/assignments/',
-      undefined,
-      60_000
-    );
+    let data: Assignment[] | { results?: Assignment[] };
+    try {
+      // The generic assignments endpoint is student-scoped on the backend.
+      // Teachers must use their dedicated endpoint to avoid a 403 response.
+      data = await cachedGet<Assignment[] | { results?: Assignment[] }>(
+        '/api/teacher/assignments/',
+        undefined,
+        60_000
+      );
+    } catch (error) {
+      // Keep compatibility with older backend deployments that expose the
+      // teacher filter through the generic endpoint instead.
+      if (!axios.isAxiosError(error) || error.response?.status !== 404) throw error;
+      data = await cachedGet<Assignment[] | { results?: Assignment[] }>(
+        '/api/assignments/',
+        { params: { teacher: 'me' } },
+        60_000
+      );
+    }
     return unwrapList(data);
   },
 
