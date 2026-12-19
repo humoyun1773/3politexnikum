@@ -211,7 +211,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
         />
       )}
 
-      <div className="relative z-10 mx-auto flex w-full min-w-0 max-w-[1600px] gap-3 p-2.5 sm:gap-4 sm:p-4 lg:gap-5 lg:p-5">
+      <div className="relative mx-auto flex w-full min-w-0 max-w-[1600px] gap-3 p-2.5 sm:gap-4 sm:p-4 lg:gap-5 lg:p-5">
         {/* Floating Rounded Sidebar */}
         <aside
           className={`fixed inset-y-3 left-3 z-50 flex flex-col rounded-[28px] border border-slate-200/80 bg-white/95 shadow-[0_20px_55px_-24px_rgba(15,23,42,0.28)] ring-1 ring-indigo-500/[0.04] backdrop-blur-xl transition-all duration-300 ease-out lg:sticky lg:top-5 lg:h-[calc(100vh-2.5rem)] lg:translate-x-0 dark:border-white/[0.08] dark:bg-[#0d1526] dark:shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] dark:ring-indigo-400/10 ${
