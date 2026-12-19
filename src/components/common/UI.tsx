@@ -13,7 +13,7 @@ export function Card({
 }) {
   return (
     <div
-      className={`rounded-[26px] border border-slate-200/80 bg-white/90 p-5 shadow-[0_12px_36px_-22px_rgba(15,23,42,0.28)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-indigo-200 hover:shadow-[0_20px_44px_-22px_rgba(79,70,229,0.28)] dark:border-white/[0.08] dark:bg-[#101726]/95 dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.65)] dark:hover:border-indigo-500/30 ${className}`}
+      className={`relative overflow-hidden rounded-[28px] border border-slate-200/80 bg-white/90 p-5 shadow-[0_16px_40px_-24px_rgba(15,23,42,0.3)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-indigo-200 hover:bg-indigo-50/[0.18] hover:shadow-[0_22px_48px_-22px_rgba(79,70,229,0.3)] dark:border-white/[0.08] dark:bg-[#101726]/95 dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.65)] dark:hover:border-indigo-500/30 dark:hover:bg-indigo-500/[0.05] ${className}`}
     >
       {children}
     </div>
@@ -47,7 +47,7 @@ export function StatCard({
   };
 
   return (
-    <Card className="flex items-start justify-between gap-4">
+    <Card className="flex items-start justify-between gap-4 bg-gradient-to-br from-white/95 to-slate-50/80 dark:from-[#101726]/95 dark:to-[#111b30]/95">
       <div className="min-w-0">
         <p className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
           {label}
@@ -60,7 +60,7 @@ export function StatCard({
         )}
       </div>
       <div
-        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${accentMap[accent]}`}
+        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-sm ${accentMap[accent]}`}
       >
         {icon}
       </div>
@@ -272,8 +272,9 @@ export function PageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="relative mb-5 flex min-w-0 flex-col gap-4 overflow-hidden rounded-[24px] border border-indigo-100/80 bg-gradient-to-br from-white via-white to-indigo-50/80 p-4 shadow-[0_16px_40px_-24px_rgba(79,70,229,0.24)] sm:mb-6 sm:flex-row sm:items-center sm:justify-between sm:rounded-[28px] sm:p-6 dark:border-white/[0.08] dark:from-[#101726] dark:via-[#101726] dark:to-indigo-950/30">
-      <div className="pointer-events-none absolute -top-16 -right-10 h-40 w-40 rounded-full bg-indigo-500/10 blur-3xl" />
+    <div className="relative mb-5 flex min-w-0 flex-col gap-4 overflow-hidden rounded-[28px] border border-indigo-100/80 bg-gradient-to-br from-white via-white to-indigo-50/80 p-4 shadow-[0_18px_48px_-26px_rgba(79,70,229,0.32)] ring-1 ring-white/70 sm:mb-6 sm:flex-row sm:items-center sm:justify-between sm:rounded-[32px] sm:p-6 dark:border-white/[0.08] dark:from-[#101726] dark:via-[#101726] dark:to-indigo-950/30 dark:ring-white/[0.03]">
+      <div className="pointer-events-none absolute -top-20 -right-12 h-48 w-48 rounded-full bg-indigo-500/12 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-24 left-1/3 h-40 w-40 rounded-full bg-sky-400/10 blur-3xl" />
       <div className="relative flex items-start gap-3.5">
         {icon && (
           <div className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500/15 to-sky-500/15 text-indigo-600 ring-1 ring-indigo-500/15 dark:from-indigo-500/20 dark:to-sky-500/20 dark:text-indigo-300 dark:ring-indigo-400/20">

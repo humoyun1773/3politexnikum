@@ -29,6 +29,25 @@
     background: #070b14;
   }
 
+  .dashboard-shell {
+    background-color: #f5f7fb;
+    background-image:
+      radial-gradient(circle at 10% 0%, rgb(99 102 241 / 0.09), transparent 28rem),
+      radial-gradient(circle at 100% 18%, rgb(14 165 233 / 0.08), transparent 26rem),
+      linear-gradient(rgb(255 255 255 / 0.34) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.34) 1px, transparent 1px);
+    background-size: auto, auto, 32px 32px, 32px 32px;
+  }
+
+  html.dark .dashboard-shell {
+    background-color: #070b14;
+    background-image:
+      radial-gradient(circle at 10% 0%, rgb(99 102 241 / 0.14), transparent 28rem),
+      radial-gradient(circle at 100% 18%, rgb(14 165 233 / 0.1), transparent 26rem),
+      linear-gradient(rgb(255 255 255 / 0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(255 255 255 / 0.025) 1px, transparent 1px);
+  }
+
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
   }
@@ -130,6 +149,10 @@
 
 .animate-fade-up {
   animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.dashboard-content > * {
+  animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 /* Responsive @media refinements for mobile & reduced motion */

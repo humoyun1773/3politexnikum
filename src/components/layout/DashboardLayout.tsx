@@ -196,7 +196,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
   const displayName = profile?.full_name || user?.username || 'Foydalanuvchi';
 
   return (
-    <div className="app-grid min-h-screen bg-[#f5f7fb] text-slate-900 dark:bg-[#070b14] dark:text-slate-100">
+    <div className="app-grid dashboard-shell min-h-screen text-slate-900 dark:text-slate-100">
       {/* Subtle ambient background accents */}
       <div className="pointer-events-none fixed inset-0 overflow-hidden">
         <div className="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-indigo-500/[0.08] blur-3xl dark:bg-indigo-500/[0.12]" />
@@ -214,7 +214,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
       <div className="relative mx-auto flex w-full min-w-0 max-w-[1600px] gap-3 p-2.5 sm:gap-4 sm:p-4 lg:gap-5 lg:p-5">
         {/* Floating Rounded Sidebar */}
         <aside
-          className={`fixed inset-y-3 left-3 z-50 flex flex-col rounded-[28px] border border-slate-200/80 bg-white/95 shadow-[0_20px_55px_-24px_rgba(15,23,42,0.28)] ring-1 ring-indigo-500/[0.04] backdrop-blur-xl transition-all duration-300 ease-out lg:sticky lg:top-5 lg:h-[calc(100vh-2.5rem)] lg:translate-x-0 dark:border-white/[0.08] dark:bg-[#0d1526] dark:shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] dark:ring-indigo-400/10 ${
+          className={`fixed inset-y-3 left-3 z-50 flex flex-col rounded-[30px] border border-slate-200/80 bg-white/95 shadow-[0_24px_65px_-28px_rgba(15,23,42,0.38)] ring-1 ring-indigo-500/[0.06] backdrop-blur-xl transition-all duration-300 ease-out lg:sticky lg:top-5 lg:h-[calc(100vh-2.5rem)] lg:translate-x-0 dark:border-white/[0.08] dark:bg-[#0d1526] dark:shadow-[0_24px_70px_-22px_rgba(0,0,0,0.82)] dark:ring-indigo-400/10 ${
             mobileOpen ? 'translate-x-0' : '-translate-x-[115%]'
           } ${collapsed ? 'w-72 lg:w-[82px]' : 'w-72'}`}
         >
@@ -357,7 +357,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
         {/* Main Content Column */}
         <div className="flex min-w-0 flex-1 flex-col gap-4 lg:gap-5">
           {/* Floating Rounded Navbar (Topbar) */}
-          <header className="sticky top-2 z-30 flex h-14 min-w-0 items-center justify-between gap-1.5 rounded-[20px] border border-white/70 bg-white/85 px-2.5 shadow-[0_14px_40px_-20px_rgba(15,23,42,0.25)] backdrop-blur-xl sm:top-4 sm:h-16 sm:gap-3 sm:rounded-[24px] sm:px-5 lg:top-5 dark:border-white/[0.08] dark:bg-[#101726]/90 dark:shadow-[0_12px_32px_-16px_rgba(0,0,0,0.7)]">
+          <header className="sticky top-2 z-30 flex h-14 min-w-0 items-center justify-between gap-1.5 rounded-[22px] border border-white/80 bg-white/90 px-2.5 shadow-[0_18px_48px_-24px_rgba(15,23,42,0.3)] ring-1 ring-indigo-500/[0.04] backdrop-blur-xl sm:top-4 sm:h-16 sm:gap-3 sm:rounded-[26px] sm:px-5 lg:top-5 dark:border-white/[0.08] dark:bg-[#101726]/90 dark:shadow-[0_16px_40px_-18px_rgba(0,0,0,0.72)] dark:ring-indigo-400/10">
             <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-2.5">
               {/* Mobile Sidebar Toggle */}
               <button
@@ -497,7 +497,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
           </header>
 
           {/* Page Content */}
-          <main className="w-full flex-1 pb-6">
+          <main className="dashboard-content w-full flex-1 pb-6">
             <Outlet />
           </main>
         </div>
