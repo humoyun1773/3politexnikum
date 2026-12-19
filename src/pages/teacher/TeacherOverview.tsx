@@ -194,7 +194,7 @@ export function TeacherOverview() {
               <Link
                 key={item.to}
                 to={item.to}
-                className="flex flex-col justify-between gap-2 rounded-2xl border border-slate-100 bg-slate-50/70 p-4 transition-all hover:border-indigo-300 hover:bg-white dark:border-slate-800 dark:bg-slate-800/40 dark:hover:border-indigo-500/40"
+              className="flex flex-col justify-between gap-2 rounded-2xl border border-slate-100 bg-slate-50/70 p-4 transition-all hover:border-indigo-300 hover:bg-indigo-50/70 dark:border-slate-800 dark:bg-slate-800/40 dark:hover:border-indigo-500/40 dark:hover:bg-indigo-500/[0.10]"
               >
                 <div className="flex items-center justify-between">
                   {item.icon}

@@ -88,13 +88,13 @@
   button:not(:disabled):hover,
   a:hover,
   [role='button']:hover {
-    filter: brightness(1.035);
+    filter: saturate(1.04);
   }
 
   button:not(:disabled):active,
   a:active,
   [role='button']:active {
-    filter: brightness(0.98);
+    filter: saturate(0.98);
   }
 }
 

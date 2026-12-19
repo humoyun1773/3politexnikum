@@ -158,21 +158,21 @@ export function AdminOverview() {
           <div className="mt-5 grid grid-cols-3 gap-2.5 border-t border-slate-100 pt-4 dark:border-slate-800">
             <Link
               to="/admin/academic"
-              className="flex items-center gap-2 rounded-xl border border-slate-100 bg-slate-50/70 p-2.5 text-xs font-semibold hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-800/40"
+              className="flex items-center gap-2 rounded-xl border border-slate-100 bg-slate-50/70 p-2.5 text-xs font-semibold transition-all hover:border-indigo-300 hover:bg-indigo-50/70 dark:border-slate-800 dark:bg-slate-800/40 dark:hover:bg-indigo-500/[0.10]"
             >
               <Compass className="h-4 w-4 text-violet-500" />
               Guruhlar
             </Link>
             <Link
               to="/admin/announcements"
-              className="flex items-center gap-2 rounded-xl border border-slate-100 bg-slate-50/70 p-2.5 text-xs font-semibold hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-800/40"
+              className="flex items-center gap-2 rounded-xl border border-slate-100 bg-slate-50/70 p-2.5 text-xs font-semibold transition-all hover:border-indigo-300 hover:bg-indigo-50/70 dark:border-slate-800 dark:bg-slate-800/40 dark:hover:bg-indigo-500/[0.10]"
             >
               <Megaphone className="h-4 w-4 text-indigo-500" />
               E'lonlar
             </Link>
             <Link
               to="/admin/library"
-              className="flex items-center gap-2 rounded-xl border border-slate-100 bg-slate-50/70 p-2.5 text-xs font-semibold hover:border-indigo-300 dark:border-slate-800 dark:bg-slate-800/40"
+              className="flex items-center gap-2 rounded-xl border border-slate-100 bg-slate-50/70 p-2.5 text-xs font-semibold transition-all hover:border-indigo-300 hover:bg-indigo-50/70 dark:border-slate-800 dark:bg-slate-800/40 dark:hover:bg-indigo-500/[0.10]"
             >
               <BookOpen className="h-4 w-4 text-emerald-500" />
               Kutubxona

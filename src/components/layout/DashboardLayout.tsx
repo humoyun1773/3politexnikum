@@ -238,7 +238,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
               <button
                 onClick={() => setCollapsed(true)}
                 title="Sidebarni yopish"
-                className="hidden rounded-xl p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 lg:inline-flex dark:hover:bg-white/[0.08] dark:hover:text-white"
+                className="hidden rounded-xl p-2 text-slate-400 transition-colors hover:bg-indigo-50 hover:text-indigo-700 lg:inline-flex dark:hover:bg-indigo-500/[0.10] dark:hover:text-indigo-200"
               >
                 <PanelLeftClose className="h-4 w-4" />
               </button>
@@ -247,7 +247,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
             {/* Mobile close button */}
             <button
               onClick={() => setMobileOpen(false)}
-              className="rounded-xl p-2 text-slate-400 hover:bg-slate-100 lg:hidden dark:hover:bg-white/[0.08]"
+              className="rounded-xl p-2 text-slate-400 hover:bg-indigo-50 hover:text-indigo-700 lg:hidden dark:hover:bg-indigo-500/[0.10] dark:hover:text-indigo-200"
             >
               <X className="h-5 w-5" />
             </button>
@@ -311,7 +311,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
                   } ${
                     isActive
                       ? `${meta.activeItem} ring-1 ring-white/20`
-                      : 'text-slate-600 hover:bg-slate-100/90 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/[0.07] dark:hover:text-white'
+                      : 'text-slate-600 hover:bg-indigo-50/80 hover:text-indigo-700 dark:text-slate-400 dark:hover:bg-indigo-500/[0.10] dark:hover:text-indigo-200'
                   }`
                 }
               >
@@ -372,7 +372,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
               <button
                 onClick={() => setCollapsed((prev) => !prev)}
                 title={collapsed ? 'Sidebarni ochish' : 'Sidebarni yopish'}
-                className="hidden rounded-2xl border border-slate-200/80 bg-slate-50 p-2 text-slate-600 transition-colors hover:border-indigo-300 hover:bg-white hover:text-indigo-600 lg:inline-flex dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-white/[0.08] dark:hover:text-indigo-400"
+                className="hidden rounded-2xl border border-slate-200/80 bg-slate-50 p-2 text-slate-600 transition-colors hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-600 lg:inline-flex dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:bg-indigo-500/[0.10] dark:hover:text-indigo-400"
               >
                 {collapsed ? (
                   <PanelLeftOpen className="h-4 w-4" />
@@ -384,7 +384,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
               {portal === 'student' ? (
                 <button
                   onClick={() => setSearchOpen(true)}
-                  className="flex min-w-0 flex-1 items-center gap-2 rounded-2xl border border-slate-200/80 bg-slate-50/90 px-3 py-2 text-sm text-slate-500 transition-all hover:border-indigo-300 hover:bg-white sm:w-72 sm:flex-none sm:gap-2.5 sm:px-3.5 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-400 dark:hover:border-indigo-500/40 dark:hover:bg-white/[0.07]"
+                  className="flex min-w-0 flex-1 items-center gap-2 rounded-2xl border border-slate-200/80 bg-slate-50/90 px-3 py-2 text-sm text-slate-500 transition-all hover:border-indigo-300 hover:bg-indigo-50/70 sm:w-72 sm:flex-none sm:gap-2.5 sm:px-3.5 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-400 dark:hover:border-indigo-500/40 dark:hover:bg-indigo-500/[0.08]"
                 >
                   <Search className="h-4 w-4 shrink-0 text-indigo-500" />
                   <span className="truncate">{t('search')}</span>
@@ -409,7 +409,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
                   className={`inline-flex h-9 items-center gap-1.5 rounded-2xl border px-2 text-xs font-extrabold transition-all sm:h-10 sm:px-3 ${
                     languageOpen
                       ? 'border-indigo-400 bg-indigo-50 text-indigo-700 shadow-sm shadow-indigo-500/10 dark:border-indigo-400/60 dark:bg-indigo-500/15 dark:text-indigo-200'
-                      : 'border-slate-200/80 bg-slate-50/90 text-slate-600 hover:border-indigo-300 hover:bg-white dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-white/[0.09]'
+                      : 'border-slate-200/80 bg-slate-50/90 text-slate-600 hover:border-indigo-300 hover:bg-indigo-50/70 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-indigo-500/[0.10]'
                   }`}
                 >
                   <Globe2 className="h-4 w-4 text-indigo-500" />
@@ -437,7 +437,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
                         className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-sm transition-colors ${
                           language === code
                             ? 'bg-indigo-50 font-bold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-200'
-                            : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/[0.08] dark:hover:text-white'
+                            : 'text-slate-600 hover:bg-indigo-50/80 hover:text-indigo-700 dark:text-slate-300 dark:hover:bg-indigo-500/[0.10] dark:hover:text-indigo-200'
                         }`}
                       >
                         <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-[10px] font-extrabold text-slate-500 dark:bg-white/[0.08] dark:text-slate-300">
@@ -456,7 +456,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
                 onClick={handleThemeToggle}
                 aria-label={darkMode ? "Yorug' rejimga o'tish" : "Qorong'i rejimga o'tish"}
                 title={darkMode ? "Yorug' rejim" : "Qorong'i rejim"}
-                className="inline-flex h-9 w-9 items-center justify-center rounded-2xl border border-slate-200/80 bg-slate-50/90 text-slate-700 transition-all hover:border-indigo-300 hover:bg-white sm:h-10 sm:w-10 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-white/[0.09]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-2xl border border-slate-200/80 bg-slate-50/90 text-slate-700 transition-all hover:border-indigo-300 hover:bg-indigo-50/70 sm:h-10 sm:w-10 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-indigo-500/[0.10]"
               >
                 {darkMode ? (
                   <Sun className="h-4 w-4 text-amber-400" />
@@ -467,7 +467,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
 
               <button
                 onClick={() => navigate(`/${portal}/notifications`)}
-                className="relative rounded-2xl border border-slate-200/80 bg-slate-50/90 p-2.5 text-slate-600 transition-all hover:border-indigo-300 hover:bg-white dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300 dark:hover:bg-white/[0.09]"
+                className="relative rounded-2xl border border-slate-200/80 bg-slate-50/90 p-2.5 text-slate-600 transition-all hover:border-indigo-300 hover:bg-indigo-50/70 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-300 dark:hover:bg-indigo-500/[0.10]"
               >
                 <Bell className="h-4 w-4" />
                 {unreadCount > 0 && (
@@ -481,7 +481,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
                 onClick={() =>
                   navigate(portal === 'student' ? '/student/profile' : `/${portal}/settings`)
                 }
-                className="flex items-center gap-2.5 rounded-2xl border border-slate-200/80 bg-slate-50/90 py-1 pr-3 pl-1.5 transition-all hover:border-indigo-300 hover:bg-white dark:border-white/10 dark:bg-white/[0.05] dark:hover:bg-white/[0.09]"
+                className="flex items-center gap-2.5 rounded-2xl border border-slate-200/80 bg-slate-50/90 py-1 pr-3 pl-1.5 transition-all hover:border-indigo-300 hover:bg-indigo-50/70 dark:border-white/10 dark:bg-white/[0.05] dark:hover:bg-indigo-500/[0.10]"
               >
                 <Avatar src={profile?.avatar} name={displayName} size="sm" />
                 <div className="hidden text-left sm:block">
@@ -520,7 +520,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
             <button
               type="button"
               onClick={() => setLogoutOpen(false)}
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-50 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/[0.06]"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 transition-colors hover:bg-indigo-50/70 hover:text-indigo-700 dark:border-white/10 dark:text-slate-300 dark:hover:bg-indigo-500/[0.10] dark:hover:text-indigo-200"
             >
               <X className="h-4 w-4" />
               Bekor qilish
