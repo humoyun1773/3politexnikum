@@ -9,6 +9,7 @@ import {
   ClipboardList,
   Compass,
   GraduationCap,
+  Globe2,
   LayoutDashboard,
   LogOut,
   Megaphone,
@@ -29,9 +30,10 @@ import { PolitexLogo } from '@/assets/BrandMedia';
 import { GlobalSearchModal } from '@/components/common/GlobalSearchModal';
 import { Avatar, Badge, Modal } from '@/components/common/UI';
 import { useAuth } from '@/context/AuthContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 import { userService } from '@/services';
-import { UserRole } from '@/types';
+import { LanguageEnum, UserRole } from '@/types';
 
 interface NavItem {
   to: string;
@@ -70,6 +72,7 @@ const PORTAL_META: Record<
 export function DashboardLayout({ portal }: { portal: UserRole }) {
   const { user, profile, availablePortals, setActivePortal, logout } = useAuth();
   const { darkMode, toggleDarkMode } = useTheme();
+  const { language, setLanguage, t } = useLanguage();
   const navigate = useNavigate();
 
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -87,6 +90,21 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
   useEffect(() => {
     localStorage.setItem(SIDEBAR_STORAGE_KEY, String(collapsed));
   }, [collapsed]);
+
+  useEffect(() => {
+    let mounted = true;
+    void userService
+      .getSettings()
+      .then((settings) => {
+        if (mounted && settings.language) setLanguage(settings.language);
+      })
+      .catch(() => {
+        // The locally selected language remains available if settings cannot load.
+      });
+    return () => {
+      mounted = false;
+    };
+  }, [setLanguage]);
 
   useEffect(() => {
     const onUnreadUpdate = (event: Event) => {
@@ -109,6 +127,15 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
     }
   };
 
+  const handleLanguageChange = async (next: LanguageEnum) => {
+    setLanguage(next);
+    try {
+      await userService.updateSettings({ language: next });
+    } catch {
+      // Keep the language locally even if the backend settings request fails.
+    }
+  };
+
   const handlePortalSwitch = (target: UserRole) => {
     setActivePortal(target);
     navigate(`/${target}`);
@@ -123,60 +150,61 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
   const navItems: NavItem[] = React.useMemo(() => {
     if (portal === 'student') {
       return [
-        { to: '/student', label: 'Bosh sahifa', icon: <LayoutDashboard className="h-[18px] w-[18px]" />, end: true },
-        { to: '/student/schedule', label: 'Dars jadvali', icon: <CalendarDays className="h-[18px] w-[18px]" /> },
-        { to: '/student/grades', label: 'Baholar', icon: <BarChart3 className="h-[18px] w-[18px]" /> },
-        { to: '/student/attendance', label: 'Davomat', icon: <UserCheck className="h-[18px] w-[18px]" /> },
-        { to: '/student/assignments', label: 'Topshiriqlar', icon: <ClipboardList className="h-[18px] w-[18px]" /> },
-        { to: '/student/rating', label: 'Reyting', icon: <Award className="h-[18px] w-[18px]" /> },
-        { to: '/student/goals', label: 'Maqsadlar', icon: <Target className="h-[18px] w-[18px]" /> },
-        { to: '/student/library', label: 'Kutubxona', icon: <BookOpen className="h-[18px] w-[18px]" /> },
-        { to: '/student/announcements', label: "E'lonlar", icon: <Megaphone className="h-[18px] w-[18px]" /> },
+        { to: '/student', label: t('home'), icon: <LayoutDashboard className="h-[18px] w-[18px]" />, end: true },
+        { to: '/student/schedule', label: t('schedule'), icon: <CalendarDays className="h-[18px] w-[18px]" /> },
+        { to: '/student/grades', label: t('grades'), icon: <BarChart3 className="h-[18px] w-[18px]" /> },
+        { to: '/student/attendance', label: t('attendance'), icon: <UserCheck className="h-[18px] w-[18px]" /> },
+        { to: '/student/assignments', label: t('assignments'), icon: <ClipboardList className="h-[18px] w-[18px]" /> },
+        { to: '/student/rating', label: t('rating'), icon: <Award className="h-[18px] w-[18px]" /> },
+        { to: '/student/goals', label: t('goals'), icon: <Target className="h-[18px] w-[18px]" /> },
+        { to: '/student/library', label: t('library'), icon: <BookOpen className="h-[18px] w-[18px]" /> },
+        { to: '/student/announcements', label: t('announcements'), icon: <Megaphone className="h-[18px] w-[18px]" /> },
         {
           to: '/student/notifications',
-          label: 'Bildirishnomalar',
+          label: t('notifications'),
           icon: <Bell className="h-[18px] w-[18px]" />,
           badge: unreadCount,
         },
-        { to: '/student/profile', label: 'Profil & Sozlamalar', icon: <Settings className="h-[18px] w-[18px]" /> },
+        { to: '/student/profile', label: t('profileSettings'), icon: <Settings className="h-[18px] w-[18px]" /> },
       ];
     }
 
     if (portal === 'teacher') {
       return [
-        { to: '/teacher', label: 'Bosh sahifa', icon: <LayoutDashboard className="h-[18px] w-[18px]" />, end: true },
-        { to: '/teacher/classes', label: 'Darslar va Guruhlar', icon: <GraduationCap className="h-[18px] w-[18px]" /> },
-        { to: '/teacher/attendance', label: 'Davomat nazorati', icon: <CheckSquare className="h-[18px] w-[18px]" /> },
-        { to: '/teacher/grading', label: 'Topshiriq & Baholash', icon: <ClipboardList className="h-[18px] w-[18px]" /> },
-        { to: '/teacher/library', label: 'Kutubxona', icon: <BookOpen className="h-[18px] w-[18px]" /> },
-        { to: '/teacher/announcements', label: "E'lonlar", icon: <Megaphone className="h-[18px] w-[18px]" /> },
+        { to: '/teacher', label: t('home'), icon: <LayoutDashboard className="h-[18px] w-[18px]" />, end: true },
+        { to: '/teacher/classes', label: t('teacherClasses'), icon: <GraduationCap className="h-[18px] w-[18px]" /> },
+        { to: '/teacher/attendance', label: t('teacherAttendance'), icon: <CheckSquare className="h-[18px] w-[18px]" /> },
+        { to: '/teacher/grading', label: t('teacherGrading'), icon: <ClipboardList className="h-[18px] w-[18px]" /> },
+        { to: '/teacher/library', label: t('library'), icon: <BookOpen className="h-[18px] w-[18px]" /> },
+        { to: '/teacher/announcements', label: t('announcements'), icon: <Megaphone className="h-[18px] w-[18px]" /> },
         {
           to: '/teacher/notifications',
-          label: 'Bildirishnomalar',
+          label: t('notifications'),
           icon: <Bell className="h-[18px] w-[18px]" />,
           badge: unreadCount,
         },
-        { to: '/teacher/settings', label: 'Sozlamalar', icon: <Settings className="h-[18px] w-[18px]" /> },
+        { to: '/teacher/settings', label: t('settings'), icon: <Settings className="h-[18px] w-[18px]" /> },
       ];
     }
 
     return [
-      { to: '/admin', label: 'Umumiy statistika', icon: <LayoutDashboard className="h-[18px] w-[18px]" />, end: true },
-      { to: '/admin/users', label: 'Foydalanuvchilar', icon: <Users className="h-[18px] w-[18px]" /> },
-      { to: '/admin/academic', label: 'Guruhlar va Fanlar', icon: <Compass className="h-[18px] w-[18px]" /> },
-      { to: '/admin/announcements', label: "E'lonlar markazi", icon: <Megaphone className="h-[18px] w-[18px]" /> },
-      { to: '/admin/library', label: 'Kutubxona & Media', icon: <BookOpen className="h-[18px] w-[18px]" /> },
+      { to: '/admin', label: t('adminOverview'), icon: <LayoutDashboard className="h-[18px] w-[18px]" />, end: true },
+      { to: '/admin/users', label: t('users'), icon: <Users className="h-[18px] w-[18px]" /> },
+      { to: '/admin/academic', label: t('academic'), icon: <Compass className="h-[18px] w-[18px]" /> },
+      { to: '/admin/announcements', label: t('announcementCenter'), icon: <Megaphone className="h-[18px] w-[18px]" /> },
+      { to: '/admin/library', label: t('libraryMedia'), icon: <BookOpen className="h-[18px] w-[18px]" /> },
       {
         to: '/admin/notifications',
-        label: 'Bildirishnomalar',
+        label: t('notifications'),
         icon: <Bell className="h-[18px] w-[18px]" />,
         badge: unreadCount,
       },
-      { to: '/admin/settings', label: 'Tizim sozlamalari', icon: <Settings className="h-[18px] w-[18px]" /> },
+      { to: '/admin/settings', label: t('systemSettings'), icon: <Settings className="h-[18px] w-[18px]" /> },
     ];
-  }, [portal, unreadCount]);
+  }, [portal, unreadCount, t]);
 
   const meta = PORTAL_META[portal];
+  const portalTitle = portal === 'student' ? t('studentPortal') : portal === 'teacher' ? t('teacherPortal') : t('adminPortal');
   const displayName = profile?.full_name || user?.username || 'Foydalanuvchi';
 
   return (
@@ -209,7 +237,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
             }`}
           >
             <div className={collapsed ? 'lg:hidden' : 'min-w-0'}>
-              <PolitexLogo showText subtitle={meta.title} />
+              <PolitexLogo showText subtitle={portalTitle} />
             </div>
             {collapsed && (
               <div className="hidden lg:block">
@@ -333,7 +361,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-rose-500/15 text-rose-600 transition-colors group-hover:bg-white/20 group-hover:text-white dark:bg-rose-500/20 dark:text-rose-300">
                 <LogOut className="h-4 w-4" />
               </span>
-              <span className={collapsed ? 'lg:hidden' : ''}>Tizimdan chiqish</span>
+              <span className={collapsed ? 'lg:hidden' : ''}>{t('logout')}</span>
             </button>
           </div>
         </aside>
@@ -371,11 +399,11 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
                   className="flex min-w-0 flex-1 items-center gap-2 rounded-2xl border border-slate-200/80 bg-slate-50/90 px-3 py-2 text-sm text-slate-500 transition-all hover:border-indigo-300 hover:bg-white sm:w-72 sm:flex-none sm:gap-2.5 sm:px-3.5 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-400 dark:hover:border-indigo-500/40 dark:hover:bg-white/[0.07]"
                 >
                   <Search className="h-4 w-4 shrink-0 text-indigo-500" />
-                  <span className="truncate">Qidirish...</span>
+                  <span className="truncate">{t('search')}</span>
                 </button>
               ) : (
                 <div className="hidden items-center gap-2.5 sm:flex">
-                  <Badge variant="indigo">{meta.title}</Badge>
+                  <Badge variant="indigo">{portalTitle}</Badge>
                   <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
                     3-Politexnikum Axborot Tizimi
                   </span>
@@ -384,6 +412,22 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
             </div>
 
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
+              <label className="relative flex items-center gap-1 rounded-2xl border border-slate-200/80 bg-slate-50/90 px-1.5 py-2 text-xs font-bold text-slate-600 transition-all hover:border-indigo-300 hover:bg-white sm:gap-1.5 sm:px-2.5 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-white/[0.09]">
+                <Globe2 className="h-4 w-4 text-indigo-500" />
+                <span className="sr-only">{t('language')}</span>
+                <select
+                  value={language}
+                  onChange={(event) => void handleLanguageChange(event.target.value as LanguageEnum)}
+                  aria-label={t('language')}
+                  className="max-w-10 cursor-pointer appearance-none bg-transparent pr-3 outline-none sm:max-w-none sm:pr-4"
+                >
+                  <option value="uz">UZ</option>
+                  <option value="ru">RU</option>
+                  <option value="en">EN</option>
+                </select>
+                <span className="pointer-events-none absolute right-2 text-[10px] text-slate-400">⌄</span>
+              </label>
+
               {/* Theme Switch Pill */}
               <button
                 onClick={handleThemeToggle}

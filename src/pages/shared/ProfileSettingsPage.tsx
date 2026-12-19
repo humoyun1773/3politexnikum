@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { Avatar, Badge, Card, PageHeader } from '@/components/common/UI';
 import { useAuth } from '@/context/AuthContext';
+import { useLanguage } from '@/context/LanguageContext';
 import { useTheme } from '@/context/ThemeContext';
 import { useToast } from '@/context/ToastContext';
 import { getApiErrorMessage, userService } from '@/services';
@@ -26,6 +27,7 @@ import { formatBytes, validateMediaFile } from '@/utils/media';
 export function ProfileSettingsPage({ showStudentProfile = true }: { showStudentProfile?: boolean }) {
   const { user, profile, refreshProfile } = useAuth();
   const { darkMode, setDarkMode } = useTheme();
+  const { language, setLanguage, t } = useLanguage();
   const toast = useToast();
 
   // Profile form (Student)
@@ -71,6 +73,7 @@ export function ProfileSettingsPage({ showStudentProfile = true }: { showStudent
         const data = await userService.getSettings();
         if (mounted) {
           setSettings((prev) => ({ ...prev, ...data }));
+          if (data.language) setLanguage(data.language);
           if (typeof data.dark_mode === 'boolean') {
             setDarkMode(data.dark_mode);
           }
@@ -124,6 +127,7 @@ export function ProfileSettingsPage({ showStudentProfile = true }: { showStudent
       if (typeof updated.dark_mode === 'boolean') {
         setDarkMode(updated.dark_mode);
       }
+      if (updated.language) setLanguage(updated.language);
       toast.success('Sozlamalar saqlandi');
     } catch (err) {
       toast.error('Sozlamalarni saqlashda xatolik', getApiErrorMessage(err));
@@ -291,7 +295,7 @@ export function ProfileSettingsPage({ showStudentProfile = true }: { showStudent
         <Card className={showStudentProfile ? 'lg:col-span-5' : 'lg:col-span-12'}>
           <div className="flex items-center gap-2 border-b border-slate-100 pb-4 dark:border-slate-800">
             <SettingsIcon className="h-5 w-5 text-indigo-500" />
-            <h3 className="font-display text-base font-bold">Tizim sozlamalari</h3>
+            <h3 className="font-display text-base font-bold">{t('systemSettings')}</h3>
           </div>
           <p className="mt-3 text-sm leading-6 text-slate-500 dark:text-slate-400">
             Interfeys ko‘rinishi va xabarnomalarni o‘zingizga moslang.
@@ -301,16 +305,18 @@ export function ProfileSettingsPage({ showStudentProfile = true }: { showStudent
             <div>
               <label className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
                 <Globe className="h-3.5 w-3.5 text-indigo-500" />
-                Interfeys tili
+                {t('language')}
               </label>
               <select
-                value={settings.language || 'uz'}
-                onChange={(e) =>
+                value={language}
+                onChange={(e) => {
+                  const next = e.target.value as LanguageEnum;
+                  setLanguage(next);
                   setSettings((prev) => ({
                     ...prev,
-                    language: e.target.value as LanguageEnum,
-                  }))
-                }
+                    language: next,
+                  }));
+                }}
                 className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none focus:border-indigo-500 dark:border-slate-700 dark:bg-slate-800"
               >
                 <option value="uz">O'zbekcha</option>
