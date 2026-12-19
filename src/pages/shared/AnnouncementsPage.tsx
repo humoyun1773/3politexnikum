@@ -55,7 +55,7 @@ export function AnnouncementsPage() {
                 className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${
                   filter === tab.id
                     ? 'bg-indigo-600 text-white shadow-xs'
-                    : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'
+                    : 'text-slate-600 hover:rounded-lg hover:bg-indigo-50/80 hover:text-indigo-700 dark:text-slate-400 dark:hover:bg-indigo-500/[0.10] dark:hover:text-indigo-200'
                 }`}
               >
                 {tab.icon}
