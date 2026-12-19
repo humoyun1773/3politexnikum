@@ -106,7 +106,7 @@ export function AppRouter() {
         <Route path="library" element={<LibraryPage />} />
         <Route path="announcements" element={<AnnouncementsPage />} />
         <Route path="notifications" element={<NotificationsPage />} />
-        <Route path="profile" element={<ProfileSettingsPage showStudentProfile />} />
+        <Route path="profile" element={<ProfileSettingsPage />} />
       </Route>
 
       {/* 2. Teacher Dashboard */}
@@ -127,7 +127,7 @@ export function AppRouter() {
         <Route path="library" element={<LibraryPage />} />
         <Route path="announcements" element={<AnnouncementsPage />} />
         <Route path="notifications" element={<NotificationsPage />} />
-        <Route path="settings" element={<ProfileSettingsPage showStudentProfile={false} />} />
+        <Route path="settings" element={<ProfileSettingsPage />} />
       </Route>
 
       {/* 3. Admin Dashboard */}
@@ -147,7 +147,7 @@ export function AppRouter() {
         <Route path="announcements" element={<AnnouncementsPage />} />
         <Route path="library" element={<LibraryPage />} />
         <Route path="notifications" element={<NotificationsPage />} />
-        <Route path="settings" element={<ProfileSettingsPage showStudentProfile={false} />} />
+        <Route path="settings" element={<ProfileSettingsPage />} />
       </Route>
 
       <Route path="*" element={<NotFoundPage />} />

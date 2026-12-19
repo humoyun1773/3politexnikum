@@ -31,7 +31,7 @@ export function TeacherClasses() {
     <div className="space-y-6 animate-fade-up">
       <PageHeader
         title="Darslar va Guruhlar"
-        subtitle="API orqali yuklangan dars jadvali va auditoriyalar"
+        subtitle="O'qituvchiga biriktirilgan dars jadvali va auditoriyalar"
         icon={<GraduationCap className="h-5 w-5" />}
       />
       {loading ? (
@@ -64,7 +64,7 @@ export function TeacherClasses() {
                     </p>
                   </div>
                 </div>
-                <Badge variant="indigo">API</Badge>
+                <Badge variant="indigo">{lesson.weekdayName}</Badge>
               </div>
               <div className="grid grid-cols-2 gap-2 rounded-xl bg-slate-50 p-3 text-xs dark:bg-slate-800/50">
                 <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-300">

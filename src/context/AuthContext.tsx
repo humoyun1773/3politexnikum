@@ -12,6 +12,7 @@ import { tokenStorage } from '@/utils/storage';
 
 interface AuthContextValue {
   user: UserInfo | null;
+  setUser: React.Dispatch<React.SetStateAction<UserInfo | null>>;
   profile: StudentProfile | null;
   setProfile: React.Dispatch<React.SetStateAction<StudentProfile | null>>;
   isAuthenticated: boolean;
@@ -156,6 +157,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const value = useMemo(
     () => ({
       user,
+      setUser,
       profile,
       setProfile,
       isAuthenticated: Boolean(user),
@@ -187,6 +189,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
 const NOOP_AUTH: AuthContextValue = {
   user: null,
+  setUser: () => {},
   profile: null,
   setProfile: () => {},
   isAuthenticated: false,

@@ -32,17 +32,15 @@ import { getApiErrorMessage, userService } from '@/services';
 import { LanguageEnum, UserSettings } from '@/types';
 import { formatBytes, validateMediaFile } from '@/utils/media';
 
-export function ProfileSettingsPage({
-  showStudentProfile = true,
-}: {
-  showStudentProfile?: boolean;
-}) {
-  const { user, profile, refreshProfile, refreshMe } = useAuth();
+export function ProfileSettingsPage() {
+  const { user, setUser, profile, setProfile, activePortal, refreshProfile, refreshMe } =
+    useAuth();
   const { darkMode, setDarkMode } = useTheme();
   const { language, setLanguage, t } = useLanguage();
   const toast = useToast();
 
-  // Profile form (Student via /api/me/)
+  // Profile form
+  const [username, setUsername] = useState('');
   const [firstName, setFirstName] = useState('');
   const [lastName, setLastName] = useState('');
   const [avatarFile, setAvatarFile] = useState<File | null>(null);
@@ -50,7 +48,7 @@ export function ProfileSettingsPage({
   const [savingProfile, setSavingProfile] = useState(false);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
-  // Settings form (/api/settings/)
+  // Settings form
   const [settings, setSettings] = useState<UserSettings>({
     language: 'uz',
     dark_mode: darkMode,
@@ -61,7 +59,7 @@ export function ProfileSettingsPage({
   });
   const [savingSettings, setSavingSettings] = useState(false);
 
-  // Password form (/api/settings/change-password/)
+  // Password form
   const [oldPassword, setOldPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -69,6 +67,12 @@ export function ProfileSettingsPage({
   const [showNewPw, setShowNewPw] = useState(false);
   const [showConfirmPw, setShowConfirmPw] = useState(false);
   const [savingPassword, setSavingPassword] = useState(false);
+
+  useEffect(() => {
+    if (user?.username) {
+      setUsername(user.username);
+    }
+  }, [user?.username]);
 
   useEffect(() => {
     if (profile?.full_name) {
@@ -85,7 +89,7 @@ export function ProfileSettingsPage({
         if (!user) {
           await refreshMe();
         }
-        if (showStudentProfile && !profile) {
+        if (!profile) {
           await refreshProfile();
         }
         const data = await userService.getSettings();
@@ -97,7 +101,7 @@ export function ProfileSettingsPage({
           }
         }
       } catch {
-        // Fallback to local state
+        // Fallback to current state
       }
     };
     void loadPageData();
@@ -105,7 +109,7 @@ export function ProfileSettingsPage({
       mounted = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [showStudentProfile]);
+  }, [activePortal]);
 
   useEffect(() => {
     if (!avatarFile) {
@@ -119,16 +123,41 @@ export function ProfileSettingsPage({
 
   const handleSaveProfile = async (e: React.FormEvent) => {
     e.preventDefault();
+    const trimmedUsername = username.trim();
+    const trimmedFirst = firstName.trim();
+    const trimmedLast = lastName.trim();
+
+    if (!trimmedUsername) {
+      toast.error('Foydalanuvchi nomini kiriting');
+      return;
+    }
+
     setSavingProfile(true);
     try {
-      await userService.updateProfile({
-        first_name: firstName.trim(),
-        last_name: lastName.trim(),
-        ...(avatarFile ? { avatar: avatarFile } : {}),
-      });
-      await refreshProfile();
+      const updated = await userService.updateProfile(
+        {
+          ...(trimmedUsername !== user?.username ? { username: trimmedUsername } : {}),
+          first_name: trimmedFirst,
+          last_name: trimmedLast,
+          ...(avatarFile ? { avatar: avatarFile } : {}),
+        },
+        { role: activePortal, userId: user?.id }
+      );
+
+      setProfile((prev) => ({
+        ...prev,
+        ...updated,
+        full_name:
+          updated.full_name ||
+          `${trimmedFirst} ${trimmedLast}`.trim() ||
+          prev?.full_name ||
+          trimmedUsername,
+      }));
+      if (trimmedUsername !== user?.username) {
+        setUser((prev) => (prev ? { ...prev, username: trimmedUsername } : prev));
+      }
       setAvatarFile(null);
-      toast.success('Profil muvaffaqiyatli yangilandi');
+      toast.success('Profil ma’lumotlari saqlandi');
     } catch (err) {
       toast.error('Profilni saqlashda xatolik', getApiErrorMessage(err));
     } finally {
@@ -190,9 +219,9 @@ export function ProfileSettingsPage({
   };
 
   const roleLabel =
-    user?.role === 'admin'
+    activePortal === 'admin'
       ? 'Administrator'
-      : user?.role === 'teacher'
+      : activePortal === 'teacher'
         ? "O'qituvchi"
         : 'Talaba';
   const passwordLongEnough = newPassword.length >= 8;
@@ -202,7 +231,7 @@ export function ProfileSettingsPage({
     <div className="space-y-6 animate-fade-up">
       <PageHeader
         title="Profil va Sozlamalar"
-        subtitle="API hisob ma'lumotlari, avatar yuklash, parolni yangilash va tizim sozlamalari"
+        subtitle="Shaxsiy ma'lumotlar, profil rasmi, parol va tizim sozlamalarini boshqaring"
         icon={<SettingsIcon className="h-5 w-5" />}
         actions={
           <div className="flex flex-wrap items-center gap-2">
@@ -229,12 +258,10 @@ export function ProfileSettingsPage({
                 </span>
                 <div>
                   <h3 className="font-display text-base font-bold">
-                    Hisob va Shaxsiy profil
+                    Shaxsiy profil
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    {showStudentProfile
-                      ? 'GET / PATCH /api/me/ va /api/auth/me/ orqali ulangan'
-                      : 'GET /api/auth/me/ orqali ulangan hisob ma’lumotlari'}
+                    Ism, familiya, username va profil rasmini tahrirlash
                   </p>
                 </div>
               </div>
@@ -253,35 +280,31 @@ export function ProfileSettingsPage({
                   name={profile?.full_name || user?.username}
                   size="xl"
                 />
-                {showStudentProfile && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => fileInputRef.current?.click()}
-                      title="Rasm tanlash"
-                      className="absolute -right-1 -bottom-1 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-indigo-600 text-white shadow-md transition-colors hover:bg-indigo-700 dark:border-slate-900"
-                    >
-                      <Camera className="h-4 w-4" />
-                    </button>
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      accept="image/png,image/jpeg,image/webp"
-                      className="hidden"
-                      onChange={(e) => {
-                        const chosen = e.target.files?.[0] || null;
-                        if (!chosen) return;
-                        const check = validateMediaFile(chosen, 'image/*', 5);
-                        if (!check.valid) {
-                          toast.error('Rasm mos kelmadi', check.error);
-                          e.target.value = '';
-                          return;
-                        }
-                        setAvatarFile(chosen);
-                      }}
-                    />
-                  </>
-                )}
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  title="Rasm tanlash"
+                  className="absolute -right-1 -bottom-1 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-indigo-600 text-white shadow-md transition-colors hover:bg-indigo-700 dark:border-slate-900"
+                >
+                  <Camera className="h-4 w-4" />
+                </button>
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  className="hidden"
+                  onChange={(e) => {
+                    const chosen = e.target.files?.[0] || null;
+                    if (!chosen) return;
+                    const check = validateMediaFile(chosen, 'image/*', 5);
+                    if (!check.valid) {
+                      toast.error('Rasm mos kelmadi', check.error);
+                      e.target.value = '';
+                      return;
+                    }
+                    setAvatarFile(chosen);
+                  }}
+                />
               </div>
 
               <div className="min-w-0 flex-1 space-y-1.5">
@@ -305,126 +328,97 @@ export function ProfileSettingsPage({
               </div>
             </div>
 
-            {showStudentProfile ? (
-              <form onSubmit={handleSaveProfile} className="mt-5 space-y-4">
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div>
-                    <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
-                      <User className="h-3.5 w-3.5 text-indigo-500" />
-                      Foydalanuvchi nomi (Username)
-                    </label>
-                    <input
-                      value={user?.username || ''}
-                      readOnly
-                      disabled
-                      className="w-full cursor-not-allowed rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2.5 text-sm font-medium text-slate-500 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-400"
-                    />
-                    <p className="mt-1 text-[11px] text-slate-400">
-                      Username API da o'zgarmas (faqat o'qish uchun: /api/auth/me/)
-                    </p>
-                  </div>
+            <form onSubmit={handleSaveProfile} className="mt-5 space-y-4">
+              <div className="grid gap-4 sm:grid-cols-2">
+                <div>
+                  <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    <User className="h-3.5 w-3.5 text-indigo-500" />
+                    Foydalanuvchi nomi
+                  </label>
+                  <input
+                    value={username}
+                    onChange={(e) => setUsername(e.target.value)}
+                    maxLength={150}
+                    placeholder="Username"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-white"
+                  />
+                </div>
 
-                  <div>
-                    <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
-                      <ImagePlus className="h-3.5 w-3.5 text-sky-500" />
-                      Profil rasmi (Avatar)
-                    </label>
-                    <div className="flex items-center gap-2">
+                <div>
+                  <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    <ImagePlus className="h-3.5 w-3.5 text-sky-500" />
+                    Profil rasmi
+                  </label>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => fileInputRef.current?.click()}
+                      className="inline-flex flex-1 items-center justify-center gap-2 truncate rounded-xl border border-dashed border-indigo-300 bg-indigo-50/60 px-3.5 py-2.5 text-xs font-semibold text-indigo-700 transition-colors hover:bg-indigo-100/70 dark:border-indigo-400/30 dark:bg-indigo-500/10 dark:text-indigo-300"
+                    >
+                      <Camera className="h-4 w-4 shrink-0" />
+                      <span className="truncate">
+                        {avatarFile ? avatarFile.name : 'Rasm tanlash (PNG/JPG, 5MB)'}
+                      </span>
+                    </button>
+                    {avatarFile && (
                       <button
                         type="button"
-                        onClick={() => fileInputRef.current?.click()}
-                        className="inline-flex flex-1 items-center justify-center gap-2 rounded-xl border border-dashed border-indigo-300 bg-indigo-50/60 px-3.5 py-2.5 text-xs font-semibold text-indigo-700 transition-colors hover:bg-indigo-100/70 dark:border-indigo-400/30 dark:bg-indigo-500/10 dark:text-indigo-300"
+                        onClick={() => setAvatarFile(null)}
+                        className="rounded-xl border border-rose-200 bg-rose-50 p-2.5 text-rose-600 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300"
+                        title="Tanlovni bekor qilish"
                       >
-                        <Camera className="h-4 w-4" />
-                        {avatarFile ? avatarFile.name : 'Rasm yuklash (PNG/JPG, 5MB)'}
+                        <X className="h-4 w-4" />
                       </button>
-                      {avatarFile && (
-                        <button
-                          type="button"
-                          onClick={() => setAvatarFile(null)}
-                          className="rounded-xl border border-rose-200 bg-rose-50 p-2.5 text-rose-600 hover:bg-rose-100 dark:border-rose-500/30 dark:bg-rose-500/10 dark:text-rose-300"
-                          title="Tanlovni bekor qilish"
-                        >
-                          <X className="h-4 w-4" />
-                        </button>
-                      )}
-                    </div>
-                    {avatarFile && (
-                      <p className="mt-1 text-[11px] text-indigo-600 dark:text-sky-400">
-                        Hajmi: {formatBytes(avatarFile.size)} — Saqlash tugmasini bosing
-                      </p>
                     )}
                   </div>
-
-                  <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-slate-600 dark:text-slate-300">
-                      Ism (first_name)
-                    </label>
-                    <input
-                      value={firstName}
-                      onChange={(e) => setFirstName(e.target.value)}
-                      maxLength={150}
-                      placeholder="Ismingiz"
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-white"
-                    />
-                  </div>
-                  <div>
-                    <label className="mb-1.5 block text-xs font-semibold text-slate-600 dark:text-slate-300">
-                      Familiya (last_name)
-                    </label>
-                    <input
-                      value={lastName}
-                      onChange={(e) => setLastName(e.target.value)}
-                      maxLength={150}
-                      placeholder="Familiyangiz"
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-white"
-                    />
-                  </div>
+                  {avatarFile && (
+                    <p className="mt-1 text-[11px] text-indigo-600 dark:text-sky-400">
+                      Hajmi: {formatBytes(avatarFile.size)} — Saqlash tugmasini bosing
+                    </p>
+                  )}
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-                  <span className="text-xs text-slate-400">
-                    Saqlanganda <code className="font-semibold">PATCH /api/me/</code> ga yuboriladi
-                  </span>
-                  <button
-                    type="submit"
-                    disabled={savingProfile}
-                    className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 transition-all hover:from-indigo-700 hover:to-blue-700 disabled:opacity-60"
-                  >
-                    {savingProfile ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
-                    ) : (
-                      <Save className="h-4 w-4" />
-                    )}
-                    Profilni saqlash
-                  </button>
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    Ism
+                  </label>
+                  <input
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                    maxLength={150}
+                    placeholder="Ismingizni kiriting"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-white"
+                  />
                 </div>
-              </form>
-            ) : (
-              <div className="mt-5 space-y-3">
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5 dark:border-white/[0.07] dark:bg-white/[0.03]">
-                    <p className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
-                      Username (/api/auth/me/)
-                    </p>
-                    <p className="mt-1 font-display text-sm font-bold text-slate-900 dark:text-white">
-                      @{user?.username || '—'}
-                    </p>
-                  </div>
-                  <div className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5 dark:border-white/[0.07] dark:bg-white/[0.03]">
-                    <p className="text-[11px] font-bold tracking-wider text-slate-400 uppercase">
-                      Rol va ruxsatlar
-                    </p>
-                    <p className="mt-1 font-display text-sm font-bold text-indigo-600 dark:text-sky-400">
-                      {user?.roles?.length ? user.roles.join(', ') : roleLabel}
-                    </p>
-                  </div>
-                </div>
-                <div className="rounded-2xl border border-sky-200/80 bg-sky-50/70 p-3.5 text-xs leading-relaxed text-sky-800 dark:border-sky-500/20 dark:bg-sky-500/10 dark:text-sky-200">
-                  API spetsifikatsiyasiga ko‘ra <code className="font-semibold">PATCH /api/me/</code> (ism, familiya va rasm yuklash) faqat talaba profili uchun mavjud; o‘qituvchi va admin hisoblari uchun esa til, ko‘rinish va parol almashtirish API lari to‘liq faol.
+                <div>
+                  <label className="mb-1.5 block text-xs font-semibold text-slate-600 dark:text-slate-300">
+                    Familiya
+                  </label>
+                  <input
+                    value={lastName}
+                    onChange={(e) => setLastName(e.target.value)}
+                    maxLength={150}
+                    placeholder="Familiyangizni kiriting"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none transition-all focus:border-indigo-500 focus:bg-white dark:border-white/10 dark:bg-white/[0.04] dark:text-white"
+                  />
                 </div>
               </div>
-            )}
+
+              <div className="flex justify-end pt-1">
+                <button
+                  type="submit"
+                  disabled={savingProfile}
+                  className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 transition-all hover:from-indigo-700 hover:to-blue-700 disabled:opacity-60"
+                >
+                  {savingProfile ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <Save className="h-4 w-4" />
+                  )}
+                  O'zgarishlarni saqlash
+                </button>
+              </div>
+            </form>
           </div>
         </Card>
 
@@ -437,7 +431,7 @@ export function ProfileSettingsPage({
             <div>
               <h3 className="font-display text-base font-bold">{t('systemSettings')}</h3>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                GET / PATCH /api/settings/
+                Til, mavzu va bildirishnoma sozlamalari
               </p>
             </div>
           </div>
@@ -555,7 +549,7 @@ export function ProfileSettingsPage({
                   Parolni o'zgartirish
                 </h3>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  POST /api/settings/change-password/ — joriy parolni tasdiqlab yangi parol o'rnating
+                  Joriy parolni kiriting va yangi xavfsiz parol o'rnating
                 </p>
               </div>
             </div>
@@ -576,7 +570,7 @@ export function ProfileSettingsPage({
             <div>
               <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
                 <Lock className="h-3.5 w-3.5 text-slate-400" />
-                Joriy parol (old_password)
+                Joriy parol
               </label>
               <div className="relative">
                 <input
@@ -599,7 +593,7 @@ export function ProfileSettingsPage({
             <div>
               <label className="mb-1.5 flex items-center gap-1.5 text-xs font-semibold text-slate-600 dark:text-slate-300">
                 <KeyRound className="h-3.5 w-3.5 text-indigo-500" />
-                Yangi parol (new_password)
+                Yangi parol
               </label>
               <div className="relative">
                 <input

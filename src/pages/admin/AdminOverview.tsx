@@ -94,7 +94,7 @@ export function AdminOverview() {
           <StatCard
             label="Jami foydalanuvchilar"
             value={totalUsers}
-            hint="API dan yuklangan"
+            hint="Ro'yxatdan o'tganlar"
             icon={<Users className="h-5 w-5" />}
             accent="indigo"
           />

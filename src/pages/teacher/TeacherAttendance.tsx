@@ -43,7 +43,7 @@ export function TeacherAttendance() {
     <div className="space-y-6 animate-fade-up">
       <PageHeader
         title="Davomat nazorati"
-        subtitle="API orqali yuklangan dars davomat yozuvlari va holati"
+        subtitle="Guruh va fanlar kesimidagi davomat yozuvlari va holati"
         icon={<CheckSquare className="h-5 w-5" />}
       />
 

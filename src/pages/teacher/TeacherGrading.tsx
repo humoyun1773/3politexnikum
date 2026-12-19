@@ -32,7 +32,7 @@ export function TeacherGrading() {
     <div className="space-y-6 animate-fade-up">
       <PageHeader
         title="Topshiriqlar va Baholash"
-        subtitle="API orqali yuklangan topshiriqlar ro'yxati va muddatlar"
+        subtitle="Biriktirilgan topshiriqlar ro'yxati va muddatlar"
         icon={<ClipboardList className="h-5 w-5" />}
       />
       {loading ? (

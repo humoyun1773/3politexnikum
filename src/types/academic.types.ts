@@ -1,5 +1,6 @@
 export interface StudentProfile {
   id: number;
+  username?: string;
   full_name: string;
   student_id: string;
   group: string;
@@ -9,6 +10,7 @@ export interface StudentProfile {
 }
 
 export interface PatchedProfileUpdate {
+  username?: string;
   first_name?: string;
   last_name?: string;
   avatar?: File | string | null;
