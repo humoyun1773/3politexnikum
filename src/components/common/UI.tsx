@@ -1,7 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { X } from 'lucide-react';
 import { EmptyMediaIllustration } from '@/assets/BrandMedia';
-import { safeText } from '@/utils/format';
 import { getInitials, resolveMediaUrl } from '@/utils/media';
 
 export function Card({
@@ -13,7 +12,7 @@ export function Card({
 }) {
   return (
     <div
-      className={`relative overflow-hidden rounded-[28px] border border-slate-200/80 bg-white/90 p-5 shadow-[0_16px_40px_-24px_rgba(15,23,42,0.3)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-indigo-200 hover:bg-indigo-50/[0.18] hover:shadow-[0_22px_48px_-22px_rgba(79,70,229,0.3)] dark:border-white/[0.08] dark:bg-[#101726]/95 dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.65)] dark:hover:border-indigo-500/30 dark:hover:bg-indigo-500/[0.05] ${className}`}
+      className={`rounded-[26px] border border-slate-200/80 bg-white/95 p-5 shadow-[0_12px_36px_-22px_rgba(15,23,42,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-200/90 hover:shadow-[0_18px_40px_-20px_rgba(79,70,229,0.22)] dark:border-white/[0.08] dark:bg-[#101726]/95 dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.65)] dark:hover:border-indigo-500/30 ${className}`}
     >
       {children}
     </div>
@@ -35,32 +34,34 @@ export function StatCard({
 }) {
   const accentMap: Record<string, string> = {
     indigo:
-      'bg-indigo-50 text-indigo-600 ring-1 ring-indigo-500/15 dark:bg-indigo-500/15 dark:text-indigo-300 dark:ring-indigo-400/20',
+      'bg-gradient-to-br from-indigo-500/15 to-blue-500/15 text-indigo-600 ring-1 ring-indigo-500/20 dark:from-indigo-500/20 dark:to-blue-500/20 dark:text-indigo-300 dark:ring-indigo-400/25',
     emerald:
-      'bg-emerald-50 text-emerald-600 ring-1 ring-emerald-500/15 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/20',
+      'bg-gradient-to-br from-emerald-500/15 to-teal-500/15 text-emerald-600 ring-1 ring-emerald-500/20 dark:from-emerald-500/20 dark:to-teal-500/20 dark:text-emerald-300 dark:ring-emerald-400/25',
     amber:
-      'bg-amber-50 text-amber-600 ring-1 ring-amber-500/15 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-400/20',
-    sky: 'bg-sky-50 text-sky-600 ring-1 ring-sky-500/15 dark:bg-sky-500/15 dark:text-sky-300 dark:ring-sky-400/20',
-    rose: 'bg-rose-50 text-rose-600 ring-1 ring-rose-500/15 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-400/20',
+      'bg-gradient-to-br from-amber-500/15 to-orange-500/15 text-amber-600 ring-1 ring-amber-500/20 dark:from-amber-500/20 dark:to-orange-500/20 dark:text-amber-300 dark:ring-amber-400/25',
+    sky: 'bg-gradient-to-br from-sky-500/15 to-cyan-500/15 text-sky-600 ring-1 ring-sky-500/20 dark:from-sky-500/20 dark:to-cyan-500/20 dark:text-sky-300 dark:ring-sky-400/25',
+    rose: 'bg-gradient-to-br from-rose-500/15 to-pink-500/15 text-rose-600 ring-1 ring-rose-500/20 dark:from-rose-500/20 dark:to-pink-500/20 dark:text-rose-300 dark:ring-rose-400/25',
     violet:
-      'bg-violet-50 text-violet-600 ring-1 ring-violet-500/15 dark:bg-violet-500/15 dark:text-violet-300 dark:ring-violet-400/20',
+      'bg-gradient-to-br from-violet-500/15 to-purple-500/15 text-violet-600 ring-1 ring-violet-500/20 dark:from-violet-500/20 dark:to-purple-500/20 dark:text-violet-300 dark:ring-violet-400/25',
   };
 
   return (
-    <Card className="flex items-start justify-between gap-4 bg-gradient-to-br from-white/95 to-slate-50/80 dark:from-[#101726]/95 dark:to-[#111b30]/95">
+    <Card className="group relative flex items-start justify-between gap-4 overflow-hidden">
       <div className="min-w-0">
-        <p className="text-[11px] font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
+        <p className="text-[11px] font-bold tracking-wider text-slate-500 uppercase dark:text-slate-400">
           {label}
         </p>
-        <p className="mt-2 font-display text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+        <p className="mt-2 font-display text-2xl font-extrabold tracking-tight text-slate-900 sm:text-[26px] dark:text-white">
           {value}
         </p>
         {hint && (
-          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{hint}</p>
+          <p className="mt-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+            {hint}
+          </p>
         )}
       </div>
       <div
-        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl shadow-sm ${accentMap[accent]}`}
+        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-transform duration-200 group-hover:scale-105 ${accentMap[accent]}`}
       >
         {icon}
       </div>
@@ -108,39 +109,11 @@ export function Avatar({
   size?: 'sm' | 'md' | 'lg' | 'xl';
 }) {
   const [imgError, setImgError] = React.useState(false);
-  const [authenticatedSrc, setAuthenticatedSrc] = React.useState<string | null>(null);
   const resolved = resolveMediaUrl(src);
 
   React.useEffect(() => {
     setImgError(false);
-    setAuthenticatedSrc((prev) => {
-      if (prev) URL.revokeObjectURL(prev);
-      return null;
-    });
   }, [resolved]);
-
-  const handleImageError = async () => {
-    if (!resolved || authenticatedSrc) {
-      setImgError(true);
-      return;
-    }
-    try {
-      const token = sessionStorage.getItem('politex_access_token');
-      const response = await fetch(resolved, {
-        headers: token ? { Authorization: `Bearer ${token}` } : {},
-      });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      const blobUrl = URL.createObjectURL(await response.blob());
-      setAuthenticatedSrc(blobUrl);
-      setImgError(false);
-    } catch {
-      setImgError(true);
-    }
-  };
-
-  React.useEffect(() => () => {
-    if (authenticatedSrc) URL.revokeObjectURL(authenticatedSrc);
-  }, [authenticatedSrc]);
 
   const sizeClass =
     size === 'sm'
@@ -151,12 +124,12 @@ export function Avatar({
           ? 'h-20 w-20 text-xl'
           : 'h-10 w-10 text-sm';
 
-  if ((authenticatedSrc || resolved) && !imgError) {
+  if (resolved && !imgError) {
     return (
       <img
-        src={authenticatedSrc || resolved || undefined}
+        src={resolved}
         alt={name || 'Avatar'}
-        onError={() => void handleImageError()}
+        onError={() => setImgError(true)}
         className={`${sizeClass} shrink-0 rounded-full border border-slate-200 object-cover ring-2 ring-white dark:border-slate-700 dark:ring-slate-900`}
       />
     );
@@ -182,34 +155,46 @@ export function Modal({
   open: boolean;
   onClose: () => void;
   title: string;
-  subtitle?: unknown;
+  subtitle?: string;
   children: React.ReactNode;
   maxWidth?: string;
 }) {
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       <div
-        className="fixed inset-0 cursor-pointer bg-slate-950/65 backdrop-blur-sm"
+        className="fixed inset-0 cursor-pointer bg-slate-950/60 backdrop-blur-sm"
         onClick={onClose}
       />
       <div
-        className={`relative z-10 w-full ${maxWidth} max-h-[90vh] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-4 shadow-2xl animate-fade-up sm:p-6 dark:border-white/10 dark:bg-[#101726]`}
+        role="dialog"
+        aria-modal="true"
+        className={`relative z-10 w-full ${maxWidth} max-h-[90vh] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl animate-fade-up dark:border-white/10 dark:bg-[#101726]`}
       >
         <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4 dark:border-white/[0.08]">
           <div>
             <h3 className="font-display text-lg font-bold text-slate-900 dark:text-white">
               {title}
             </h3>
-            {safeText(subtitle) && (
+            {subtitle && (
               <p className="mt-0.5 text-sm text-slate-500 dark:text-slate-400">
-                {safeText(subtitle)}
+                {subtitle}
               </p>
             )}
           </div>
           <button
             onClick={onClose}
+            aria-label="Yopish"
             className="rounded-xl p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 dark:hover:bg-slate-800 dark:hover:text-slate-200"
           >
             <X className="h-5 w-5" />
@@ -227,17 +212,17 @@ export function EmptyState({
   action,
 }: {
   title: string;
-  description: unknown;
+  description: string;
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-200 bg-white/70 px-6 py-12 text-center dark:border-white/10 dark:bg-[#101726]/60">
+    <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-200 bg-white/75 px-6 py-12 text-center dark:border-white/10 dark:bg-[#101726]/65">
       <EmptyMediaIllustration className="h-24 w-24" />
       <h4 className="mt-4 font-display text-base font-bold text-slate-900 dark:text-white">
         {title}
       </h4>
       <p className="mt-1 max-w-md text-sm text-slate-500 dark:text-slate-400">
-        {safeText(description)}
+        {description}
       </p>
       {action && <div className="mt-4">{action}</div>}
     </div>
@@ -267,32 +252,30 @@ export function PageHeader({
   actions,
 }: {
   title: string;
-  subtitle?: unknown;
+  subtitle?: string;
   icon?: React.ReactNode;
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="relative mb-5 flex min-w-0 flex-col gap-4 overflow-hidden rounded-[28px] border border-indigo-100/80 bg-gradient-to-br from-white via-white to-indigo-50/80 p-4 shadow-[0_18px_48px_-26px_rgba(79,70,229,0.32)] ring-1 ring-white/70 sm:mb-6 sm:flex-row sm:items-center sm:justify-between sm:rounded-[32px] sm:p-6 dark:border-white/[0.08] dark:from-[#101726] dark:via-[#101726] dark:to-indigo-950/30 dark:ring-white/[0.03]">
-      <div className="pointer-events-none absolute -top-20 -right-12 h-48 w-48 rounded-full bg-indigo-500/12 blur-3xl" />
-      <div className="pointer-events-none absolute -bottom-24 left-1/3 h-40 w-40 rounded-full bg-sky-400/10 blur-3xl" />
+    <div className="relative mb-6 flex flex-col gap-4 overflow-hidden rounded-[26px] border border-slate-200/80 bg-white/95 p-5 shadow-[0_12px_36px_-22px_rgba(15,23,42,0.2)] sm:flex-row sm:items-center sm:justify-between sm:p-6 dark:border-white/[0.08] dark:bg-[#101726]/95">
       <div className="relative flex items-start gap-3.5">
         {icon && (
-          <div className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-500/15 to-sky-500/15 text-indigo-600 ring-1 ring-indigo-500/15 dark:from-indigo-500/20 dark:to-sky-500/20 dark:text-indigo-300 dark:ring-indigo-400/20">
+          <div className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-sky-500 text-white shadow-md shadow-indigo-500/20">
             {icon}
           </div>
         )}
         <div>
-          <h1 className="font-display text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
+          <h1 className="font-display text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
             {title}
           </h1>
-          {safeText(subtitle) && (
+          {subtitle && (
             <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-              {safeText(subtitle)}
+              {subtitle}
             </p>
           )}
         </div>
       </div>
-      {actions && <div className="relative flex w-full flex-wrap items-center gap-2.5 sm:w-auto">{actions}</div>}
+      {actions && <div className="relative flex flex-wrap items-center gap-2.5">{actions}</div>}
     </div>
   );
 }

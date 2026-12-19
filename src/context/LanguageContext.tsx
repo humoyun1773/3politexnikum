@@ -75,7 +75,17 @@ interface LanguageContextValue {
   t: (key: TranslationKey) => string;
 }
 
-const LanguageContext = createContext<LanguageContextValue | undefined>(undefined);
+const globalForLanguage = globalThis as unknown as {
+  __politexLanguageContext?: React.Context<LanguageContextValue | undefined>;
+};
+
+const LanguageContext =
+  globalForLanguage.__politexLanguageContext ??
+  createContext<LanguageContextValue | undefined>(undefined);
+
+if (!globalForLanguage.__politexLanguageContext) {
+  globalForLanguage.__politexLanguageContext = LanguageContext;
+}
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<LanguageEnum>(() => {
@@ -95,8 +105,13 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   return <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>;
 }
 
+const FALLBACK_LANGUAGE: LanguageContextValue = {
+  language: 'uz',
+  setLanguage: () => {},
+  t: (key) => translations.uz[key],
+};
+
 export function useLanguage() {
   const context = useContext(LanguageContext);
-  if (!context) throw new Error('useLanguage must be used inside LanguageProvider');
-  return context;
+  return context ?? FALLBACK_LANGUAGE;
 }

@@ -4,12 +4,18 @@ import {
   Award,
   BarChart3,
   BookOpen,
+  Calendar,
   CalendarDays,
   CheckCircle2,
   ClipboardList,
+  Clock,
   LayoutDashboard,
   Megaphone,
+  Sparkles,
+  Target,
   TrendingUp,
+  User,
+  UserCheck,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
@@ -161,13 +167,42 @@ export function StudentOverview() {
         </div>
       )}
 
-      <div>
-        <h2 className="font-display text-lg font-bold text-slate-900 dark:text-white">
-          Kunlik sharh
-        </h2>
-        <p className="text-xs text-slate-500 dark:text-slate-400">
-          Yaqinlashayotgan topshiriqlar, so'nggi baholar va e'lonlar
-        </p>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 className="flex items-center gap-2 font-display text-lg font-bold text-slate-900 dark:text-white">
+            <Sparkles className="h-4 w-4 text-indigo-500" />
+            Kunlik sharh
+          </h2>
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            Yaqinlashayotgan topshiriqlar, so'nggi baholar va tezkor bo'limlar
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            to="/student/attendance"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-emerald-300 hover:text-emerald-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200"
+          >
+            <UserCheck className="h-3.5 w-3.5 text-emerald-500" /> Davomat
+          </Link>
+          <Link
+            to="/student/rating"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-amber-300 hover:text-amber-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200"
+          >
+            <Award className="h-3.5 w-3.5 text-amber-500" /> Reyting
+          </Link>
+          <Link
+            to="/student/goals"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-indigo-300 hover:text-indigo-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200"
+          >
+            <Target className="h-3.5 w-3.5 text-indigo-500" /> Maqsadlar
+          </Link>
+          <Link
+            to="/student/library"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-sky-300 hover:text-sky-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200"
+          >
+            <BookOpen className="h-3.5 w-3.5 text-sky-500" /> Kutubxona
+          </Link>
+        </div>
       </div>
 
       <div className="grid gap-6 lg:grid-cols-2">
@@ -202,12 +237,27 @@ export function StudentOverview() {
                       <p className="truncate text-sm font-semibold text-slate-900 dark:text-white">
                         {safeText(a.title, 'Topshiriq')}
                       </p>
-                      <p className="text-xs text-slate-500">
-                        {safeText(a.subject)} • {formatDateUz(a.due_date)}
+                      <p className="mt-0.5 flex items-center gap-2 text-xs text-slate-500">
+                        <span className="inline-flex items-center gap-1">
+                          <BookOpen className="h-3 w-3 text-indigo-400" />
+                          {safeText(a.subject)}
+                        </span>
+                        <span className="inline-flex items-center gap-1">
+                          <Calendar className="h-3 w-3 text-slate-400" />
+                          {formatDateUz(a.due_date)}
+                        </span>
                       </p>
                     </div>
                     <Badge variant={done ? 'emerald' : 'amber'}>
-                      {done ? 'Topshirilgan' : `${a.days_left ?? 0} kun`}
+                      {done ? (
+                        <>
+                          <CheckCircle2 className="h-3 w-3" /> Topshirilgan
+                        </>
+                      ) : (
+                        <>
+                          <Clock className="h-3 w-3" /> {a.days_left ?? 0} kun
+                        </>
+                      )}
                     </Badge>
                   </div>
                 );
@@ -242,11 +292,15 @@ export function StudentOverview() {
                   className="flex items-center justify-between rounded-xl border border-slate-100 px-3 py-2.5 dark:border-slate-800"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-slate-800 dark:text-slate-200">
-                      {safeText(g.subject, 'Fan')}
+                    <p className="flex items-center gap-1.5 truncate text-sm font-medium text-slate-800 dark:text-slate-200">
+                      <BookOpen className="h-3.5 w-3.5 shrink-0 text-indigo-500" />
+                      <span className="truncate">{safeText(g.subject, 'Fan')}</span>
                     </p>
                     {g.date && (
-                      <p className="text-[11px] text-slate-400">{formatDateUz(g.date)}</p>
+                      <p className="mt-0.5 flex items-center gap-1 text-[11px] text-slate-400">
+                        <Calendar className="h-3 w-3" />
+                        {formatDateUz(g.date)}
+                      </p>
                     )}
                   </div>
                   <span
@@ -295,7 +349,10 @@ export function StudentOverview() {
                 <p className="mt-2 line-clamp-2 text-sm font-semibold text-slate-900 dark:text-white">
                   {safeText(ann.title, "E'lon")}
                 </p>
-                <p className="mt-1 text-xs text-slate-500">{safeText(ann.author_name)}</p>
+                <p className="mt-1 flex items-center gap-1 text-xs text-slate-500">
+                  <User className="h-3 w-3" />
+                  {safeText(ann.author_name)}
+                </p>
               </div>
             ))}
           </div>

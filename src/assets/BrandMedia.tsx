@@ -1,4 +1,4 @@
-  export function PolitexLogo({
+export function PolitexLogo({
   className = 'h-10 w-10',
   showText = false,
   subtitle = 'Unified Education Hub',
@@ -12,16 +12,17 @@
       <svg
         viewBox="0 0 64 64"
         fill="none"
-        className={`${className} shrink-0 drop-shadow-sm`}
+        className={`${className} shrink-0 drop-shadow-md`}
       >
         <defs>
           <linearGradient id="politexGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
             <stop offset="0%" stopColor="#4F46E5" />
-            <stop offset="55%" stopColor="#0284C7" />
+            <stop offset="50%" stopColor="#0284C7" />
             <stop offset="100%" stopColor="#10B981" />
           </linearGradient>
         </defs>
         <rect width="64" height="64" rx="18" fill="url(#politexGrad)" />
+        <rect x="2" y="2" width="60" height="60" rx="16" stroke="white" strokeOpacity="0.22" strokeWidth="1.5" />
         <path
           d="M16 23L32 15L48 23L32 31L16 23Z"
           fill="white"
@@ -42,7 +43,7 @@
       </svg>
       {showText && (
         <div className="min-w-0">
-          <p className="truncate font-display text-base font-bold tracking-tight text-slate-900 dark:text-white">
+          <p className="truncate font-display text-base font-extrabold tracking-tight text-slate-900 dark:text-white">
             3-Politexnikum
           </p>
           <p className="truncate text-[11px] font-medium text-slate-500 dark:text-slate-400">
@@ -57,49 +58,75 @@
 export function CampusHeroIllustration({ className = '' }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 480 340"
+      viewBox="0 0 480 320"
       fill="none"
       className={className}
       xmlns="http://www.w3.org/2000/svg"
     >
       <defs>
-        <linearGradient id="heroCard1" x1="0" y1="0" x2="480" y2="340" gradientUnits="userSpaceOnUse">
-          <stop offset="0%" stopColor="#6366F1" stopOpacity="0.25" />
-          <stop offset="100%" stopColor="#06B6D4" stopOpacity="0.1" />
+        <linearGradient id="heroGlass" x1="20" y1="16" x2="460" y2="304" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.18" />
+          <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.06" />
         </linearGradient>
         <linearGradient id="accentBar" x1="0" y1="0" x2="1" y2="1">
           <stop offset="0%" stopColor="#38BDF8" />
           <stop offset="100%" stopColor="#34D399" />
         </linearGradient>
+        <linearGradient id="indigoPill" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#818CF8" />
+          <stop offset="100%" stopColor="#38BDF8" />
+        </linearGradient>
       </defs>
-      <rect x="20" y="20" width="440" height="300" rx="28" fill="url(#heroCard1)" stroke="white" strokeOpacity="0.2" />
-      <rect x="46" y="48" width="220" height="14" rx="7" fill="white" fillOpacity="0.8" />
-      <rect x="46" y="72" width="140" height="9" rx="4.5" fill="white" fillOpacity="0.45" />
-      {/* 3 role cards */}
-      <rect x="46" y="106" width="122" height="96" rx="16" fill="white" fillOpacity="0.14" stroke="white" strokeOpacity="0.25" />
-      <circle cx="72" cy="134" r="14" fill="#818CF8" />
-      <rect x="58" y="160" width="76" height="8" rx="4" fill="white" fillOpacity="0.85" />
-      <rect x="58" y="176" width="52" height="6" rx="3" fill="white" fillOpacity="0.5" />
 
-      <rect x="180" y="106" width="122" height="96" rx="16" fill="white" fillOpacity="0.14" stroke="white" strokeOpacity="0.25" />
-      <circle cx="206" cy="134" r="14" fill="#34D399" />
-      <rect x="192" y="160" width="76" height="8" rx="4" fill="white" fillOpacity="0.85" />
-      <rect x="192" y="176" width="58" height="6" rx="3" fill="white" fillOpacity="0.5" />
+      {/* Main Window Shell */}
+      <rect x="18" y="16" width="444" height="288" rx="28" fill="url(#heroGlass)" stroke="white" strokeOpacity="0.24" strokeWidth="1.5" />
 
-      <rect x="314" y="106" width="122" height="96" rx="16" fill="white" fillOpacity="0.14" stroke="white" strokeOpacity="0.25" />
-      <circle cx="340" cy="134" r="14" fill="#FBBF24" />
-      <rect x="326" y="160" width="76" height="8" rx="4" fill="white" fillOpacity="0.85" />
-      <rect x="326" y="176" width="64" height="6" rx="3" fill="white" fillOpacity="0.5" />
+      {/* Window dots + header */}
+      <circle cx="48" cy="44" r="5" fill="#F87171" fillOpacity="0.9" />
+      <circle cx="66" cy="44" r="5" fill="#FBBF24" fillOpacity="0.9" />
+      <circle cx="84" cy="44" r="5" fill="#34D399" fillOpacity="0.9" />
+      <rect x="116" y="38" width="160" height="12" rx="6" fill="white" fillOpacity="0.72" />
+      <rect x="358" y="35" width="76" height="18" rx="9" fill="url(#indigoPill)" fillOpacity="0.9" />
 
-      {/* Bottom analytics bar */}
-      <rect x="46" y="220" width="390" height="76" rx="18" fill="white" fillOpacity="0.12" stroke="white" strokeOpacity="0.2" />
-      <rect x="66" y="266" width="28" height="18" rx="6" fill="#38BDF8" fillOpacity="0.85" />
-      <rect x="104" y="250" width="28" height="34" rx="6" fill="#34D399" fillOpacity="0.9" />
-      <rect x="142" y="240" width="28" height="44" rx="6" fill="#818CF8" fillOpacity="0.9" />
-      <rect x="180" y="254" width="28" height="30" rx="6" fill="#F472B6" fillOpacity="0.85" />
-      <rect x="218" y="234" width="28" height="50" rx="6" fill="url(#accentBar)" />
-      <rect x="274" y="244" width="136" height="10" rx="5" fill="white" fillOpacity="0.8" />
-      <rect x="274" y="264" width="96" height="8" rx="4" fill="white" fillOpacity="0.45" />
+      {/* Left Mini Sidebar */}
+      <rect x="38" y="72" width="72" height="210" rx="18" fill="white" fillOpacity="0.11" stroke="white" strokeOpacity="0.18" />
+      <rect x="50" y="88" width="48" height="12" rx="6" fill="white" fillOpacity="0.85" />
+      <rect x="50" y="114" width="48" height="8" rx="4" fill="white" fillOpacity="0.4" />
+      <rect x="50" y="132" width="42" height="8" rx="4" fill="white" fillOpacity="0.4" />
+      <rect x="50" y="150" width="46" height="8" rx="4" fill="white" fillOpacity="0.4" />
+      <rect x="50" y="168" width="38" height="8" rx="4" fill="white" fillOpacity="0.4" />
+      <rect x="50" y="248" width="48" height="18" rx="9" fill="#F43F5E" fillOpacity="0.65" />
+
+      {/* 3 Role KPI Cards */}
+      <rect x="126" y="72" width="98" height="90" rx="18" fill="white" fillOpacity="0.14" stroke="white" strokeOpacity="0.24" />
+      <rect x="140" y="86" width="26" height="26" rx="9" fill="#818CF8" />
+      <path d="M147 99L153 95L159 99L153 103L147 99Z" fill="white" />
+      <rect x="140" y="124" width="66" height="9" rx="4.5" fill="white" fillOpacity="0.88" />
+      <rect x="140" y="140" width="46" height="6" rx="3" fill="white" fillOpacity="0.5" />
+
+      <rect x="236" y="72" width="98" height="90" rx="18" fill="white" fillOpacity="0.14" stroke="white" strokeOpacity="0.24" />
+      <rect x="250" y="86" width="26" height="26" rx="9" fill="#34D399" />
+      <path d="M258 99L262 103L269 95" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="250" y="124" width="66" height="9" rx="4.5" fill="white" fillOpacity="0.88" />
+      <rect x="250" y="140" width="52" height="6" rx="3" fill="white" fillOpacity="0.5" />
+
+      <rect x="346" y="72" width="98" height="90" rx="18" fill="white" fillOpacity="0.14" stroke="white" strokeOpacity="0.24" />
+      <rect x="360" y="86" width="26" height="26" rx="9" fill="#FBBF24" />
+      <circle cx="373" cy="99" r="5" fill="white" />
+      <rect x="360" y="124" width="66" height="9" rx="4.5" fill="white" fillOpacity="0.88" />
+      <rect x="360" y="140" width="48" height="6" rx="3" fill="white" fillOpacity="0.5" />
+
+      {/* Bottom Analytics Chart Card */}
+      <rect x="126" y="176" width="318" height="106" rx="20" fill="white" fillOpacity="0.12" stroke="white" strokeOpacity="0.22" />
+      <rect x="146" y="236" width="22" height="28" rx="7" fill="#38BDF8" fillOpacity="0.9" />
+      <rect x="178" y="218" width="22" height="46" rx="7" fill="#34D399" fillOpacity="0.9" />
+      <rect x="210" y="206" width="22" height="58" rx="7" fill="#818CF8" fillOpacity="0.95" />
+      <rect x="242" y="224" width="22" height="40" rx="7" fill="#F472B6" fillOpacity="0.88" />
+      <rect x="274" y="196" width="22" height="68" rx="7" fill="url(#accentBar)" />
+
+      <rect x="316" y="206" width="108" height="11" rx="5.5" fill="white" fillOpacity="0.85" />
+      <rect x="316" y="226" width="84" height="8" rx="4" fill="white" fillOpacity="0.5" />
+      <rect x="316" y="246" width="96" height="16" rx="8" fill="white" fillOpacity="0.22" />
     </svg>
   );
 }
