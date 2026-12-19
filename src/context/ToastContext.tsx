@@ -82,7 +82,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         {toasts.map((t) => {
           const styles =
             t.type === 'success'
-              ? 'border-emerald-500/30 bg-white/95 text-slate-900 dark:bg-slate-900/95 dark:text-slate-100'
+              ? 'border-blue-500/30 bg-white/95 text-slate-900 dark:bg-slate-900/95 dark:text-slate-100'
               : t.type === 'error'
                 ? 'border-rose-500/30 bg-white/95 text-slate-900 dark:bg-slate-900/95 dark:text-slate-100'
                 : 'border-sky-500/30 bg-white/95 text-slate-900 dark:bg-slate-900/95 dark:text-slate-100';
@@ -94,7 +94,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
                 : Info;
           const iconColor =
             t.type === 'success'
-              ? 'text-emerald-500'
+              ? 'text-blue-500'
               : t.type === 'error'
                 ? 'text-rose-500'
                 : 'text-sky-500';

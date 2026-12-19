@@ -79,7 +79,7 @@ export function AdminAcademic() {
                   <p className="flex items-center gap-1 text-slate-400">
                     <TrendingUp className="h-3.5 w-3.5" /> O'rtacha
                   </p>
-                  <p className="mt-1 font-bold text-emerald-600">
+                  <p className="mt-1 font-bold text-sky-600 dark:text-sky-400">
                     {g.avgGrade ?? '—'}
                   </p>
                 </div>

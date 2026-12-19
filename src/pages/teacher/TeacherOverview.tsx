@@ -38,7 +38,7 @@ export function TeacherOverview() {
         if (mounted) setLessons(data);
       } catch (err) {
         if (mounted) {
-          toast.error("Darslarni yuklashda xatolik", getApiErrorMessage(err));
+          toast.error('Darslarni yuklashda xatolik', getApiErrorMessage(err));
         }
       } finally {
         if (mounted) setLoading(false);
@@ -63,7 +63,7 @@ export function TeacherOverview() {
         actions={
           <Link
             to="/teacher/attendance"
-            className="inline-flex items-center gap-2 rounded-2xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-indigo-500/20 transition-colors hover:bg-indigo-700"
+            className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-indigo-600 to-blue-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-indigo-500/20 transition-all hover:from-indigo-700 hover:to-blue-700"
           >
             <CheckSquare className="h-4 w-4" />
             Davomat belgilash
@@ -92,14 +92,14 @@ export function TeacherOverview() {
             value={uniqueGroups}
             hint="Biriktirilgan guruhlar"
             icon={<GraduationCap className="h-5 w-5" />}
-            accent="emerald"
+            accent="sky"
           />
           <StatCard
             label="Talabalar"
             value={totalStudents || '—'}
             hint="Jami qamrov"
             icon={<Users className="h-5 w-5" />}
-            accent="sky"
+            accent="violet"
           />
           <StatCard
             label="Auditoriyalar"
@@ -120,7 +120,7 @@ export function TeacherOverview() {
             </h3>
             <Link
               to="/teacher/classes"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:underline dark:text-sky-400"
             >
               Barchasi <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -137,7 +137,7 @@ export function TeacherOverview() {
               {lessons.slice(0, 5).map((lesson) => (
                 <div
                   key={lesson.id}
-                  className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5 dark:border-slate-800 dark:bg-slate-800/40"
+                  className="rounded-2xl border border-slate-100 bg-slate-50/70 p-3.5 transition-colors hover:border-indigo-200 dark:border-white/[0.07] dark:bg-white/[0.03]"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <p className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white">
@@ -146,10 +146,12 @@ export function TeacherOverview() {
                     </p>
                     <Badge variant="indigo">{lesson.groupName}</Badge>
                   </div>
-                  <p className="mt-1 flex items-center gap-1.5 text-xs text-slate-500">
-                    <Clock className="h-3.5 w-3.5" />
-                    {lesson.weekdayName} · {lesson.timeRange}
-                    {lesson.room ? ` · ${lesson.room}` : ''}
+                  <p className="mt-1.5 flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+                    <Clock className="h-3.5 w-3.5 text-sky-500" />
+                    <span>
+                      {lesson.weekdayName} · {lesson.timeRange}
+                      {lesson.room ? ` · ${lesson.room}` : ''}
+                    </span>
                   </p>
                 </div>
               ))}
@@ -160,7 +162,7 @@ export function TeacherOverview() {
         <Card>
           <div className="mb-4 flex items-center justify-between">
             <h3 className="flex items-center gap-2 font-display text-base font-bold">
-              <ClipboardList className="h-4 w-4 text-emerald-500" />
+              <ClipboardList className="h-4 w-4 text-sky-500" />
               Tezkor bo'limlar
             </h3>
           </div>
@@ -170,35 +172,43 @@ export function TeacherOverview() {
                 to: '/teacher/attendance',
                 title: 'Davomat nazorati',
                 desc: "Guruhlar davomatini ko'rish va belgilash",
-                icon: <CheckSquare className="h-5 w-5 text-emerald-500" />,
+                icon: <CheckSquare className="h-5 w-5 text-blue-600 dark:text-sky-400" />,
+                iconBg: 'bg-blue-50 dark:bg-blue-500/15',
               },
               {
                 to: '/teacher/grading',
                 title: 'Topshiriq & Baholash',
                 desc: 'Vazifalar va baholarni boshqarish',
-                icon: <ClipboardList className="h-5 w-5 text-indigo-500" />,
+                icon: <ClipboardList className="h-5 w-5 text-indigo-600 dark:text-indigo-400" />,
+                iconBg: 'bg-indigo-50 dark:bg-indigo-500/15',
               },
               {
                 to: '/teacher/announcements',
                 title: "E'lonlar",
                 desc: "Muassasa va guruh e'lonlari",
-                icon: <Megaphone className="h-5 w-5 text-amber-500" />,
+                icon: <Megaphone className="h-5 w-5 text-sky-600 dark:text-sky-400" />,
+                iconBg: 'bg-sky-50 dark:bg-sky-500/15',
               },
               {
                 to: '/teacher/library',
                 title: 'Kutubxona',
                 desc: "Darsliklar va o'quv qo'llanmalar",
-                icon: <BookOpen className="h-5 w-5 text-sky-500" />,
+                icon: <BookOpen className="h-5 w-5 text-violet-600 dark:text-violet-400" />,
+                iconBg: 'bg-violet-50 dark:bg-violet-500/15',
               },
             ].map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
-              className="flex flex-col justify-between gap-2 rounded-2xl border border-slate-100 bg-slate-50/70 p-4 transition-all hover:border-indigo-300 hover:bg-indigo-50/70 dark:border-slate-800 dark:bg-slate-800/40 dark:hover:border-indigo-500/40 dark:hover:bg-indigo-500/[0.10]"
+                className="group flex flex-col justify-between gap-3 rounded-2xl border border-slate-100 bg-slate-50/70 p-4 transition-all hover:border-indigo-300 hover:bg-white dark:border-white/[0.07] dark:bg-white/[0.03] dark:hover:border-indigo-500/40 dark:hover:bg-white/[0.06]"
               >
                 <div className="flex items-center justify-between">
-                  {item.icon}
-                  <ArrowRight className="h-4 w-4 text-slate-400" />
+                  <span
+                    className={`flex h-10 w-10 items-center justify-center rounded-xl ${item.iconBg}`}
+                  >
+                    {item.icon}
+                  </span>
+                  <ArrowRight className="h-4 w-4 text-slate-400 transition-transform group-hover:translate-x-0.5 group-hover:text-indigo-500" />
                 </div>
                 <div>
                   <p className="text-sm font-bold text-slate-900 dark:text-white">

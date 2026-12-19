@@ -141,7 +141,7 @@ export function StudentOverview() {
             value={`${attendancePct}%`}
             hint={`${attSummary?.present ?? 0} kelgan • ${attSummary?.absent ?? 0} qoldirilgan`}
             icon={<CheckCircle2 className="h-5 w-5" />}
-            accent="emerald"
+            accent="sky"
           />
           <StatCard
             label="O'rtacha baho"
@@ -180,9 +180,9 @@ export function StudentOverview() {
         <div className="flex flex-wrap items-center gap-2">
           <Link
             to="/student/attendance"
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-emerald-300 hover:text-emerald-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200/80 bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-sky-300 hover:text-sky-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-200"
           >
-            <UserCheck className="h-3.5 w-3.5 text-emerald-500" /> Davomat
+            <UserCheck className="h-3.5 w-3.5 text-sky-500" /> Davomat
           </Link>
           <Link
             to="/student/rating"
@@ -248,7 +248,7 @@ export function StudentOverview() {
                         </span>
                       </p>
                     </div>
-                    <Badge variant={done ? 'emerald' : 'amber'}>
+                    <Badge variant={done ? 'indigo' : 'amber'}>
                       {done ? (
                         <>
                           <CheckCircle2 className="h-3 w-3" /> Topshirilgan
@@ -270,7 +270,7 @@ export function StudentOverview() {
         <Card>
           <div className="mb-4 flex items-center justify-between">
             <h3 className="flex items-center gap-2 font-display text-base font-bold">
-              <BarChart3 className="h-4 w-4 text-emerald-500" />
+              <BarChart3 className="h-4 w-4 text-blue-500" />
               So'nggi baholar
             </h3>
             <Link
@@ -306,7 +306,7 @@ export function StudentOverview() {
                   <span
                     className={`flex h-8 w-8 items-center justify-center rounded-xl text-sm font-bold ${
                       g.score >= 5
-                        ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
+                        ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300'
                         : g.score === 4
                           ? 'bg-sky-50 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300'
                           : 'bg-amber-50 text-amber-700 dark:bg-amber-500/20 dark:text-amber-300'

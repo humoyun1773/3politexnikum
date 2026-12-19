@@ -23,7 +23,7 @@ const CATEGORY_VARIANT: Record<
   'indigo' | 'emerald' | 'amber' | 'rose' | 'sky'
 > = {
   info: 'sky',
-  grade: 'emerald',
+  grade: 'indigo',
   assignment: 'indigo',
   attendance: 'amber',
   system: 'rose',
@@ -125,7 +125,7 @@ export function NotificationsPage() {
               onClick={markAllRead}
               className="inline-flex items-center gap-1.5 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
             >
-              <CheckCheck className="h-4 w-4 text-emerald-500" />
+              <CheckCheck className="h-4 w-4 text-indigo-500" />
               Barchasini o'qilgan qilish
             </button>
             <button
@@ -212,7 +212,7 @@ export function NotificationsPage() {
                     </>
                   ) : (
                     <>
-                      <Check className="h-3.5 w-3.5 text-emerald-500" /> O'qildi
+                      <Check className="h-3.5 w-3.5 text-indigo-500" /> O'qildi
                     </>
                   )}
                 </button>

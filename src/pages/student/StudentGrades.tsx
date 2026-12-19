@@ -97,7 +97,7 @@ export function StudentGrades() {
           value={fiveCount}
           hint="Eng yuqori natijalar"
           icon={<Award className="h-5 w-5" />}
-          accent="emerald"
+          accent="sky"
         />
         <StatCard
           label="Fanlar soni"
@@ -159,7 +159,7 @@ export function StudentGrades() {
                       <Badge
                         variant={
                           g.score === 5
-                            ? 'emerald'
+                            ? 'indigo'
                             : g.score === 4
                               ? 'sky'
                               : g.score === 3

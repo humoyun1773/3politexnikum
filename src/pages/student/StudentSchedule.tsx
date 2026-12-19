@@ -119,7 +119,7 @@ export function StudentSchedule() {
               <Badge variant="sky">
                 {formatTimeShort(nextLesson.start_time)} – {formatTimeShort(nextLesson.end_time)}
               </Badge>
-              {nextLesson.room && <Badge variant="emerald">{nextLesson.room}-xona</Badge>}
+              {nextLesson.room && <Badge variant="indigo">{nextLesson.room}-xona</Badge>}
             </div>
           </div>
         </Card>

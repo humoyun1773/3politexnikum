@@ -65,7 +65,7 @@ export function LoginPage() {
         <PolitexLogo showText subtitle="Yagona Raqamli Ta'lim Platformasi" />
 
         <div className="flex items-center gap-2.5">
-          <span className="hidden items-center gap-1.5 rounded-full border border-emerald-200/80 bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700 sm:inline-flex dark:border-emerald-500/20 dark:bg-emerald-500/15 dark:text-emerald-300">
+          <span className="hidden items-center gap-1.5 rounded-full border border-sky-200/80 bg-sky-50 px-3 py-1 text-xs font-semibold text-sky-700 sm:inline-flex dark:border-sky-500/20 dark:bg-sky-500/15 dark:text-sky-300">
             <CheckCircle2 className="h-3.5 w-3.5" />
             Tizim faol
           </span>
@@ -96,7 +96,7 @@ export function LoginPage() {
         {/* Left Hero Showcase */}
         <section className="relative hidden flex-col justify-between overflow-hidden rounded-[2rem] bg-gradient-to-br from-indigo-700 via-blue-700 to-cyan-600 p-9 text-white shadow-2xl shadow-indigo-900/20 lg:col-span-7 lg:flex dark:from-[#121933] dark:via-[#0f172e] dark:to-[#0a1d2e] dark:ring-1 dark:ring-white/10">
           <div className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-white/10" />
-          <div className="pointer-events-none absolute -bottom-28 -left-24 h-80 w-80 rounded-full bg-emerald-400/10" />
+          <div className="pointer-events-none absolute -bottom-28 -left-24 h-80 w-80 rounded-full bg-sky-400/15" />
 
           <div className="relative z-10 space-y-5">
             <div className="flex flex-wrap items-center gap-2">
@@ -134,7 +134,7 @@ export function LoginPage() {
               },
               {
                 icon: <BookOpen className="h-5 w-5 text-white" />,
-                badgeBg: 'bg-emerald-500/50',
+                badgeBg: 'bg-sky-500/50',
                 title: "O'qituvchi",
                 desc: 'Darslar, davomat va baholash',
               },
@@ -257,7 +257,7 @@ export function LoginPage() {
 
             <div className="flex items-center justify-between border-t border-slate-100 pt-5 text-xs text-slate-400 dark:border-white/[0.07] dark:text-slate-500">
               <span>3-Politexnikum Student Hub</span>
-              <span className="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400">
+              <span className="inline-flex items-center gap-1 text-indigo-600 dark:text-sky-400">
                 <ShieldCheck className="h-3.5 w-3.5" /> JWT Himoya
               </span>
             </div>

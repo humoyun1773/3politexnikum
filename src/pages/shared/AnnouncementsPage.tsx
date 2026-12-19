@@ -82,7 +82,7 @@ export function AnnouncementsPage() {
             <Card key={item.id} className="flex flex-col justify-between gap-4">
               <div>
                 <div className="flex items-center justify-between gap-2">
-                  <Badge variant={item.group ? 'indigo' : 'emerald'}>
+                  <Badge variant={item.group ? 'indigo' : 'sky'}>
                     {item.group ? (
                       <>
                         <Users className="h-3 w-3" /> {item.group_name || 'Guruh'}

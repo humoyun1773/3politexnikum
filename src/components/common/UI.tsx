@@ -36,7 +36,7 @@ export function StatCard({
     indigo:
       'bg-gradient-to-br from-indigo-500/15 to-blue-500/15 text-indigo-600 ring-1 ring-indigo-500/20 dark:from-indigo-500/20 dark:to-blue-500/20 dark:text-indigo-300 dark:ring-indigo-400/25',
     emerald:
-      'bg-gradient-to-br from-emerald-500/15 to-teal-500/15 text-emerald-600 ring-1 ring-emerald-500/20 dark:from-emerald-500/20 dark:to-teal-500/20 dark:text-emerald-300 dark:ring-emerald-400/25',
+      'bg-gradient-to-br from-blue-500/15 to-sky-500/15 text-blue-600 ring-1 ring-blue-500/20 dark:from-blue-500/20 dark:to-sky-500/20 dark:text-sky-300 dark:ring-sky-400/25',
     amber:
       'bg-gradient-to-br from-amber-500/15 to-orange-500/15 text-amber-600 ring-1 ring-amber-500/20 dark:from-amber-500/20 dark:to-orange-500/20 dark:text-amber-300 dark:ring-amber-400/25',
     sky: 'bg-gradient-to-br from-sky-500/15 to-cyan-500/15 text-sky-600 ring-1 ring-sky-500/20 dark:from-sky-500/20 dark:to-cyan-500/20 dark:text-sky-300 dark:ring-sky-400/25',
@@ -84,7 +84,7 @@ export function Badge({
     indigo:
       'bg-indigo-50 text-indigo-700 ring-1 ring-indigo-500/15 dark:bg-indigo-500/15 dark:text-indigo-300 dark:ring-indigo-400/25',
     emerald:
-      'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-500/15 dark:bg-emerald-500/15 dark:text-emerald-300 dark:ring-emerald-400/25',
+      'bg-blue-50 text-blue-700 ring-1 ring-blue-500/15 dark:bg-blue-500/15 dark:text-blue-300 dark:ring-blue-400/25',
     amber:
       'bg-amber-50 text-amber-700 ring-1 ring-amber-500/15 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-400/25',
     rose: 'bg-rose-50 text-rose-700 ring-1 ring-rose-500/15 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-400/25',
@@ -137,7 +137,7 @@ export function Avatar({
 
   return (
     <div
-      className={`${sizeClass} flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 via-sky-500 to-emerald-500 font-bold text-white shadow-sm ring-2 ring-white dark:ring-slate-900`}
+      className={`${sizeClass} flex shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-600 via-blue-600 to-sky-500 font-bold text-white shadow-sm ring-2 ring-white dark:ring-slate-900`}
     >
       {getInitials(name)}
     </div>

@@ -160,7 +160,7 @@ export function StudentAssignments() {
                 <div>
                   <div className="flex items-center justify-between gap-2">
                     <Badge variant="indigo">{item.kind_display}</Badge>
-                    <Badge variant={isSubmitted ? 'emerald' : 'amber'}>
+                    <Badge variant={isSubmitted ? 'indigo' : 'amber'}>
                       {isSubmitted ? (
                         <>
                           <CheckCircle2 className="h-3 w-3" /> Topshirilgan
@@ -232,7 +232,7 @@ export function StudentAssignments() {
           </div>
 
           {lastSubmission && (
-            <div className="rounded-xl border border-emerald-200 bg-emerald-50 p-3.5 text-xs text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-200">
+            <div className="rounded-xl border border-indigo-200 bg-indigo-50 p-3.5 text-xs text-indigo-800 dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-200">
               <p className="font-bold">
                 Yuborildi ({formatDateTimeUz(lastSubmission.submitted_at)})
               </p>

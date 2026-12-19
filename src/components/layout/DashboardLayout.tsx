@@ -61,7 +61,7 @@ const PORTAL_META: Record<
   },
   teacher: {
     activeItem:
-      'bg-gradient-to-r from-emerald-600 to-teal-500 text-white shadow-md shadow-emerald-500/25',
+      'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25',
     activeIconBg: 'bg-white/20 text-white',
   },
   admin: {
@@ -453,7 +453,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
                 </button>
               ) : (
                 <div className="hidden items-center gap-2.5 sm:flex">
-                  <Badge variant={portal === 'teacher' ? 'emerald' : 'indigo'}>
+                  <Badge variant={portal === 'teacher' ? 'sky' : 'indigo'}>
                     {portalTitle}
                   </Badge>
                   <span className="text-xs font-medium text-slate-500 dark:text-slate-400">

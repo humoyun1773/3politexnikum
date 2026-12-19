@@ -158,7 +158,7 @@ export function StudentRating() {
                     </div>
                   </div>
 
-                  <Badge variant={rank <= 3 ? 'emerald' : 'sky'}>
+                  <Badge variant={rank <= 3 ? 'indigo' : 'sky'}>
                     <Star className="h-3 w-3" /> {score} ball
                   </Badge>
                 </div>

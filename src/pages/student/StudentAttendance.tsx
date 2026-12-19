@@ -99,7 +99,7 @@ export function StudentAttendance() {
           label="Kelgan darslar"
           value={summary.present}
           icon={<CheckCircle2 className="h-5 w-5" />}
-          accent="emerald"
+          accent="sky"
         />
         <StatCard
           label="Qoldirilgan"
@@ -147,7 +147,7 @@ export function StudentAttendance() {
                     </div>
                     <div className="h-2.5 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
                       <div
-                        className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all"
+                        className="h-full rounded-full bg-gradient-to-r from-indigo-600 via-blue-500 to-sky-400 transition-all"
                         style={{ width: `${Math.min(100, Math.max(0, item.percentage ?? 0))}%` }}
                       />
                     </div>
@@ -162,7 +162,7 @@ export function StudentAttendance() {
 
           <Card>
             <h3 className="mb-4 flex items-center gap-2 font-display text-base font-bold">
-              <ListChecks className="h-4 w-4 text-emerald-500" />
+              <ListChecks className="h-4 w-4 text-sky-500" />
               So'nggi davomat yozuvlari
             </h3>
             {records.length === 0 ? (
@@ -189,7 +189,7 @@ export function StudentAttendance() {
                     <Badge
                       variant={
                         rec.status === 'present'
-                          ? 'emerald'
+                          ? 'sky'
                           : rec.status === 'late'
                             ? 'amber'
                             : 'rose'

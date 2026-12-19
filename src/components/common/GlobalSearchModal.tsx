@@ -165,7 +165,7 @@ export function GlobalSearchModal({
                           {book.author || "Muallif ko'rsatilmagan"}
                         </p>
                       </div>
-                      <span className="text-xs font-semibold text-emerald-600">
+                      <span className="text-xs font-semibold text-indigo-600 dark:text-sky-400">
                         Ochish
                       </span>
                     </button>

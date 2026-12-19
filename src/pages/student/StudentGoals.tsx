@@ -97,7 +97,7 @@ export function StudentGoals() {
           </div>
           <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-100 sm:w-64 dark:bg-slate-800">
             <div
-              className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all"
+              className="h-full rounded-full bg-gradient-to-r from-indigo-600 via-blue-500 to-sky-400 transition-all"
               style={{ width: `${pct}%` }}
             />
           </div>
@@ -147,7 +147,7 @@ export function StudentGoals() {
                 <span
                   className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border transition-colors ${
                     goal.is_done
-                      ? 'border-emerald-500 bg-emerald-500 text-white'
+                      ? 'border-indigo-600 bg-indigo-600 text-white'
                       : 'border-slate-300 dark:border-slate-600'
                   }`}
                 >
