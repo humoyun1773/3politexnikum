@@ -1,14 +1,6 @@
-const configuredApiUrl = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
-
-// A Vercel deployment is served over HTTPS. Keep browser requests relative there
-// so the configured HTTP backend is reached through Vercel's /api and /media
-// rewrites instead of being blocked as mixed content by the browser.
-export const API_BASE_URL =
-  typeof window !== 'undefined' &&
-  window.location.protocol === 'https:' &&
-  configuredApiUrl.startsWith('http://')
-    ? ''
-    : configuredApiUrl;
+// Always use same-origin API paths in the browser. Vercel and Vite proxy these
+// paths to the backend server, so no frontend bundle contains an HTTP API URL.
+export const API_BASE_URL = '';
 
 const proxiedBackendHost = '169.58.215.170';
 
@@ -171,7 +163,7 @@ export async function downloadMediaFile(
   const targetName = filename || getFileName(resolved);
 
   try {
-    const token = localStorage.getItem('politex_access_token');
+    const token = sessionStorage.getItem('politex_access_token');
     const headers: HeadersInit = token ? { Authorization: `Bearer ${token}` } : {};
     const response = await fetch(resolved, { headers });
     if (!response.ok) {

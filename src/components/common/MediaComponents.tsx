@@ -62,7 +62,7 @@ export function MediaPreviewModal({
       return;
     }
     try {
-      const token = localStorage.getItem('politex_access_token');
+      const token = sessionStorage.getItem('politex_access_token');
       const res = await fetch(resolved, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
@@ -173,12 +173,12 @@ export function MediaPreviewModal({
             </div>
           )}
 
-          <div className="flex flex-wrap items-center justify-end gap-2.5">
+          <div className="flex flex-col-reverse items-stretch justify-end gap-2.5 sm:flex-row sm:items-center">
             <a
               href={activeSrc}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 sm:w-auto dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               <ExternalLink className="h-4 w-4" />
               Yangi oynada ochish
@@ -187,7 +187,7 @@ export function MediaPreviewModal({
               type="button"
               onClick={handleDownload}
               disabled={downloading}
-              className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-indigo-700 disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-indigo-700 disabled:opacity-60 sm:w-auto"
             >
               {downloading ? (
                 <Loader2 className="h-4 w-4 animate-spin" />

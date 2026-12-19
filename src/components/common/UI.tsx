@@ -125,7 +125,7 @@ export function Avatar({
       return;
     }
     try {
-      const token = localStorage.getItem('politex_access_token');
+      const token = sessionStorage.getItem('politex_access_token');
       const response = await fetch(resolved, {
         headers: token ? { Authorization: `Bearer ${token}` } : {},
       });
@@ -195,7 +195,7 @@ export function Modal({
         onClick={onClose}
       />
       <div
-        className={`relative z-10 w-full ${maxWidth} max-h-[90vh] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 shadow-2xl animate-fade-up dark:border-white/10 dark:bg-[#101726]`}
+        className={`relative z-10 w-full ${maxWidth} max-h-[90vh] overflow-y-auto rounded-3xl border border-slate-200 bg-white p-4 shadow-2xl animate-fade-up sm:p-6 dark:border-white/10 dark:bg-[#101726]`}
       >
         <div className="flex items-start justify-between gap-4 border-b border-slate-100 pb-4 dark:border-white/[0.08]">
           <div>
@@ -272,7 +272,7 @@ export function PageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="relative mb-6 flex flex-col gap-4 overflow-hidden rounded-[28px] border border-indigo-100/80 bg-gradient-to-br from-white via-white to-indigo-50/80 p-5 shadow-[0_16px_40px_-24px_rgba(79,70,229,0.24)] sm:flex-row sm:items-center sm:justify-between sm:p-6 dark:border-white/[0.08] dark:from-[#101726] dark:via-[#101726] dark:to-indigo-950/30">
+    <div className="relative mb-5 flex min-w-0 flex-col gap-4 overflow-hidden rounded-[24px] border border-indigo-100/80 bg-gradient-to-br from-white via-white to-indigo-50/80 p-4 shadow-[0_16px_40px_-24px_rgba(79,70,229,0.24)] sm:mb-6 sm:flex-row sm:items-center sm:justify-between sm:rounded-[28px] sm:p-6 dark:border-white/[0.08] dark:from-[#101726] dark:via-[#101726] dark:to-indigo-950/30">
       <div className="pointer-events-none absolute -top-16 -right-10 h-40 w-40 rounded-full bg-indigo-500/10 blur-3xl" />
       <div className="relative flex items-start gap-3.5">
         {icon && (
@@ -281,7 +281,7 @@ export function PageHeader({
           </div>
         )}
         <div>
-          <h1 className="font-display text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="font-display text-xl font-bold tracking-tight text-slate-900 sm:text-2xl dark:text-white">
             {title}
           </h1>
           {safeText(subtitle) && (
@@ -291,7 +291,7 @@ export function PageHeader({
           )}
         </div>
       </div>
-      {actions && <div className="relative flex flex-wrap items-center gap-2.5">{actions}</div>}
+      {actions && <div className="relative flex w-full flex-wrap items-center gap-2.5 sm:w-auto">{actions}</div>}
     </div>
   );
 }

@@ -195,7 +195,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
         />
       )}
 
-      <div className="relative z-10 mx-auto flex max-w-[1600px] gap-4 p-3 sm:p-4 lg:gap-5 lg:p-5">
+      <div className="relative z-10 mx-auto flex w-full min-w-0 max-w-[1600px] gap-3 p-2.5 sm:gap-4 sm:p-4 lg:gap-5 lg:p-5">
         {/* Floating Rounded Sidebar */}
         <aside
           className={`fixed inset-y-3 left-3 z-50 flex flex-col rounded-[28px] border border-slate-200/80 bg-white/95 shadow-[0_20px_55px_-24px_rgba(15,23,42,0.28)] ring-1 ring-indigo-500/[0.04] backdrop-blur-xl transition-all duration-300 ease-out lg:sticky lg:top-5 lg:h-[calc(100vh-2.5rem)] lg:translate-x-0 dark:border-white/[0.08] dark:bg-[#0d1526] dark:shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] dark:ring-indigo-400/10 ${
@@ -341,13 +341,13 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
         {/* Main Content Column */}
         <div className="flex min-w-0 flex-1 flex-col gap-4 lg:gap-5">
           {/* Floating Rounded Navbar (Topbar) */}
-          <header className="sticky top-3 z-30 flex h-16 items-center justify-between gap-2 rounded-[24px] border border-white/70 bg-white/85 px-3 shadow-[0_14px_40px_-20px_rgba(15,23,42,0.25)] backdrop-blur-xl sm:top-4 sm:gap-3 sm:px-5 lg:top-5 dark:border-white/[0.08] dark:bg-[#101726]/90 dark:shadow-[0_12px_32px_-16px_rgba(0,0,0,0.7)]">
+          <header className="sticky top-2 z-30 flex h-14 min-w-0 items-center justify-between gap-1.5 rounded-[20px] border border-white/70 bg-white/85 px-2.5 shadow-[0_14px_40px_-20px_rgba(15,23,42,0.25)] backdrop-blur-xl sm:top-4 sm:h-16 sm:gap-3 sm:rounded-[24px] sm:px-5 lg:top-5 dark:border-white/[0.08] dark:bg-[#101726]/90 dark:shadow-[0_12px_32px_-16px_rgba(0,0,0,0.7)]">
             <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-2.5">
               {/* Mobile Sidebar Toggle */}
               <button
                 onClick={() => setMobileOpen(true)}
                 aria-label="Menyuni ochish"
-                className="rounded-2xl border border-slate-200/80 bg-slate-50 p-2 text-slate-600 transition-colors hover:bg-slate-100 lg:hidden dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"
+                className="inline-flex shrink-0 rounded-2xl border border-slate-200/80 bg-slate-50 p-2 text-slate-600 transition-colors hover:bg-slate-100 lg:hidden dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300"
               >
                 <Menu className="h-5 w-5" />
               </button>
@@ -389,7 +389,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
                 onClick={handleThemeToggle}
                 aria-label={darkMode ? "Yorug' rejimga o'tish" : "Qorong'i rejimga o'tish"}
                 title={darkMode ? "Yorug' rejim" : "Qorong'i rejim"}
-                className="inline-flex h-10 w-10 items-center justify-center rounded-2xl border border-slate-200/80 bg-slate-50/90 text-slate-700 transition-all hover:border-indigo-300 hover:bg-white dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-white/[0.09]"
+                className="inline-flex h-9 w-9 items-center justify-center rounded-2xl border border-slate-200/80 bg-slate-50/90 text-slate-700 transition-all hover:border-indigo-300 hover:bg-white sm:h-10 sm:w-10 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-white/[0.09]"
               >
                 {darkMode ? (
                   <Sun className="h-4 w-4 text-amber-400" />

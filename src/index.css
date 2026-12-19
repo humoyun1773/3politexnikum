@@ -21,7 +21,12 @@
     font-family: var(--font-sans);
     min-height: 100dvh;
     overflow-x: hidden;
+    background: #f5f7fb;
     transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  html.dark body {
+    background: #070b14;
   }
 
   h1, h2, h3, .font-display {
@@ -36,6 +41,36 @@
   html.dark select option {
     background-color: #0f172a;
     color: #f1f5f9;
+  }
+}
+
+@layer base {
+  button:not(:disabled),
+  a,
+  [role='button'],
+  label,
+  select {
+    cursor: pointer;
+  }
+
+  button:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+
+  input,
+  textarea {
+    cursor: text;
+  }
+
+  :focus-visible {
+    outline: 3px solid rgb(99 102 241 / 0.35);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background: rgb(99 102 241 / 0.2);
+    color: #312e81;
   }
 }
 
@@ -77,6 +112,10 @@
 @media (max-width: 640px) {
   .animate-fade-up {
     animation-duration: 0.2s;
+  }
+
+  .app-grid main {
+    min-width: 0;
   }
 }
 
