@@ -6,10 +6,12 @@ import {
   BookOpen,
   CalendarDays,
   CheckSquare,
+  Check,
   ClipboardList,
   Compass,
   GraduationCap,
   Globe2,
+  ChevronDown,
   LayoutDashboard,
   LogOut,
   Megaphone,
@@ -80,6 +82,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
     return localStorage.getItem(SIDEBAR_STORAGE_KEY) === 'true';
   });
   const [searchOpen, setSearchOpen] = useState(false);
+  const [languageOpen, setLanguageOpen] = useState(false);
   const [logoutOpen, setLogoutOpen] = useState(false);
   const [unreadCount, setUnreadCount] = useState(0);
 
@@ -412,21 +415,56 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
             </div>
 
             <div className="flex shrink-0 items-center gap-1.5 sm:gap-2.5">
-              <label className="relative flex items-center gap-1 rounded-2xl border border-slate-200/80 bg-slate-50/90 px-1.5 py-2 text-xs font-bold text-slate-600 transition-all hover:border-indigo-300 hover:bg-white sm:gap-1.5 sm:px-2.5 dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-white/[0.09]">
-                <Globe2 className="h-4 w-4 text-indigo-500" />
-                <span className="sr-only">{t('language')}</span>
-                <select
-                  value={language}
-                  onChange={(event) => void handleLanguageChange(event.target.value as LanguageEnum)}
+              <div className="relative">
+                <button
+                  type="button"
                   aria-label={t('language')}
-                  className="max-w-10 cursor-pointer appearance-none bg-transparent pr-3 outline-none sm:max-w-none sm:pr-4"
+                  aria-expanded={languageOpen}
+                  onClick={() => setLanguageOpen((open) => !open)}
+                  className={`inline-flex h-9 items-center gap-1.5 rounded-2xl border px-2 text-xs font-extrabold transition-all sm:h-10 sm:px-3 ${
+                    languageOpen
+                      ? 'border-indigo-400 bg-indigo-50 text-indigo-700 shadow-sm shadow-indigo-500/10 dark:border-indigo-400/60 dark:bg-indigo-500/15 dark:text-indigo-200'
+                      : 'border-slate-200/80 bg-slate-50/90 text-slate-600 hover:border-indigo-300 hover:bg-white dark:border-white/10 dark:bg-white/[0.05] dark:text-slate-200 dark:hover:bg-white/[0.09]'
+                  }`}
                 >
-                  <option value="uz">UZ</option>
-                  <option value="ru">RU</option>
-                  <option value="en">EN</option>
-                </select>
-                <span className="pointer-events-none absolute right-2 text-[10px] text-slate-400">⌄</span>
-              </label>
+                  <Globe2 className="h-4 w-4 text-indigo-500" />
+                  <span>{language.toUpperCase()}</span>
+                  <ChevronDown className={`h-3.5 w-3.5 text-slate-400 transition-transform ${languageOpen ? 'rotate-180' : ''}`} />
+                </button>
+
+                {languageOpen && (
+                  <div className="absolute top-[calc(100%+0.5rem)] right-0 z-50 w-44 overflow-hidden rounded-2xl border border-slate-200/80 bg-white/95 p-1.5 shadow-[0_18px_45px_-18px_rgba(15,23,42,0.38)] backdrop-blur-xl dark:border-white/10 dark:bg-[#101726]/98 dark:shadow-[0_18px_45px_-18px_rgba(0,0,0,0.7)]">
+                    <div className="px-2.5 pt-1.5 pb-2 text-[10px] font-bold tracking-[0.16em] text-slate-400 uppercase dark:text-slate-500">
+                      {t('language')}
+                    </div>
+                    {([
+                      ['uz', 'O‘zbekcha', 'UZ'],
+                      ['ru', 'Русский', 'RU'],
+                      ['en', 'English', 'EN'],
+                    ] as const).map(([code, label, short]) => (
+                      <button
+                        key={code}
+                        type="button"
+                        onClick={() => {
+                          setLanguageOpen(false);
+                          void handleLanguageChange(code);
+                        }}
+                        className={`flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-left text-sm transition-colors ${
+                          language === code
+                            ? 'bg-indigo-50 font-bold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-200'
+                            : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/[0.08] dark:hover:text-white'
+                        }`}
+                      >
+                        <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-slate-100 text-[10px] font-extrabold text-slate-500 dark:bg-white/[0.08] dark:text-slate-300">
+                          {short}
+                        </span>
+                        <span className="flex-1">{label}</span>
+                        {language === code && <Check className="h-4 w-4 text-indigo-600 dark:text-indigo-300" />}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
 
               {/* Theme Switch Pill */}
               <button
