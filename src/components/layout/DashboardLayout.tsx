@@ -95,21 +95,6 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
   }, [collapsed]);
 
   useEffect(() => {
-    let mounted = true;
-    void userService
-      .getSettings()
-      .then((settings) => {
-        if (mounted && settings.language) setLanguage(settings.language);
-      })
-      .catch(() => {
-        // The locally selected language remains available if settings cannot load.
-      });
-    return () => {
-      mounted = false;
-    };
-  }, [setLanguage]);
-
-  useEffect(() => {
     const onUnreadUpdate = (event: Event) => {
       const detail = (event as CustomEvent<number>).detail;
       if (typeof detail === 'number') {
