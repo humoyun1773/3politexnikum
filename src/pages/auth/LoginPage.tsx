@@ -8,7 +8,6 @@ import {
   Lock,
   LogIn,
   Moon,
-  Shield,
   ShieldCheck,
   Sparkles,
   Sun,
@@ -68,10 +67,6 @@ export function LoginPage() {
         <PolitexLogo showText subtitle="Yagona Raqamli Ta'lim Platformasi" />
 
         <div className="flex items-center gap-2.5">
-          <span className="hidden items-center gap-1.5 rounded-full border border-indigo-200/80 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 sm:inline-flex dark:border-indigo-400/20 dark:bg-indigo-500/15 dark:text-indigo-300">
-            <Shield className="h-3.5 w-3.5" />
-            JWT Himoyalangan
-          </span>
           <button
             type="button"
             onClick={toggleDarkMode}
@@ -152,6 +147,7 @@ export function LoginPage() {
           <div className="w-full max-w-md space-y-7">
             <div>
               <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300">
+                <Sparkles className="h-3.5 w-3.5" />
                 Xush kelibsiz
               </span>
               <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">

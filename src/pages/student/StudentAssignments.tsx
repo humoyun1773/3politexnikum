@@ -9,9 +9,11 @@ import {
   FileCheck2,
   FileUp,
   HelpCircle,
+  Eye,
   Layers,
   Loader2,
   Send,
+  X,
   Wrench,
 } from 'lucide-react';
 import { FileDropzone, MediaPreviewModal } from '@/components/common/MediaComponents';
@@ -244,8 +246,9 @@ export function StudentAssignments() {
                 <button
                   type="button"
                   onClick={() => setPreviewUrl(lastSubmission.file || null)}
-                  className="mt-2 font-semibold underline"
+                  className="mt-2 inline-flex items-center gap-1.5 font-semibold underline"
                 >
+                  <Eye className="h-3.5 w-3.5" />
                   Yuklangan faylni ko'rish
                 </button>
               )}
@@ -256,8 +259,9 @@ export function StudentAssignments() {
             <button
               type="button"
               onClick={() => setActiveAssignment(null)}
-              className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50 dark:border-slate-700 dark:text-slate-300"
             >
+              <X className="h-4 w-4" />
               Bekor qilish
             </button>
             <button

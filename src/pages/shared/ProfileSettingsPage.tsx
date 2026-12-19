@@ -12,6 +12,7 @@ import {
   Moon,
   Save,
   Settings as SettingsIcon,
+  X,
   User,
 } from 'lucide-react';
 import { Avatar, Badge, Card, PageHeader } from '@/components/common/UI';
@@ -237,8 +238,9 @@ export function ProfileSettingsPage({ showStudentProfile = true }: { showStudent
                       <button
                         type="button"
                         onClick={() => setAvatarFile(null)}
-                        className="font-semibold text-rose-500 hover:underline"
+                        className="inline-flex items-center gap-1 font-semibold text-rose-500 hover:underline"
                       >
+                        <X className="h-3.5 w-3.5" />
                         Bekor qilish
                       </button>
                     </div>

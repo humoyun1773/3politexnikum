@@ -453,15 +453,17 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
             <button
               type="button"
               onClick={() => setLogoutOpen(false)}
-              className="rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-50 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/[0.06]"
+              className="inline-flex items-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-50 dark:border-white/10 dark:text-slate-300 dark:hover:bg-white/[0.06]"
             >
+              <X className="h-4 w-4" />
               Bekor qilish
             </button>
             <button
               type="button"
               onClick={handleLogout}
-              className="rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-rose-700"
+              className="inline-flex items-center gap-2 rounded-xl bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-rose-700"
             >
+              <LogOut className="h-4 w-4" />
               Ha, chiqish
             </button>
           </div>
