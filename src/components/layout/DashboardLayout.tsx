@@ -260,7 +260,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
       <div className="relative z-10 mx-auto flex max-w-[1600px] gap-4 p-3 sm:p-4 lg:gap-5 lg:p-5">
         {/* Floating Rounded Sidebar */}
         <aside
-          className={`fixed inset-y-3 left-3 z-50 flex flex-col rounded-[28px] border border-slate-200/85 bg-white/95 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.24)] ring-1 ring-indigo-500/[0.04] transition-all duration-300 ease-out lg:sticky lg:top-5 lg:h-[calc(100vh-2.5rem)] lg:translate-x-0 dark:border-white/[0.08] dark:bg-[#0d1526] dark:shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] dark:ring-indigo-400/10 ${
+          className={`fixed inset-y-3 left-3 z-50 flex flex-col rounded-[28px] border border-slate-200/85 bg-white/95 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.24)] ring-1 ring-indigo-500/[0.04] transition-all duration-300 ease-out lg:fixed lg:inset-y-auto lg:top-5 lg:left-5 lg:h-[calc(100vh-2.5rem)] lg:translate-x-0 dark:border-white/[0.08] dark:bg-[#0d1526] dark:shadow-[0_20px_60px_-20px_rgba(0,0,0,0.8)] dark:ring-indigo-400/10 ${
             mobileOpen ? 'translate-x-0' : '-translate-x-[120%]'
           } ${collapsed ? 'w-72 lg:w-[84px]' : 'w-72'}`}
         >
@@ -283,7 +283,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
               <button
                 onClick={() => setCollapsed(true)}
                 title="Sidebarni yopish"
-                className="hidden rounded-xl p-2 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 lg:inline-flex dark:hover:bg-white/[0.08] dark:hover:text-white"
+                className="hidden rounded-xl p-2 text-slate-400 transition-colors hover:bg-indigo-50 hover:text-indigo-600 lg:inline-flex dark:hover:bg-indigo-500/15 dark:hover:text-indigo-300"
               >
                 <PanelLeftClose className="h-4 w-4" />
               </button>
@@ -292,7 +292,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
             <button
               onClick={() => setMobileOpen(false)}
               aria-label="Menyuni yopish"
-              className="rounded-xl p-2 text-slate-400 hover:bg-slate-100 lg:hidden dark:hover:bg-white/[0.08]"
+              className="rounded-xl p-2 text-slate-400 hover:bg-indigo-50 hover:text-indigo-600 lg:hidden dark:hover:bg-indigo-500/15 dark:hover:text-indigo-300"
             >
               <X className="h-5 w-5" />
             </button>
@@ -304,7 +304,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
               <button
                 onClick={() => setCollapsed(false)}
                 title="Sidebarni ochish"
-                className="rounded-xl border border-slate-200/80 bg-slate-50 p-2 text-slate-500 transition-colors hover:border-indigo-300 hover:text-indigo-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:text-indigo-400"
+                className="rounded-xl border border-slate-200/80 bg-slate-50 p-2 text-slate-500 transition-colors hover:border-indigo-300 hover:bg-indigo-50 hover:text-indigo-600 dark:border-white/10 dark:bg-white/[0.04] dark:text-slate-300 dark:hover:border-indigo-500/40 dark:hover:bg-indigo-500/15 dark:hover:text-indigo-300"
               >
                 <PanelLeftOpen className="h-4 w-4" />
               </button>
@@ -367,7 +367,7 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl transition-colors ${
                           isActive
                             ? meta.activeIconBg
-                            : 'bg-slate-100/90 text-slate-500 group-hover:bg-white group-hover:text-indigo-600 dark:bg-white/[0.05] dark:text-slate-400 dark:group-hover:bg-white/[0.1] dark:group-hover:text-indigo-300'
+                            : 'bg-slate-100/90 text-slate-500 group-hover:bg-indigo-50 group-hover:text-indigo-600 dark:bg-white/[0.05] dark:text-slate-400 dark:group-hover:bg-indigo-500/20 dark:group-hover:text-indigo-300'
                         }`}
                       >
                         {item.icon}
@@ -412,7 +412,11 @@ export function DashboardLayout({ portal }: { portal: UserRole }) {
         </aside>
 
         {/* Main Content Column */}
-        <div className="flex min-w-0 flex-1 flex-col gap-4 lg:gap-5">
+        <div
+          className={`flex min-w-0 flex-1 flex-col gap-4 lg:ml-0 lg:gap-5 ${
+            collapsed ? 'lg:pl-[104px]' : 'lg:pl-[304px]'
+          }`}
+        >
           {/* Floating Rounded Navbar (Topbar) */}
           <header className="sticky top-2 z-30 flex h-14 min-w-0 items-center justify-between gap-1.5 rounded-[22px] border border-slate-200/80 bg-white/95 px-2.5 shadow-[0_14px_40px_-24px_rgba(15,23,42,0.26)] ring-1 ring-indigo-500/[0.04] sm:top-4 sm:h-16 sm:gap-3 sm:rounded-[26px] sm:px-5 lg:top-5 dark:border-white/[0.08] dark:bg-[#101726]/95 dark:shadow-[0_16px_40px_-18px_rgba(0,0,0,0.72)] dark:ring-indigo-400/10">
             <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-2.5">
