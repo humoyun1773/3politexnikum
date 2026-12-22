@@ -4,7 +4,7 @@
 
 Tekshiruv manbalari: src/services/*.ts, src/types/*.ts, student/teacher/admin sahifalari, README.md va .env.example.
 
-http://169.58.215.170:8090 hosti tekshiruv vaqtida ulanmayapti: Unable to connect to the remote server. Shu sababli jonli Swagger/OpenAPI sxemasi va endpoint statuslari tasdiqlanmadi. Repository ichida backend kodi yoki swagger.json/openapi.yaml ham topilmadi. Loyiha hozir frontend-only integratsiya holatida.
+http://89.116.30.180:8090 hosti tekshiruv vaqtida ulanmayapti: Unable to connect to the remote server. Shu sababli jonli Swagger/OpenAPI sxemasi va endpoint statuslari tasdiqlanmadi. Repository ichida backend kodi yoki swagger.json/openapi.yaml ham topilmadi. Loyiha hozir frontend-only integratsiya holatida.
 
 ## 2. Kritik xulosalar
 
@@ -191,4 +191,3 @@ Manzillar: /api/schema/?format=json, /swagger/ yoki /docs/, /api/health/.
 4. Teacher attendance/grading va Admin users/groups endpointlarini implementatsiya qilish.
 5. HTTPS, CORS, rate limit, private storage va audit logni yopish.
 6. Frontend servislarini schema bo‘yicha yangilash va end-to-end test qilish.
-

@@ -6,11 +6,11 @@
   "routes": [
     {
       "src": "/api/(.*)",
-      "dest": "http://169.58.215.170:8090/api/$1"
+      "dest": "http://89.116.30.180:8090/api/$1"
     },
     {
       "src": "/media/(.*)",
-      "dest": "http://169.58.215.170:8090/media/$1"
+      "dest": "http://89.116.30.180:8090/media/$1"
     },
     {
       "handle": "filesystem"

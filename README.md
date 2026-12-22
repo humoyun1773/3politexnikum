@@ -16,5 +16,5 @@ npm run dev
 ```
 
 ## API
-- Base URL: `http://169.58.215.170:8090` (`.env` da `VITE_API_URL` orqali sozlash mumkin)
-- Swagger UI: `http://169.58.215.170:8090/#/`
+- Base URL: `http://89.116.30.180:8090` (`.env` da `VITE_API_URL` orqali sozlash mumkin)
+- Swagger UI: `http://89.116.30.180:8090/#/`

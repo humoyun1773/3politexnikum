@@ -2,7 +2,7 @@
 // paths to the backend server, so no frontend bundle contains an HTTP API URL.
 export const API_BASE_URL = '';
 
-const proxiedBackendHost = '169.58.215.170';
+const proxiedBackendHost = '89.116.30.180';
 
 export type MediaKind =
   | 'image'
