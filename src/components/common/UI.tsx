@@ -12,7 +12,7 @@ export function Card({
 }) {
   return (
     <div
-      className={`rounded-[26px] border border-slate-200/80 bg-white/95 p-5 shadow-[0_12px_36px_-22px_rgba(15,23,42,0.22)] transition-all duration-200 hover:-translate-y-0.5 hover:border-indigo-200/90 hover:shadow-[0_18px_40px_-20px_rgba(79,70,229,0.22)] dark:border-white/[0.08] dark:bg-[#101726]/95 dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.65)] dark:hover:border-indigo-500/30 ${className}`}
+      className={`dashboard-card rounded-[20px] border border-slate-200/80 bg-white p-5 shadow-[0_8px_30px_-18px_rgba(15,23,42,0.24)] transition-all duration-200 hover:border-cyan-300/80 hover:shadow-[0_14px_34px_-18px_rgba(8,145,178,0.22)] dark:border-white/[0.08] dark:bg-[#111b2d] dark:shadow-[0_10px_30px_-14px_rgba(0,0,0,0.65)] dark:hover:border-cyan-500/30 ${className}`}
     >
       {children}
     </div>
@@ -61,7 +61,7 @@ export function StatCard({
         )}
       </div>
       <div
-        className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl transition-transform duration-200 group-hover:scale-105 ${accentMap[accent]}`}
+        className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl transition-transform duration-200 group-hover:scale-105 ${accentMap[accent]}`}
       >
         {icon}
       </div>
@@ -216,7 +216,7 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-3xl border border-dashed border-slate-200 bg-white/75 px-6 py-12 text-center dark:border-white/10 dark:bg-[#101726]/65">
+    <div className="flex flex-col items-center justify-center rounded-[20px] border border-dashed border-slate-200 bg-white px-6 py-12 text-center dark:border-white/10 dark:bg-[#111b2d]">
       <EmptyMediaIllustration className="h-24 w-24" />
       <h4 className="mt-4 font-display text-base font-bold text-slate-900 dark:text-white">
         {title}
@@ -257,7 +257,7 @@ export function PageHeader({
   actions?: React.ReactNode;
 }) {
   return (
-    <div className="relative mb-6 flex flex-col gap-4 overflow-hidden rounded-[26px] border border-slate-200/80 bg-white/95 p-5 shadow-[0_12px_36px_-22px_rgba(15,23,42,0.2)] sm:flex-row sm:items-center sm:justify-between sm:p-6 dark:border-white/[0.08] dark:bg-[#101726]/95">
+    <div className="relative mb-6 flex flex-col gap-4 overflow-hidden rounded-[20px] border border-slate-200/80 bg-gradient-to-br from-[#10233f] via-[#12395a] to-[#0f7490] p-5 text-white shadow-[0_18px_38px_-20px_rgba(8,47,73,0.45)] sm:flex-row sm:items-center sm:justify-between sm:p-6">
       <div className="relative flex items-start gap-3.5">
         {icon && (
           <div className="mt-0.5 flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-sky-500 text-white shadow-md shadow-indigo-500/20">
@@ -265,11 +265,11 @@ export function PageHeader({
           </div>
         )}
         <div>
-          <h1 className="font-display text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">
+          <h1 className="font-display text-2xl font-extrabold tracking-tight text-white">
             {title}
           </h1>
           {subtitle && (
-            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
+            <p className="mt-1 text-sm text-cyan-50/80">
               {subtitle}
             </p>
           )}

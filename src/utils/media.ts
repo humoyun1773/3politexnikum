@@ -2,7 +2,7 @@
 // paths to the backend server, so no frontend bundle contains an HTTP API URL.
 export const API_BASE_URL = '';
 
-const proxiedBackendHost = '89.116.30.180';
+const proxiedBackendHosts = new Set(['89.116.30.180', '169.58.215.170']);
 
 export type MediaKind =
   | 'image'
@@ -37,7 +37,7 @@ export function resolveMediaUrl(path?: unknown): string | null {
   if (trimmed.startsWith('http://') || trimmed.startsWith('https://')) {
     try {
       const parsed = new URL(trimmed);
-      if (parsed.hostname === proxiedBackendHost && parsed.pathname.startsWith('/media')) {
+      if (proxiedBackendHosts.has(parsed.hostname) && parsed.pathname.startsWith('/media')) {
         return `${API_BASE_URL}${parsed.pathname}${parsed.search}`;
       }
       if (
